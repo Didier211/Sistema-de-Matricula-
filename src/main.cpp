@@ -41,12 +41,12 @@
  * \file main.cpp
  * \brief The main.cpp file contains the entry point of the program.
  */
-
+using namespace std;
 int main() {
     system("clear");
-    std::cout << "Universidad Nacional de Costa Rica - www.mikeguzman.dev" << std::endl;
+    cout << "Universidad Nacional de Costa Rica - www.mikeguzman.dev" << std::endl;
 
 
-    std::cout << std::endl;
+   cout << std::endl;
     return 0;
 }

@@ -5,10 +5,23 @@
 #ifndef PROYECTO_PROGRAMADO_ECHO_MENU_H
 #define PROYECTO_PROGRAMADO_ECHO_MENU_H
 
-
-class Menu {
-
+class Node{
+private:
+    struct Node {
+        int option;
+        Node* next;
+    };
+    Node head*;
+    void insertOption(const int& opt);
+    static void handleOption(const int& opt);
+    void clear();
+public:
+    Menu();
+    ~Menu();
+    void displayMenu() const;
+    void handleUserInput();
 };
+
 
 
 #endif //PROYECTO_PROGRAMADO_ECHO_MENU_H
