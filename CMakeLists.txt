@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.00)    # Minimum version of CMake
-project(main VERSION 1.0)               # Project name and version
+project(proyecto-programado-echo)               # Project name and version
 
 # Specify the C++ standard
 set(CMAKE_CXX_STANDARD 17)              # C++17
