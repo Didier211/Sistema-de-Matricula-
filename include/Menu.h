@@ -18,7 +18,7 @@ private:
         int option;
         Node* next;
     };
-    Node head*;
+    Node* head;
     void insertOption(const int& opt);
     static void handleOption(const int& opt);
     void clear();
