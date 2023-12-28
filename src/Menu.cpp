@@ -9,12 +9,12 @@ Menu::Menu():head(nullptr){
     insertOption(0);//exit
     insertOption(1);//opt1
     insertOption(2);//opt2
-    insertOption(3)//opt3
+    insertOption(3);//opt3
 }
 Menu::~Menu(){
     clear();
 }
-void Menu::InsertOption(const int& opt){
+void Menu::insertOption(const int& opt){
     Node* newNode=new Node{opt,head};
     head=newNode;
 }
@@ -48,7 +48,7 @@ void Menu::handleOption(const int &opt) {
     }
 }
 
-void Menu::Clear(){
+void Menu::clear(){
     Node* current=head;
     while(current!=nullptr){
         Node* next=current->next;
