@@ -3,6 +3,7 @@
 //
 #include <iostream>
 #include <cstdlib>
+#include "../include/Menu.h"
 
 /*!
  * \mainpage Technical documentation of the example.
@@ -45,6 +46,7 @@ using namespace std;
 int main() {
     system("clear");
     cout << "Universidad Nacional de Costa Rica - www.mikeguzman.dev" << endl;
+
 Menu menu;
 menu.handleUserInput();
 
