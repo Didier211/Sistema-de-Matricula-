@@ -1,7 +1,7 @@
 //
 // Created by Maikol Guzman on 22/11/23.
 //
-#include <iostream>
+
 #include <cstdlib>
 
 /*!
