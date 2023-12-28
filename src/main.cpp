@@ -1,7 +1,7 @@
 //
 // Created by Maikol Guzman on 22/11/23.
 //
-
+#include <iostream>
 #include <cstdlib>
 
 /*!
@@ -44,9 +44,9 @@
 using namespace std;
 int main() {
     system("clear");
-    cout << "Universidad Nacional de Costa Rica - www.mikeguzman.dev" << std::endl;
+    cout << "Universidad Nacional de Costa Rica - www.mikeguzman.dev" << endl;
+Menu menu;
+menu.handleUserInput();
 
-
-   cout << std::endl;
     return 0;
 }
