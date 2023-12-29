@@ -5,6 +5,8 @@
 
 #include "../include/Menu.h"
 
+using namespace std;
+
 Menu::Menu():head(nullptr){
     insertOption(0);//exit
     insertOption(1);//opt1
