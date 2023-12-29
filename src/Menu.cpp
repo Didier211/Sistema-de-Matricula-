@@ -40,7 +40,7 @@ void Menu::handleUserInput() {
     }while(userChoice!=0);
 }
 
-void Menu::handleOption(const int &opt) {
+ void Menu::handleOption(const int &opt) {
     if(opt==1){
         cout<<"OPTION 1 SELECTED"<<endl;
     }else if(opt==2){
