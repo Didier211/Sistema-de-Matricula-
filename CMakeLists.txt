@@ -22,8 +22,6 @@ add_executable(main ${SRC}
         src/Course.h
         src/User.cpp
         src/User.h
-        src/Student.cpp
-        src/Student.h)             # Add executable
 
 # Copy compile_commands.json to project root
 add_custom_target(
