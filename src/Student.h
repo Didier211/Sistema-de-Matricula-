@@ -12,8 +12,12 @@ private:
     std::string id;
     std::string name;
     std::int age;
+    int age;
     std::string password;
     std:: int status; 
+    int status;
+public:
+    Student(const std::string& id, const std::string& name,int age, const std::string& password, int status);
 
 
 };
