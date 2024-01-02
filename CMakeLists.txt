@@ -11,7 +11,17 @@ set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0")       # Disable optimizati
 
 include_directories(include)            # Add include directory
 file(GLOB SRC src/*.cpp include/*.h)    # Add source files
-add_executable(main ${SRC})             # Add executable
+add_executable(main ${SRC}
+        src/Estudiantes.cpp
+        src/Estudiantes.h
+        src/Profesor.cpp
+        src/Profesor.h
+        src/Admin.cpp
+        src/Admin.h
+        src/Materia.cpp
+        src/Materia.h
+        src/Usuario.cpp
+        src/Usuario.h)             # Add executable
 
 # Copy compile_commands.json to project root
 add_custom_target(
