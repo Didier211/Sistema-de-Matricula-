@@ -4,10 +4,14 @@
 
 #ifndef ESTUDIANTES_H
 #define ESTUDIANTES_H
-
+#include <iostream>
+#include <string>
 
 class Student {
-
+private:
+    std::string id;
+    std::string name;
+    std::int age;
 };
 
 
