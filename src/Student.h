@@ -12,6 +12,10 @@ private:
     std::string id;
     std::string name;
     std::int age;
+    std::string password;
+    std:: int status; 
+
+
 };
 
 
