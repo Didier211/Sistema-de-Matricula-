@@ -18,10 +18,10 @@ add_executable(main ${SRC}
         src/Profesor.h
         src/Admin.cpp
         src/Admin.h
-        src/Materia.cpp
-        src/Materia.h
-        src/Usuario.cpp
-        src/Usuario.h
+        src/Course.cpp
+        src/Course.h
+        src/User.cpp
+        src/User.h
         src/Estudiantes.cpp
         src/Estudiantes.h)             # Add executable
 
