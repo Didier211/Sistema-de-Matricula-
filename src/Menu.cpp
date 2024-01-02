@@ -32,30 +32,30 @@ void Menu::displayMenu() const {
 void Menu::handleUserInput() {
     int userChoice;
     do{
-        cout<<"\nMenu:\n";
-        displayMenu();
-        cout<<"\nEnter your choice: ";
-        cin>>userChoice;
-        if(userChoice!=0){// 0=exit
-            handleOption(userChoice);
-        }
+    cout<<"\nMenu:\n";
+    displayMenu();
+    cout<<"\nEnter your choice: ";
+    cin>>userChoice;
+    if(userChoice!=0){// 0=exit
+    handleOption(userChoice);
+    }
     }while(userChoice!=0);
 }
 
- void Menu::handleOption(const int &opt) {
+void Menu::handleOption(const int &opt) {
     if(opt==1){
-        cout<<"OPTION 1 SELECTED"<<endl;
+    cout<<"OPTION 1 SELECTED"<<endl;
     }else if(opt==2){
-        cout<<"OPTION 2 SELECTED"<<endl;
+    cout<<"OPTION 2 SELECTED"<<endl;
     }
 }
 
 void Menu::clear(){
     Node* current=head;
     while(current!=nullptr){
-        Node* next=current->next;
-        delete current;
-        current=next;
+    Node* next=current->next;
+    delete current;
+    current=next;
     }
     head=nullptr;
 }

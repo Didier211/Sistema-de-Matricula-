@@ -19,7 +19,7 @@ private:
     };
     Node* head;
     void insertOption(const int& opt);
-    void handleOption(const int& opt);
+    static void handleOption(const int& opt);
     void clear();
 public:
     Menu();
