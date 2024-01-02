@@ -22,7 +22,7 @@ add_executable(main ${SRC}
         src/Course.h
         src/User.cpp
         src/User.h
-
+)
 # Copy compile_commands.json to project root
 add_custom_target(
         copy-compile-commands ALL
