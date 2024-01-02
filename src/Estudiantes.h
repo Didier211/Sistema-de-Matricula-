@@ -1,0 +1,14 @@
+//
+// Created by David on 1/1/2024.
+//
+
+#ifndef PROYECTO_PROGRAMADO_ECHO_ESTUDIANTES_H
+#define PROYECTO_PROGRAMADO_ECHO_ESTUDIANTES_H
+
+
+class Estudiantes {
+
+};
+
+
+#endif //PROYECTO_PROGRAMADO_ECHO_ESTUDIANTES_H

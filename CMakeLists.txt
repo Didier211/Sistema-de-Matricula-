@@ -21,7 +21,9 @@ add_executable(main ${SRC}
         src/Materia.cpp
         src/Materia.h
         src/Usuario.cpp
-        src/Usuario.h)             # Add executable
+        src/Usuario.h
+        src/Estudiantes.cpp
+        src/Estudiantes.h)             # Add executable
 
 # Copy compile_commands.json to project root
 add_custom_target(
