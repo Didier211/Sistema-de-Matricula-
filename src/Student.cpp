@@ -7,3 +7,15 @@
 Student::Student(const std::string& id, const std::string& name,int age, const std::string& password, int status)
         : id(id), name(name),age(age),password(password), status(status){
 }
+
+const std::string& Student::getId() const {
+    return id;
+}
+
+const std::string& Student::getName() const {
+    return name;
+}
+
+const Student::getAge()const{
+    return age;
+}
