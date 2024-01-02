@@ -1,6 +1,6 @@
 //
 // Created by sebas on 21/12/2023.
-
+//
 
 
 #include "Menu.h"
@@ -34,7 +34,7 @@ void Menu::handleUserInput() {
     do{
         cout<<"\nMenu:\n";
         displayMenu();
-        cout<<"\nEnter your choice";
+        cout<<"\nEnter your choice: ";
         cin>>userChoice;
         if(userChoice!=0){// 0=exit
             handleOption(userChoice);
