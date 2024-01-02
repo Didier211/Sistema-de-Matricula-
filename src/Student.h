@@ -6,7 +6,7 @@
 #define ESTUDIANTES_H
 
 
-class Estudiantes {
+class Student {
 
 };
 
