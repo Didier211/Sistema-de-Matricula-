@@ -4,8 +4,8 @@
 #include "Course.h"
 #include "Professor.h"
 
-Course::Course(const std::string& name, const std::string& code, Professor* assignedProfessor, double initialGrade)
-        : name(name), code(code), assignedProfessor(assignedProfessor), initialGrade(initialGrade) {
+Course::Course(const std::string& name, const std::string& code, const Professor& assignedProfessor, double initialGrade)
+        : name(name), code(code),  assignedProfessor(new Professor(assignedProfessor)), initialGrade(initialGrade) {
 }
 
 const std::string& Course::getName() const {
@@ -14,6 +14,9 @@ const std::string& Course::getName() const {
 
 const std::string& Course::getCode() const {
     return code;
+}
+void Course::setAssignedProfessor(Professor* professor) {
+    assignedProfessor = professor;
 }
 
 Professor* Course::getAssignedProfessor() const {

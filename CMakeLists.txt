@@ -14,14 +14,14 @@ file(GLOB SRC src/*.cpp include/*.h)    # Add source files
 add_executable(main ${SRC}
         src/Student.cpp
         src/Student.h
-        src/Profesor.cpp
-        src/Profesor.h
+        src/Professor.cpp
+        src/Professor.h
         src/Admin.cpp
         src/Admin.h
         src/Course.cpp
         src/Course.h
         src/User.cpp
-        src/User.h
+        src/User.cpp
 )
 # Copy compile_commands.json to project root
 add_custom_target(
