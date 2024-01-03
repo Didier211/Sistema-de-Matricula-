@@ -20,6 +20,9 @@ public:
     const std::string& getId() const;
     const std::string& getName() const;
     const int getAge() const;
+    void setName(std::string &);
+    void setAge(int);
+
 
 };
 

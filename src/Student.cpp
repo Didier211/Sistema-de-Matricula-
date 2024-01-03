@@ -19,3 +19,11 @@ const std::string& Student::getName() const {
 const Student::getAge()const{
     return age;
 }
+
+void setName(std::string & name){
+    name= this->name;
+}
+
+void setAge(int age){
+    age= this->age; 
+}
