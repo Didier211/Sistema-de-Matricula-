@@ -25,5 +25,5 @@ void setName(std::string & name){
 }
 
 void setAge(int age){
-    age= this->age; 
+    age= this->age;
 }
