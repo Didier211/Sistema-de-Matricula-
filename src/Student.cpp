@@ -8,6 +8,10 @@ Student::Student(const std::string& id, const std::string& name,int age, const s
         : id(id), name(name),age(age),password(password), status(status){
 }
 
+virtual ~Student(){
+
+}
+
 const std::string& Student::getId() const {
     return id;
 }
