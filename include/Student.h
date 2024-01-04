@@ -5,23 +5,25 @@
 #ifndef ESTUDIANTES_H
 #define ESTUDIANTES_H
 #include <iostream>
-#include <string>
+#include <sstream>
+
+using namespace std;
 
 class Student {
 private:
-    std::string id;
-    std::string name;
+    string id;
+    string name;
     int age;
-    std::string password;
+    string password;
     int status;
 public:
-    Student(const std::string& id, const std::string& name,int age, const std::string& password, int status);
+    Student(const string& id, const string& name,int age, const string& password, int status);
     virtual ~Student();
 
-    const std::string& getId() const;
-    const std::string& getName() const;
+    const string& getId() const;
+    const string& getName() const;
     const int getAge() const;
-    void setName(std::string &);
+    void setName(string &);
     void setAge(int);
 
 

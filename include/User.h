@@ -6,28 +6,30 @@
 #define USER_H
 
 #include <iostream>
-#include <string>
+#include <sstream>
+
+using namespace std;
 
 class User {
 
 private:
-    std::string id;
-    std::string name;
-    std::string password;
+    string id;
+    string name;
+    string password;
     int status;
 public:
     User();
-    User(const std::string& id, const std::string& name, const std::string& password, int status);
+    User(const string& i, const string& n, const string& pass, int stat);
 
-    const std::string& getId() const;
-    const std::string& getName() const;
-    const std::string& getPassword() const;
+    const string& getId() const;
+    const string& getName() const;
+    const string& getPassword() const;
     int getStatus() const;
 
-    void setName(const std::string& newName);
-    void setId(const std::string& newId);
-    void setPassword(const std::string& newPassword);
-    void setStatus(int newStatus);
+    void setName(const string& n);
+    void setId(const string& i);
+    void setPassword(const string& pass);
+    void setStatus(int stat);
 
 };
 #endif //USER_H

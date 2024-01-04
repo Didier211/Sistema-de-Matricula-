@@ -6,30 +6,32 @@
 #define PROFESSOR_H
 
 #include <iostream>
-#include <string>
+#include <sstream>
 #include <vector>
 #include "Course.h"
 
+using namespace std;
+
 class Professor {
 private:
-    std::string id;
-    std::string name;
-    std::vector<Course*> assignedCourses;
-    std::string password;
+    string id;
+    string name;
+    vector<Course*> assignedCourses;
+    string password;
     int status;
 
-    Course* findCourse(const std::string& courseCode) const;
+    Course* findCourse(const string& courseCode) const;
 
 public:
-    Professor(const std::string& id, const std::string& name, const std::string& password, int status);
+    Professor(const string& id, const string& name, const string& password, int status);
 
-    const std::string& getId() const;
-    const std::string& getName() const;
+    const string& getId() const;
+    const string& getName() const;
 
     void viewCourses() const;
-    void viewStudentsInCourse(const std::string& courseCode) const;
-    void updateGrade(const std::string& studentId, const std::string& courseCode, double newGrade);
-    void viewCourseGrades(const std::string& courseCode) const;
+    void viewStudentsInCourse(const string& courseCode) const;
+    void updateGrade(const string& studentId, const string& courseCode, double newGrade);
+    void viewCourseGrades(const string& courseCode) const;
     void addCourse(Course& course);
 
 };
