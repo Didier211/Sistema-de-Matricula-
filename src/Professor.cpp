@@ -2,7 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
-#include "Professor.h"
+#include "../include/Professor.h"
 
 Professor::Professor(const std::string& id, const std::string& name,const std::string& password, int status)
         : id(id), name(name), password(password), status(status){
