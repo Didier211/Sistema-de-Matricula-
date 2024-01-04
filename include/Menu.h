@@ -16,9 +16,11 @@ private:
     struct Node {
         int option;
         Node* next;
+        Menu* subMenu;
+        Node(int opt, Node* nxt = nullptr, Menu* sub = nullptr) : option(opt), next(nxt), subMenu(sub) {}
     };
     Node* head;
-    void insertOption(const int& opt);
+    void insertOption(const int& opt,Menu* subMenu=nullptr);
     static void handleOption(const int& opt);
     void clear();
 public:
