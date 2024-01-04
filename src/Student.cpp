@@ -8,6 +8,10 @@ Student::Student(const std::string& id, const std::string& name,int age, const s
         : id(id), name(name),age(age),password(password), status(status){
 }
 
+virtual ~Student(){
+
+}
+
 const std::string& Student::getId() const {
     return id;
 }
@@ -25,5 +29,5 @@ void setName(std::string & name){
 }
 
 void setAge(int age){
-    age= this->age; 
+    age= this->age;
 }

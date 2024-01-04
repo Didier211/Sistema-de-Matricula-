@@ -16,6 +16,7 @@ private:
     int status;
 public:
     Student(const std::string& id, const std::string& name,int age, const std::string& password, int status);
+    virtual ~Student();
 
     const std::string& getId() const;
     const std::string& getName() const;
