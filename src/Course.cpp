@@ -1,8 +1,8 @@
 //
 // Created by David on 1/1/2024.
 //
-#include "Course.h"
-#include "Professor.h"
+#include "../include/Course.h"
+#include "../include/Professor.h"
 
 Course::Course(const std::string& name, const std::string& code, const Professor& assignedProfessor, double initialGrade)
         : name(name), code(code),  assignedProfessor(new Professor(assignedProfessor)), initialGrade(initialGrade) {

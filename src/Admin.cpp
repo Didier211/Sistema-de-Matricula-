@@ -1,7 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
-#include "Admin.h"
+#include "../include/Admin.h"
 
 Admin::Admin(const std::string& id, const std::string& name, const std::string& password, int status)
         : id(id), name(name), password(password), status(status){
