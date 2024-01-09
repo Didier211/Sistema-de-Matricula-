@@ -31,8 +31,18 @@ public:
 };
 */
 //----Menu Simple
+void Information(string name, string id, string status);
+void MenuLogin();
+void MenuStudent(string name, string id, string status);
+void MenuProfessor(string name, string id, string status);
+void MenuAdmin(string name, string id, string status);
 
-
+void MenuAdminStudent();
+void MenuAdminProfessor();
+void MenuAdminAdmins();
+void MenuAdminCourses();
+void MenuStadistics();
+}
 
 
 #endif //MENU_H

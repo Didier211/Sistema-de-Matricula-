@@ -94,5 +94,233 @@ void Menu::clear(){
 }*/
 
 //---- MENU SIMPLE
+void MenuLogin(){
+    string enteredID, enteredPassword;
+    cout << "National University of Costa Rica" << endl;
+    cout << "Enter ID: ";
+    cin >> enteredID;
+    cout << "Enter Password: ";
+    cin >> enteredPassword;
+    
+};
 
-void menu()
+
+void Information(string name, string id, string status){
+    cout << "Section Information" << endl;
+    cout << "Name: " << name << endl;
+    cout << "ID: " << id << endl;
+    cout << "Status: " << status << endl;
+
+}
+
+void MenuStudent(string name, string id, string status){
+    Information(name,id,status);
+    int option;
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-View Student Courses" << endl;
+        cout << "2-Enroll in Courses" << endl;
+        cout << "3-View Grades" << endl;
+        cout << "4-Exit" << endl;
+
+        cout << "Enter the desired option: ";
+        cin >> option;
+
+        switch (option) {
+            case 1:
+               // viewStudentCourses();
+                break;
+            case 2:
+               // enrollInCourses();
+                break;
+            case 3:
+                //viewGrades();
+                break;
+
+        }
+
+    } while (option != 4);
+
+    cout << "Exiting the program." << endl;
+
+};
+void MenuProfessor(string name, string id, string status){
+
+    Information(name,id,status);
+    int option;
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Administer Grades" << endl;
+        cout << "2-View Students" << endl;
+        cout << "3-View Class Grades" << endl;
+        cout << "4-View Courses" << endl;
+        cout << "5-Exit" << endl;
+
+        cout << "Enter the desired option: ";
+        cin >> option;
+
+        switch (option) {
+            case 1:
+               // administerGrades();
+                break;
+            case 2:
+                //viewStudents();
+                break;
+            case 3:
+              //  viewClassGrades();
+                break;
+            case 4:
+                //  ViewCourses();;
+                break;
+        }
+
+    } while (option != 5);
+
+    cout << "Exiting the program." << endl;
+};
+void MenuAdmin(string name, string id, string status){
+    int option;
+
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Manage Students" << endl;
+        cout << "2-Manage Professors" << endl;
+        cout << "3-Manage Administratives" << endl;
+        cout << "4-Manage Subjects" << endl;
+        cout << "5-View Statistics" << endl;
+        cout << "6-Exit" << endl;
+
+        cout << "Enter the desired option: ";
+        cin >> option;
+
+        switch (option) {
+            case 1:
+                MenuStudent();
+                break;
+            case 2:
+                MenuProfessor();
+                break;
+            case 3:
+                MenuAdminAdmins();
+                break;
+            case 4:
+                MenuAdminCourses();
+                break;
+            case 5:
+                MenuStadistics()
+                break;
+        }
+
+    } while (option != 6);
+
+    cout << "Exiting the program." << endl;
+};
+void MenuAdminStudent(){
+    int menuOption;
+
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Add a new student" << endl;
+        cout << "2-Delete student" << endl;
+        cout << "3-Exit" << endl;
+        cout << "Enter the desired option: ";
+        cin >> menuOption;
+
+        switch (menuOption) {
+            case 1:
+             //   addNewStudent(students);
+                break;
+            case 2:
+              //  deleteStudent(students);
+                break;
+        }
+    } while (menuOption != 3);
+};
+void MenuAdminProfessor(){
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Add a new Professor" << endl;
+        cout << "2-Delete Professor" << endl;
+        cout << "3-Assign Course to Professor" << endl;
+        cout << "4-Exit" << endl;
+        cout << "Enter the desired option: ";
+        cin >> menuOption;
+
+        switch (menuOption) {
+            case 1:
+              //  addNewProfessor(professors);
+                break;
+            case 2:
+             //   deleteProfessor(professors);
+                break;
+            case 3:
+           //     assignCourseToProfessor(professors);
+                break;
+        }
+    } while (menuOption != 4);
+};
+void MenuAdminAdmins(){
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Add a new admin" << endl;
+        cout << "2-Delete admin" << endl;
+        cout << "3-Exit" << endl;
+        cout << "Enter the desired option: ";
+        cin >> menuOption;
+
+        switch (menuOption) {
+            case 1:
+              //  addNewAdmin(admins);
+                break;
+            case 2:
+              //  deleteAdmin(admins);
+                break;
+                // Add more cases for other options as needed
+        }
+    } while (menuOption != 3);
+};
+void MenuStadistics(){
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Add a new Course" << endl;
+        cout << "2-Delete Course" << endl;
+        cout << "3-Exit" << endl;
+        cout << "Enter the desired option: ";
+        cin >> menuOption;
+
+        switch (menuOption) {
+            case 1:
+               // addNewCourse(Course);
+                break;
+            case 2:
+               // deleteCourse(Course);
+                break;
+        }
+    } while (menuOption != 3);
+};
+void MenuAdminCourses(){
+    do {
+        cout << "\n---Menu---" << endl;
+        cout << "1-Best Grades" << endl;
+        cout << "2-Most Failed Course" << endl;
+        cout << "3-Most Passed Course" << endl;
+        cout << "4-Exit" << endl;
+        cout << "Enter the desired option: ";
+        cin >> menuOption;
+
+        switch (menuOption) {
+            case 1:
+                //bestGrades(students);
+                break;
+            case 2:
+                //mostFailedCourse();
+                break;
+            case 3:
+               // mostPassedCourse();
+                break;
+                // Add more cases for other options as needed
+        }
+    } while (menuOption != 4);
+
+    cout << "Exiting the program." << endl;
+}
