@@ -6,25 +6,16 @@
 #define ESTUDIANTES_H
 #include <iostream>
 #include <sstream>
-
+#include"User.h"
 using namespace std;
 
-class Student {
+class Student:public User {
 private:
-    string id;
-    string name;
-    int age;
-    string password;
-    int status;
-public:
-    Student(const string& id, const string& name,int age, const string& password, int status);
-    virtual ~Student();
 
-    const string& getId() const;
-    const string& getName() const;
-    const int getAge() const;
-    void setName(string &);
-    void setAge(int);
+public:
+    Student(const string& id, const string& name, const string& password, int status);
+
+virtual ~Student();
 
 
 };
