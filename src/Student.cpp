@@ -6,10 +6,7 @@
 
 
 Student::Student(const std::string& id, const std::string& name, const std::string& password, int stat)
-        : User(id,name,password,stat){
-
-}
-
+        : User(id,name,password,stat)
 
 
 Student::~Student() {
