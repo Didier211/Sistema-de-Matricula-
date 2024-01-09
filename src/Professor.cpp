@@ -4,16 +4,8 @@
 
 #include "../include/Professor.h"
 
-Professor::Professor(const std::string& id, const std::string& name,const std::string& password, int status)
-        : id(id), name(name), password(password), status(status){
-}
-
-const std::string& Professor::getId() const {
-    return id;
-}
-
-const std::string& Professor::getName() const {
-    return name;
+Professor::Professor(const string& id, const string& name, const string& password, int status)
+        : User(id, name, password, status) {
 }
 
 void Professor::viewCourses() const {
@@ -23,6 +15,7 @@ void Professor::viewCourses() const {
     }
 }
 /*
+ need to fix the next meth
 void Professor::viewStudentsInCourse(const std::string& courseCode) const {
     for (const Course* course : assignedCourses) {
         if (course->getCode() == courseCode) {

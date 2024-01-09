@@ -4,30 +4,20 @@
 
 #ifndef ESTUDIANTES_H
 #define ESTUDIANTES_H
-#include <iostream>
-#include <sstream>
+
+#include "User.h"
 
 using namespace std;
 
-class Student {
-private:
-    string id;
-    string name;
-    int age;
-    string password;
-    int status;
+class Student : public User {
 public:
-    Student(const string& id, const string& name,int age, const string& password, int status);
+    Student(const string& id, const string& name, const string& password, int status);
     virtual ~Student();
 
     const string& getId() const;
     const string& getName() const;
-    const int getAge() const;
-    void setName(string &);
-    void setAge(int);
-
-
+    void setName(const string& name);
 };
 
 
-#endif //PROYECTO_PROGRAMADO_ECHO_ESTUDIANTES_H
+#endif //ESTUDIANTES_H

@@ -4,30 +4,11 @@
 
 #include "../include/Student.h"
 
-Student::Student(const std::string& id, const std::string& name,int age, const std::string& password, int status)
-        : id(id), name(name),age(age),password(password), status(status){
+Student::Student(const string& id, const string& name, const string& password, int status)
+        : User(id, name, password, status) {
+}
+Student::~Student() {
+    // to be done
 }
 
-virtual ~Student(){
 
-}
-
-const std::string& Student::getId() const {
-    return id;
-}
-
-const std::string& Student::getName() const {
-    return name;
-}
-
-const Student::getAge()const{
-    return age;
-}
-
-void setName(std::string & name){
-    name= this->name;
-}
-
-void setAge(int age){
-    age= this->age;
-}
