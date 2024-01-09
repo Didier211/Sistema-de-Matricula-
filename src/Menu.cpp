@@ -46,16 +46,16 @@ void Menu::displayMenu() const {
 
 void Menu::handleUserInput() {
     int userChoice;
-    do{
-        cout<<"\nMenu:\n";
+    do {
+        cout << "\nMenu:\n";
         displayMenu();
-        cout<<"\nEnter your choice";
-        cin>>userChoice;
-        if(userChoice!=0){// 0=exit
+        cout << "\nEnter your choice";
+        cin >> userChoice;
+        if (userChoice != 0) {// 0=exit
             handleOption(userChoice);
         }
-    }while(userChoice!=0);
-
+    } while (userChoice != 0);
+}
 
 //   cout << "Enter your choice: ";
 //   cin >> userChoice;
