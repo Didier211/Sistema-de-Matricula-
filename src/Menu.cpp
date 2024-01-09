@@ -3,10 +3,10 @@
 //
 
 
-#include "../include/Menu.h"
+#include "Menu.h"
 
 using namespace std;
-
+/*
 Menu::Menu():head(nullptr){
     insertOption(0);//exit
     insertOption(1);//opt1
@@ -22,7 +22,7 @@ void Menu::insertOption(const int& opt,Menu* subMenu){
 }
 
 void Menu::displayMenu() const {
-//    Node* current=head;
+    Node* current=head;
 //    while (current != nullptr) {
 //        cout << current->option << endl;
 //        if (current->subMenu != nullptr) {
@@ -91,4 +91,8 @@ void Menu::clear(){
     current=next;
     }
     head=nullptr;
-}
+}*/
+
+//---- MENU SIMPLE
+
+void menu()

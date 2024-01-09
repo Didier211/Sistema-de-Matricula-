@@ -1,8 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
-#include "../include/Course.h"
-#include "../include/Professor.h"
+#include "Course.h"
 
 Course::Course(const std::string& name, const std::string& code, const Professor& assignedProfessor, double initialGrade)
         : name(name), code(code),  assignedProfessor(new Professor(assignedProfessor)), initialGrade(initialGrade) {
@@ -23,7 +22,7 @@ Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
-void Course::addStudent(const Student& student) {
+void Course::addStudent(const Student& students) {
 
     students.push_back(student); // Add the Student object to the vector
     grades.push_back(initialGrade);

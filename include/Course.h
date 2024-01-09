@@ -17,7 +17,7 @@ private:
     std::string code;
     Professor* assignedProfessor;
     double initialGrade; // Initial grade for all students in this course
-    //std::vector<Student> students;
+    std::vector<Student> students;
     std::vector<double> grades;
 
 public:
@@ -28,7 +28,7 @@ public:
     Professor* getAssignedProfessor() const;
 
     // Add a student to the course with a Student object
-    //void addStudent(const Student& student);
+    void addStudent(const Student& student);
 
     // Record a grade for a student
     void recordGrade(const std::string& studentId, double grade);

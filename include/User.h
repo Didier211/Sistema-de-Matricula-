@@ -30,6 +30,6 @@ public:
     void setId(const string& i);
     void setPassword(const string& pass);
     void setStatus(int stat);
-
+    void 
 };
 #endif //USER_H
