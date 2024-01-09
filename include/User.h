@@ -1,7 +1,6 @@
 //
 // Created by David on 1/1/2024.
 //
-
 #ifndef USER_H
 #define USER_H
 
@@ -17,6 +16,7 @@ protected:
     string name;
     string password;
     int status;
+
 public:
     User();
     User(const string& i, const string& n, const string& pass, int stat);

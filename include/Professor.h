@@ -5,28 +5,19 @@
 #ifndef PROFESSOR_H
 #define PROFESSOR_H
 
-#include <iostream>
-#include <sstream>
-#include <vector>
+#include "User.h"
 #include "Course.h"
 
 using namespace std;
 
-class Professor {
+class Professor : public User {
 private:
-    string id;
-    string name;
     vector<Course*> assignedCourses;
-    string password;
-    int status;
-
     Course* findCourse(const string& courseCode) const;
 
 public:
     Professor(const string& id, const string& name, const string& password, int status);
 
-    const string& getId() const;
-    const string& getName() const;
 
     void viewCourses() const;
     void viewStudentsInCourse(const string& courseCode) const;

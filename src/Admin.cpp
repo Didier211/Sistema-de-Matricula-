@@ -3,17 +3,13 @@
 //
 #include "../include/Admin.h"
 
-Admin::Admin(const std::string& id, const std::string& name, const std::string& password, int status)
-        : id(id), name(name), password(password), status(status){
+Admin::Admin(const string& id, const string& name, const string& password, int status)
+        : User(id, name, password, status) {
 }
 
-const std::string& Admin::getId() const {
-    return id;
-}
 
-const std::string& Admin::getName() const {
-    return name;
-}
+
+
 
 //void Admin::addStudent(const std::string& studentId, const std::string& studentName, const std::string& password) {
 //    students.emplace_back(studentId, studentName, password, 3);  // Status 3 for students
@@ -50,7 +46,7 @@ void Admin::deleteAdmin(const std::string& adminId) {
 }
 
 // need fix
-void Admin::addCourse(const std::string& courseName, const std::string& courseCode) {
+void Admin::addCourse(const string& courseName, const string& courseCode) {
     courses.emplace_back(courseName, courseCode, nullptr, 0.0);  // Assuming initial grade is 0.0
 }
 
