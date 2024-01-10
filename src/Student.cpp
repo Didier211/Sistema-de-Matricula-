@@ -3,14 +3,13 @@
 //
 
 #include "Student.h"
-<<<<<<< HEAD
-=======
 
 
-Student::Student(const std::string& id, const std::string& name, const std::string& password, int stat)
-        : User(id,name,password,stat)
 
->>>>>>> e979a16dcd2df47dee43d019597f4a54f69321fb
+Student::Student(const string& i, const string& n, const string& pass, int stat)
+        : User(i,n,pass,stat){}
+
+
 
 Student::~Student() {
     // to be done

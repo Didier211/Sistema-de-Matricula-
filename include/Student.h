@@ -13,7 +13,7 @@ using namespace std;
 
 class Student : public User {
 public:
-    Student(const string& id, const string& name, const string& password, int status);
+    Student(const string& i, const string& n, const string& pass, int stat);
     virtual ~Student();
 };
 
