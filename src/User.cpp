@@ -27,22 +27,22 @@ int User::getStatus() const {
     return status;
 }
 
-void User::setName(const std::string& name) {
-    name = name;
+void User::setName(const std::string& n) {
+    name = n;
 }
 
-void User::setId(const std::string& id) {
-    id = id;
+void User::setId(const std::string& i) {
+    id = i;
 }
 
-void User::setPassword(const std::string& password) {
-    password = password;
+void User::setPassword(const std::string& pass) {
+    password = pass;
 }
 
-void User::setStatus(int status) {
+void User::setStatus(int stat) {
     // need a text to explain
     //1-Admin
     //2-Professor
     //3-Student
-    status = status;
+    status = stat;
 }
