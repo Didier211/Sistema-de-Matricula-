@@ -2,7 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
-#include "../include/User.h"
+#include "User.h"
 User::User() : status(0) {
     // Default constructor
 }

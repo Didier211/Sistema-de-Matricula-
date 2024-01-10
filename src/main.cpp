@@ -1,7 +1,7 @@
 //
 //
 #include <iostream>
-#include "../include/Menu.h"
+#include "Menu.h"
 
 using namespace std;
 int main() {

@@ -1,7 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
-#include "../include/Admin.h"
+#include "Admin.h"
 
 Admin::Admin(const string& id, const string& name, const string& password, int status)
         : User(id, name, password, status) {
