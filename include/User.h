@@ -26,10 +26,10 @@ public:
     const string& getPassword() const;
     int getStatus() const;
 
-    void setName(const string& n);
-    void setId(const string& i);
-    void setPassword(const string& pass);
-    void setStatus(int stat);
+    void setName(const string& name);
+    void setId(const string& id);
+    void setPassword(const string& password);
+    void setStatus(int status);
     //void ;
 };
 #endif //USER_H
