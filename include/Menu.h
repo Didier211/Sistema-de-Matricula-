@@ -1,16 +1,16 @@
 //
-// Created by sebas on 21/12/2023.
+// Created by Sebas on 21/12/2023.
 //
 
-#ifndef PROYECTO_PROGRAMADO_ECHO_MENU_H
-#define PROYECTO_PROGRAMADO_ECHO_MENU_H
+#ifndef MENU_H
+#define MENU_H
 
 #include <iostream>
 #include <sstream>
 
 // \class Menu
 // \brief The menu class represent a Menu
-
+/*
 class Menu{
 private:
     struct Node {
@@ -29,7 +29,20 @@ public:
     void displayMenu() const;
     void handleUserInput();
 };
+*/
+//----Menu Simple
+void Information(string name, string id, string status);
+void MenuLogin();
+void MenuStudent(string name, string id, string status);
+void MenuProfessor(string name, string id, string status);
+void MenuAdmin(string name, string id, string status);
+
+void MenuAdminStudent();
+void MenuAdminProfessor();
+void MenuAdminAdmins();
+void MenuAdminCourses();
+void MenuStadistics();
+}
 
 
-
-#endif //PROYECTO_PROGRAMADO_ECHO_MENU_H
+#endif //MENU_H
