@@ -4,8 +4,8 @@
 
 #include "Professor.h"
 
-Professor::Professor(const string& id, const string& name, const string& password, int status)
-        : User(id, name, password, status) {
+Professor::Professor(const string& I, const string& N, const string& pass, int stat)
+        : User(I, N, pass, stat) {
 }
 
 void Professor::viewCourses() const {

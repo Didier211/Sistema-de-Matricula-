@@ -3,8 +3,8 @@
 //
 #include "Admin.h"
 
-Admin::Admin(const string& id, const string& name, const string& password, int status)
-        : User(id, name, password, status) {
+Admin::Admin(const string& I, const string& N, const string& pass, int stat)
+        : User(I, N, pass, stat) {
 }
 
 

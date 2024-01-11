@@ -18,7 +18,7 @@ private:
     vector<Admin> admins;
     vector<Course> courses;
 public:
-    Admin(const string& id, const string& name, const string& password, int status);
+    Admin(const string& I, const string& N, const string& pass, int stat);
 
     //need to be seen
     //const string& getId() const;

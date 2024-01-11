@@ -16,9 +16,7 @@ private:
     Course* findCourse(const string& courseCode) const;
 
 public:
-    Professor(const string& id, const string& name, const string& password, int status);
-
-
+    Professor(const string& I, const string& N, const string& pass, int stat);
     void viewCourses() const;
     void viewStudentsInCourse(const string& courseCode) const;
     void updateGrade(const string& studentId, const string& courseCode, double newGrade);

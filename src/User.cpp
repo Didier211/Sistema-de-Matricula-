@@ -7,8 +7,8 @@ User::User() : status(0) {
     // Default constructor
 }
 
-User::User(const string& id, const string& name, const string& password, int status)
-        : id(id), name(name), password(password), status(status) {
+User::User(const string& I, const string& N, const string& pass, int stat)
+        : id(I), name(N), password(pass), status(stat) {
 }
 
 const string& User::getId() const {
@@ -27,12 +27,12 @@ int User::getStatus() const {
     return status;
 }
 
-void User::setName(const std::string& n) {
-    name = n;
+void User::setName(const std::string& N) {
+    name = N;
 }
 
-void User::setId(const std::string& i) {
-    id = i;
+void User::setId(const std::string& I) {
+    id = I;
 }
 
 void User::setPassword(const std::string& pass) {

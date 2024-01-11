@@ -19,15 +19,15 @@ protected:
 
 public:
     User();
-    User(const string& i, const string& n, const string& pass, int stat);
+    User(const string& I, const string& N, const string& pass, int stat);
 
     const string& getId() const;
     const string& getName() const;
     const string& getPassword() const;
     int getStatus() const;
 
-    void setName(const string& n) ;
-    void setId(const string& i);
+    void setName(const string& N) ;
+    void setId(const string& I);
     void setPassword(const string& pass);
     void setStatus(int stat);
     //void ;
