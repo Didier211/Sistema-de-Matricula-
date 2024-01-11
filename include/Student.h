@@ -15,6 +15,8 @@ class Student : public User {
 public:
     Student(const string& I, const string& N, const string& pass, int stat);
     virtual ~Student();
+
+
 };
 
 
