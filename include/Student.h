@@ -2,6 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
+/*
 #ifndef STUDENT_H
 #define STUDENT_H
 
@@ -21,3 +22,4 @@ public:
 
 
 #endif //STUDENT_H
+*/

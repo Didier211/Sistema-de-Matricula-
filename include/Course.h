@@ -1,6 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
+/*
 #ifndef COURSE_H
 #define COURSE_H
 
@@ -40,4 +41,4 @@ public:
     void setAssignedProfessor(Professor* professor);
 };
 
-#endif // COURSE_H
+#endif // COURSE_H*/

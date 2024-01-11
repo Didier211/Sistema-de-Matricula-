@@ -2,6 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
+/*
 #include "User.h"
 User::User() : status(0) {
     // Default constructor
@@ -45,4 +46,4 @@ void User::setStatus(int stat) {
     //2-Professor
     //3-Student
     status = stat;
-}
+}*/

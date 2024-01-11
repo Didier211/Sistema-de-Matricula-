@@ -35,7 +35,6 @@ void Menu::displayMenu() const {
 //        current = current->next;
 //    }
 
-    Node* current=head;
     while(current!=nullptr){
         cout<<current->option<<endl;
         current=current->next;
@@ -46,7 +45,7 @@ void Menu::displayMenu() const {
 
 void Menu::handleUserInput() {
     int userChoice;
-    do {
+   /* do {
         cout << "\nMenu:\n";
         displayMenu();
         cout << "\nEnter your choice";
@@ -54,25 +53,30 @@ void Menu::handleUserInput() {
         if (userChoice != 0) {// 0=exit
             handleOption(userChoice);
         }
-    } while (userChoice != 0);
+    } while (userChoice != 0);*/
+
+    cout << "Enter your choice: ";
+    cin >> userChoice;
+    Node *current = head;
+    while (current != nullptr) {
+        if (current->option == userChoice) {
+            if (current->subMenu != nullptr) {
+                current->subMenu->
+
+                        handleUserInput();  // Manejar entrada del submenú
+            } else {
+                handleOption(userChoice);  // Manejar la opción seleccionada
+            }
+            return;
+        }
+        current = current->next;
+    }
+    cout << "Invalid option. Please enter a valid option." <<
+         endl;
 }
 
-//   cout << "Enter your choice: ";
-//   cin >> userChoice;
-//    Node* current = head;
-//    while (current != nullptr) {
-//        if (current->option == userChoice) {
-//            if (current->subMenu != nullptr) {
-//                current->subMenu->handleUserInput();  // Manejar entrada del submenú
-//            } else {
-//                handleOption(userChoice);  // Manejar la opción seleccionada
-//            }
-//            return;
-//        }
-//        current = current->next;
-//    }
-//    cout << "Invalid option. Please enter a valid option." <<endl;
-//}
+
+
 
 
 void Menu::handleOption(const int &opt) {

@@ -2,6 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
+/*
 #include "Professor.h"
 
 Professor::Professor(const string& I, const string& N, const string& pass, int stat)
@@ -14,6 +15,7 @@ void Professor::viewCourses() const {
         std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
     }
 }
+*/
 /*
  need to fix the next meth
 void Professor::viewStudentsInCourse(const std::string& courseCode) const {
@@ -29,7 +31,8 @@ void Professor::viewStudentsInCourse(const std::string& courseCode) const {
     }
     std::cout << "Error: Course " << courseCode << " not found." << std::endl;
 }
-*/
+*//*
+
 void Professor::updateGrade(const std::string& studentId, const std::string& courseCode, double newGrade) {
     for (Course* course : assignedCourses) {
         if (course->getCode() == courseCode) {
@@ -73,3 +76,4 @@ Course* Professor::findCourse(const std::string& courseCode) const {
     }
     return nullptr; // Course not found
 }
+*/

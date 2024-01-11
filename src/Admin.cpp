@@ -1,6 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
+/*
 #include "Admin.h"
 
 Admin::Admin(const string& I, const string& N, const string& pass, int stat)
@@ -22,11 +23,13 @@ void Admin::deleteStudent(const std::string& studentId) {
 void Admin::addProfessor(const std::string& professorId, const std::string& professorName, const std::string& password) {
     professors.emplace_back(professorId, professorName, password, 2);  // Status 2 for professors
 }
+*/
 /*
 void Admin::deleteProfessor(const std::string& professorId) {
 //need to search
 }
-*/
+*//*
+
 void Admin::assignCourseToProfessor(const std::string& professorId, const std::string& courseCode) {
     for (Professor& professor : professors) {
         if (professor.getId() == professorId) {
@@ -60,4 +63,4 @@ void Admin::findBestAverage() const {
 
 void Admin::listMostFailedCourses() const {
     // not ready
-}
+}*/
