@@ -10,7 +10,7 @@
 
 // \class Menu
 // \brief The menu class represent a Menu
-/*
+
 class Menu{
 private:
     struct Node {
@@ -29,7 +29,7 @@ public:
     void displayMenu() const;
     void handleUserInput();
 };
-*/
+/*
 //----Menu Simple
 void Information(string name, string id, string status);
 void MenuLogin();
@@ -43,6 +43,6 @@ void MenuAdminAdmins();
 void MenuAdminCourses();
 void MenuStadistics();
 }
-
+*/
 
 #endif //MENU_H
