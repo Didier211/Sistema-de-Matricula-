@@ -61,9 +61,7 @@ void Menu::handleUserInput() {
     while (current != nullptr) {
         if (current->option == userChoice) {
             if (current->subMenu != nullptr) {
-                current->subMenu->
-
-                        handleUserInput();  // Manejar entrada del submenú
+                current->subMenu->handleUserInput();  // Manejar entrada del submenú
             } else {
                 handleOption(userChoice);  // Manejar la opción seleccionada
             }
