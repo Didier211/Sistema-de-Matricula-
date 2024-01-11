@@ -6,8 +6,8 @@
 
 
 
-Student::Student(const string& i, const string& n, const string& pass, int stat)
-        : User(i,n,pass,stat){}
+Student::Student(const string& I, const string& N, const string& pass, int stat)
+        : User(I,N,pass,stat){}
 
 
 
