@@ -7,7 +7,8 @@
 
 using namespace std;
 
-Menu::Menu():head(nullptr){
+Menu::Menu(){
+    head= nullptr;
     insertOption(0);//exit
     insertOption(1);//opt1
     insertOption(2);//opt2
@@ -57,8 +58,8 @@ void Menu::handleUserInput() {
 
     cout << "Enter your choice: ";
     cin >> userChoice;
-    Node *current = head;
-    while (current != nullptr) {
+    Node* current = head;
+    while (userChoice != 0) {
         if (current->option == userChoice) {
             if (current->subMenu != nullptr) {
                 current->subMenu->handleUserInput();  // Manejar entrada del submenú
