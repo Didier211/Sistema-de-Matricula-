@@ -9,7 +9,7 @@ using namespace std;
 
 Menu::Menu(){
     head= nullptr;
-    insertOption(0);//exit
+    insertOption(0,new Menu());//exit
     insertOption(1);//opt1
     insertOption(2);//opt2
     insertOption(3);//opt3
