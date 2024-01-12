@@ -8,23 +8,51 @@ int main() {
     system("cls");
     cout << "Universidad Nacional de Costa Rica" << endl;
 
-    Menu subMenu1("Submenu 1", {
+    Menu subSubMenuAdminCourses("Professor-view", {
             {"Sub-option 1", nullptr},
             {"Sub-option 2", nullptr},
             {"Back",         nullptr}
     });
 
-    Menu subMenu2("Submenu 2", {
-            {"Sub-option A", nullptr},
-            {"Sub-option B", nullptr},
+    Menu subSubMenuAdminProfessor("Professor-view", {
+            {"Enter-professor", nullptr},
+            {"Eliminate-professor", nullptr},
             {"Back",         nullptr}
     });
 
-    Menu mainMenu("Main Menu", {
-            {"opt1", &subMenu1},
-            {"opt2", &subMenu2},
+    Menu subSubMenuAdminStudent("Manage-students", {
+            {"Enter-student", nullptr},
+            {"Eliminate-student", nullptr},
+            {"Back",         nullptr}
+    });
+
+    Menu subMenuProfessor("Professor-view", {
+            {"Sub-option 1", nullptr},
+            {"Sub-option 2", nullptr},
+            {"Back",         nullptr}
+    });
+
+    Menu subMenuStudent("Student-view", {
+            {"View-courses", nullptr},
+            {"enroll-courses", nullptr},
+            {"View-grades",         nullptr},
+            {"Back",         nullptr}
+    });
+
+    Menu subMenuAdmin("Admin-view", {
+            {"Manage-students",&subSubMenuAdminStudent},
+            {"Manage-professors",&subSubMenuAdminProfessor},
+            {"Manage-courses",&subSubMenuAdminCourses},
+            {"Back",         nullptr}
+    });
+
+    Menu mainMenu("--------Menu--------", {
+            {"professor-view", &subMenuProfessor},
+            {"Student-view", &subMenuStudent},
+            {"Admin-view",&subMenuAdmin},
             {"Exit", nullptr}
     });
+
 
     mainMenu.handleUserInput();
 
