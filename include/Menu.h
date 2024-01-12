@@ -7,7 +7,7 @@
 
 #include <iostream>
 #include <sstream>
-
+#include <vector>
 // \class Menu
 // \brief The menu class represent a Menu
 
@@ -17,32 +17,23 @@ private:
         int option;
         Node* next;
         Menu* subMenu;
-        Node(int opt, Node* nxt = nullptr, Menu* sub = nullptr) : option(opt), next(nxt), subMenu(sub) {}
     };
     Node* head;
-    void insertOption(const int& opt,Menu* subMenu=nullptr);
-    static void handleOption(const int& opt);
+    std::string title;
+    bool dynamicallyAllocated;
+    void insertOption(const int& opt,Menu* subMenu);
     void clear();
 public:
-    Menu();
+    struct Option{
+        std::string name;
+        Menu* subMenu;
+    };
+    explicit Menu(const std::string &title,const std::vector<Option>&options);
     ~Menu();
     void displayMenu() const;
     void handleUserInput();
+    bool isDynamicallyAllocated() const;
+    void setDynamicallyAllocated(bool dynamicallyAllocated);
 };
-/*
-//----Menu Simple
-void Information(string name, string id, string status);
-void MenuLogin();
-void MenuStudent(string name, string id, string status);
-void MenuProfessor(string name, string id, string status);
-void MenuAdmin(string name, string id, string status);
-
-void MenuAdminStudent();
-void MenuAdminProfessor();
-void MenuAdminAdmins();
-void MenuAdminCourses();
-void MenuStadistics();
-}
-*/
 
 #endif //MENU_H

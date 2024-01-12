@@ -9,10 +9,10 @@ using namespace std;
 
 Menu::Menu(){
     head= nullptr;
-    insertOption(0,new Menu());//exit
-    insertOption(1);//opt1
-    insertOption(2);//opt2
-    insertOption(3);//opt3
+    insertOption(0,nullptr);//exit
+    insertOption(1,nullptr);//opt1
+    insertOption(2,nullptr);//opt2
+    insertOption(3,nullptr);//opt3
 }
 Menu::~Menu(){
     clear();
