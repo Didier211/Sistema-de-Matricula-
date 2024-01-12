@@ -8,13 +8,13 @@ int main() {
     system("cls");
     cout << "Universidad Nacional de Costa Rica" << endl;
 
-    Menu subSubMenuAdminCourses("Professor-view", {
+    Menu subSubMenuAdminCourses("Manage-courses", {
             {"Sub-option 1", nullptr},
             {"Sub-option 2", nullptr},
             {"Back",         nullptr}
     });
 
-    Menu subSubMenuAdminProfessor("Professor-view", {
+    Menu subSubMenuAdminProfessor("Manage-professors", {
             {"Enter-professor", nullptr},
             {"Eliminate-professor", nullptr},
             {"Back",         nullptr}
