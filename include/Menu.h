@@ -14,25 +14,34 @@
 class Menu{
 private:
     struct Node {
-        int option;
-        Node* next;
-        Menu* subMenu;
+        std::string option;
+        Menu *subMenu;
+        Node *next;
     };
-    Node* head;
+
+    Node *head;
     std::string title;
     bool dynamicallyAllocated;
-    void insertOption(const int& opt,Menu* subMenu);
+
+    void insertOption(const std::string &opt, Menu *subMenu);
+
     void clear();
 public:
-    struct Option{
+    struct Option {
         std::string name;
-        Menu* subMenu;
+        Menu *subMenu;
     };
-    explicit Menu(const std::string &title,const std::vector<Option>&options);
+
+    explicit Menu(const std::string &title, const std::vector<Option> &options);
+
     ~Menu();
+
     void displayMenu() const;
+
     void handleUserInput();
+
     bool isDynamicallyAllocated() const;
+
     void setDynamicallyAllocated(bool dynamicallyAllocated);
 };
 
