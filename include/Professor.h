@@ -2,7 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
-/*
+
 #ifndef PROFESSOR_H
 #define PROFESSOR_H
 
@@ -27,4 +27,4 @@ public:
 };
 
 #endif // PROFESSOR_H
-*/
+

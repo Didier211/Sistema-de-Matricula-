@@ -1,7 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
-/*
+
 #include "Course.h"
 
 #include "Professor.h"
@@ -55,4 +55,4 @@ void Course::printInfo() const {
                   << " | Grade: " << grades[i] << std::endl;
     }
 }
-*/
+

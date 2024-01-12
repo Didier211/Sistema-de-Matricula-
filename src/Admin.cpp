@@ -1,7 +1,7 @@
 //
 // Created by David on 1/1/2024.
 //
-/*
+
 #include "Admin.h"
 
 Admin::Admin(const string& I, const string& N, const string& pass, int stat)
@@ -63,4 +63,4 @@ void Admin::findBestAverage() const {
 
 void Admin::listMostFailedCourses() const {
     // not ready
-}*/
+}
