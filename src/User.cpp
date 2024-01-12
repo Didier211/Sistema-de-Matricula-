@@ -2,15 +2,13 @@
 // Created by David on 1/1/2024.
 //
 
-/*
+
 #include "User.h"
-User::User() : status(0) {
+User::User() : id("default"),name("default"),password("default"),status(0) {
     // Default constructor
 }
 
-User::User(const string& I, const string& N, const string& pass, int stat)
-        : id(I), name(N), password(pass), status(stat) {
-}
+User::User(const string& I, const string& N, const string& pass, int stat): id(I), name(N), password(pass), status(stat) {}
 
 const string& User::getId() const {
     return id;
@@ -46,4 +44,4 @@ void User::setStatus(int stat) {
     //2-Professor
     //3-Student
     status = stat;
-}*/
+}
