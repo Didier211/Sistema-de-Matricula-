@@ -13,17 +13,12 @@ using namespace std;
 
 class Admin : public User {
 private:
-
-    //std::vector<Student> students;
-    vector<Professor> professors;
+    //vector<Student> students;
+    vector<Professor*> professors;
     vector<Admin> admins;
     vector<Course> courses;
 public:
     Admin(const string& I, const string& N, const string& pass, int stat);
-
-    //need to be seen
-    //const string& getId() const;
-   // const string& getName() const;
 
     // Methods for student management
     void addStudent(const string& studentId, const string& studentName, const string& password);
