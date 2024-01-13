@@ -6,5 +6,17 @@
 #include "Student.h"
 Student::Student(const string& I, const string& N, const string& pass, int stat): User(I,N,pass,stat){}
 Student::~Student() {
-    // to be done
+
 }
+
+void Student :: viewCourses() const{
+    std::cout << "Courses taught by Professor " << name << ":" << std::endl;
+    for (const Course* course : enrolledCourses) {
+        std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
+
+}
+
+
+
+
+// to be done
