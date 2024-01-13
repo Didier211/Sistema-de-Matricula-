@@ -22,11 +22,7 @@ void Professor::viewStudentsInCourse(const std::string& courseCode) const {
     for (const Course* course : assignedCourses) {
         if (course->getCode() == courseCode) {
             std::cout << "Students in Course " << courseCode << ":" << std::endl;
-            const std::vector<Student>& students = course->getStudents();
-            for (const Student& student : students) {
-                std::cout << "Student ID: " << student.getId() << " | Name: " << student.getName() << std::endl;
-            }
-            return;
+            course->printInfo();
         }
     }
     std::cout << "Error: Course " << courseCode << " not found." << std::endl;
