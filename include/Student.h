@@ -9,6 +9,7 @@
 
 
 #include "User.h"
+#include"Course.h"
 
 using namespace std;
 
@@ -18,8 +19,8 @@ public:
     virtual ~Student();
 
 void viewCourses() const;
-void addCourse()const;
-void viewGrades()const; 
+void addCourse();
+void viewGrades()const;
 };
 
 
