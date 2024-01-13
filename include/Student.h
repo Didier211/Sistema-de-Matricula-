@@ -6,8 +6,6 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
-
-
 #include "User.h"
 #include "Course.h"
 using namespace std;
