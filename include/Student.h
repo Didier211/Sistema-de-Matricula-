@@ -18,7 +18,8 @@ public:
     virtual ~Student();
 
 void viewCourses() const;
-
+void addCourse()const;
+void viewGrades()const; 
 };
 
 
