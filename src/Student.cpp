@@ -26,5 +26,6 @@ void Student ::addCourse(Course &course) {
     }
 
     // Assign the Student to the course
+    course.addStudent(this);
     enrolledCourses.push_back(&course);
 }
