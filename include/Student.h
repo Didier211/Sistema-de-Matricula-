@@ -17,6 +17,7 @@ public:
     Student(const string& I, const string& N, const string& pass, int stat);
     virtual ~Student();
 
+void viewCourses() const;
 
 };
 
