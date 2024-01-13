@@ -16,6 +16,7 @@ void Student :: viewCourses() const {
     }
 }
 
-void Student ::addCourse() {
+void Student ::addCourse(Course &course) {
+
 
 }
