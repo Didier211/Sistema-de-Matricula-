@@ -29,3 +29,7 @@ void Student ::addCourse(Course &course) {
     course.addStudent(this);
     enrolledCourses.push_back(&course);
 }
+
+void Student::viewGrades() const {
+    
+}
