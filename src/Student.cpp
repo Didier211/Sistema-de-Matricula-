@@ -9,14 +9,13 @@ Student::~Student() {
 
 }
 
-void Student :: viewCourses() const{
-    std::cout << "Courses taught by Professor " << name << ":" << std::endl;
-    for (const Course* course : enrolledCourses) {
+void Student :: viewCourses() const {
+    std::cout << "Student's Enrolled Courses " << name << ":" << std::endl;
+    for (const Course *course: enrolledCourses) {
         std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
-
+    }
 }
 
+void Student ::addCourse() {
 
-
-
-// to be done
+}
