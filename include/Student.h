@@ -13,12 +13,9 @@ using namespace std;
 class Student : public User {
 private:
     vector<Course*> enrolledCourses;
-
-
 public:
-    Student(const string& I, const string& N, const string& pass, int stat);
-    virtual ~Student();
-
+Student(const string& I, const string& N, const string& pass, int stat);
+virtual ~Student();
 void viewCourses() const;
 void addCourse(Course& course);
 void viewGrades()const;
