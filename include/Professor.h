@@ -14,7 +14,8 @@ using namespace std;
 class Professor : public User {
 private:
     vector<Course*> assignedCourses;
-  //  Course* findCourse(const string& courseCode) const; //esto esta de mas porque con el vector de arriba salen todos los cursos que el profesor da
+    vector<Student*> students;
+
 
 public:
     Professor(const string& I, const string& N, const string& pass, int stat);
@@ -23,7 +24,7 @@ public:
     void updateGrade(const string& studentId, const string& courseCode, double newGrade);
     void viewCourseGrades(const string& courseCode) const;
     void addCourse(Course& course);
-
+    Course* findCourse(const string &courseCode) const;
 };
 
 #endif // PROFESSOR_H
