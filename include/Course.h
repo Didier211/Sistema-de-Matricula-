@@ -16,7 +16,7 @@ class Course {
 private:
     std::string name;
     std::string code;
-    Professor* assignedProfessor;
+    Professor* assignedProfessor ;
     double initialGrade; // Initial grade for all students in this course
     std::vector<Student> students;
     std::vector<double> grades;
@@ -26,7 +26,7 @@ public:
 
     const std::string& getName() const;
     const std::string& getCode() const;
-    Professor* getAssignedProfessor() const;
+   /* Professor* getAssignedProfessor() const;*/
 
     // Add a student to the course with a Student object
     void addStudent(const Student& student);

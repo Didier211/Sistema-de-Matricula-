@@ -22,22 +22,22 @@ void Course::setAssignedProfessor(Professor* professor) {
     assignedProfessor = professor;
 }
 
-Professor* Course::getAssignedProfessor() const {
+/*Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
-}
+}*/
 
-void Course::addStudent(const Student& students) {
+void Course::addStudent(const Student& student) {
 
-    students.push_back(students); // Add the Student object to the vector
+    students.push_back(student); // Agregar el objeto Student al final del vector
     grades.push_back(initialGrade);
 }
 
 void Course::recordGrade(const std::string& studentId, double grade) {
     // Find the student in the vector and record the grade
-    for (int i = 0; i < students.size(); ++i) {
-        if (students[i].getId() == studentId) {
-            grades[i] = grade;
-            return;
+    for (const Student& student: students) {
+        if (student.getId() == studentId) {
+            grades.push_back(grade);
+            std::cout<<"Grade saved successfully"<<std::endl;
         }
     }
 
@@ -47,12 +47,17 @@ void Course::recordGrade(const std::string& studentId, double grade) {
 
 void Course::printInfo() const {
     std::cout << "Course: " << name << " | NCR: (" << code << ")" << std::endl;
-    std::cout << "Professor: " << assignedProfessor->getName() << std::endl;
+    if (assignedProfessor != nullptr)
+        std::cout << "Professor: " << assignedProfessor->getName() << std::endl;
+    else {
+        std::cout << "No assigned professor." << std::endl;
+    }
+
 
     // Print information about each student and their grade
-    for (size_t i = 0; i < students.size(); ++i) {
-        std::cout << "Student: " << students[i].getId() << " | Name: " << students[i].getName()
-                  << " | Grade: " << grades[i] << std::endl;
+    for ( const Student& student:students) {
+        std::cout << "Student: " << student.getId() << " | Name: " << student.getName()
+                  << " | Grade: " << grades << std::endl;
     }
 }
 
