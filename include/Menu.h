@@ -11,7 +11,7 @@
 // \class Menu
 // \brief The menu class represent a Menu
 
-class Menu{
+class Menu {
 private:
     struct Node {
         std::string option;
@@ -26,6 +26,7 @@ private:
     void insertOption(const std::string &opt, Menu *subMenu);
 
     void clear();
+
 public:
     struct Option {
         std::string name;

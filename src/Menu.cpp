@@ -10,11 +10,11 @@ Menu::Menu(const std::string &title, const std::vector<Option> &options)
     }
 }
 
-Menu::~Menu(){
+Menu::~Menu() {
     clear();
 }
 
-void Menu::insertOption(const std::string &opt,Menu *subMenu) {
+void Menu::insertOption(const std::string &opt, Menu *subMenu) {
     Node *newNode = new Node{opt, subMenu, head};
     head = newNode;
 }
@@ -48,13 +48,13 @@ void Menu::handleUserInput() {
     } while (userChoice != "Exit" && userChoice != "Back");
 }
 
-void Menu::clear(){
-    Node* current=head;
-    while(current!=nullptr){
-    Node* next=current->next;
-    delete current;
-    current=next;
+void Menu::clear() {
+    Node *current = head;
+    while (current != nullptr) {
+        Node *next = current->next;
+        delete current;
+        current = next;
     }
-    head=nullptr;
+    head = nullptr;
 }
 

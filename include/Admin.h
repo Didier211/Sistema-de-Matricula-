@@ -13,32 +13,38 @@ using namespace std;
 
 class Admin : public User {
 private:
-    //vector<Student> students;
+    vector<Student> students;
     vector<Professor*> professors;
     vector<Admin> admins;
     vector<Course> courses;
 public:
-    Admin(const string& I, const string& N, const string& pass, int stat);
+    Admin(const string &I, const string &N, const string &pass, int stat);
 
     // Methods for student management
-    void addStudent(const string& studentId, const string& studentName, const string& password);
-    void deleteStudent(const string& studentId);
+    void addStudent(const string &studentId, const string &studentName, const string &password);
+
+    void deleteStudent(const string &studentId);
 
     // Methods for professor management
-    void addProfessor(const string& professorId, const string& professorName, const string& password);
-    void deleteProfessor(const string& professorId);
-    void assignCourseToProfessor(const string& professorId, const string& courseCode);
+    void addProfessor(const string &professorId, const string &professorName, const string &password);
+
+    void deleteProfessor(const string &professorId);
+
+    void assignCourseToProfessor(const string &professorId, const string &courseCode);
 
     // Methods for admin management
-    void addAdmin(const string& adminId, const string& adminName, const string& password);
-    void deleteAdmin(const string& adminId);
+    void addAdmin(const string &adminId, const string &adminName, const string &password);
+
+    void deleteAdmin(const string &adminId);
 
     // Methods for course management
-    void addCourse(const string& courseName, const string& courseCode);
-    void deleteCourse(const string& courseCode);
+    void addCourse(const string &courseName, const string &courseCode);
+
+    void deleteCourse(const string &courseCode);
 
     // Additional functions
     void findBestAverage() const;
+
     void listMostFailedCourses() const;
 };
 

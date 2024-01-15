@@ -7,18 +7,20 @@
 #include "Professor.h"
 
 
-Course::Course(const std::string& name, const std::string& code, const Professor& assignedProfessor, double initialGrade)
-        : name(name), code(code),  assignedProfessor((Professor*)&assignedProfessor), initialGrade(initialGrade) {
+Course::Course(const std::string &name, const std::string &code, const Professor &assignedProfessor,
+               double initialGrade)
+        : name(name), code(code), assignedProfessor((Professor *) &assignedProfessor), initialGrade(initialGrade) {
 }
 
-const std::string& Course::getName() const {
+const std::string &Course::getName() const {
     return name;
 }
 
-const std::string& Course::getCode() const {
+const std::string &Course::getCode() const {
     return code;
 }
-void Course::setAssignedProfessor(Professor* professor) {
+
+void Course::setAssignedProfessor(Professor *professor) {
     assignedProfessor = professor;
 }
 
@@ -26,18 +28,18 @@ void Course::setAssignedProfessor(Professor* professor) {
     return assignedProfessor;
 }*/
 
-void Course::addStudent(const Student& student) {
+void Course::addStudent(const Student &student) {
 
     students.push_back(student); // Agregar el objeto Student al final del vector
     grades.push_back(initialGrade);
 }
 
-void Course::recordGrade(const std::string& studentId, double grade) {
+void Course::recordGrade(const std::string &studentId, double grade) {
     // Find the student in the vector and record the grade
-    for (const Student& student: students) {
+    for (const Student &student: students) {
         if (student.getId() == studentId) {
             grades.push_back(grade);
-            std::cout<<"Grade saved successfully"<<std::endl;
+            std::cout << "Grade saved successfully" << std::endl;
         }
     }
 
@@ -55,7 +57,7 @@ void Course::printInfo() const {
 
 
     // Print information about each student and their grade
-    for ( const Student& student:students) {
+    for (const Student &student: students) {
         std::cout << "Student: " << student.getId() << " | Name: " << student.getName()
                   << " | Grade: " << grades << std::endl;
     }

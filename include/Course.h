@@ -16,29 +16,30 @@ class Course {
 private:
     std::string name;
     std::string code;
-    Professor* assignedProfessor ;
+    Professor *assignedProfessor;
     double initialGrade; // Initial grade for all students in this course
     std::vector<Student> students;
     std::vector<double> grades;
 
 public:
-    Course(const std::string& name, const std::string& code, const Professor& assignedProfessor, double initialGrade);
+    Course(const std::string &name, const std::string &code, const Professor &assignedProfessor, double initialGrade);
 
-    const std::string& getName() const;
-    const std::string& getCode() const;
-   /* Professor* getAssignedProfessor() const;*/
+    const std::string &getName() const;
+
+    const std::string &getCode() const;
+    /* Professor* getAssignedProfessor() const;*/
 
     // Add a student to the course with a Student object
-    void addStudent(const Student& student);
+    void addStudent(const Student &student);
 
     // Record a grade for a student
-    void recordGrade(const std::string& studentId, double grade);
+    void recordGrade(const std::string &studentId, double grade);
 
     // Print information about the course, including students and grades
     void printInfo() const;
     // Assign the professor to the course
 
-    void setAssignedProfessor(Professor* professor);
+    void setAssignedProfessor(Professor *professor);
 };
 
 #endif // COURSE_H
