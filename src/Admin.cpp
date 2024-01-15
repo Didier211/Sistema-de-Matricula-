@@ -12,9 +12,9 @@ Admin::Admin(const string& I, const string& N, const string& pass, int stat)
 
 
 
-//void Admin::addStudent(const std::string& studentId, const std::string& studentName, const std::string& password) {
-//    students.emplace_back(studentId, studentName, password, 3);  // Status 3 for students
-//}
+void Admin::addStudent(const std::string& studentId, const std::string& studentName, const std::string& password) {
+    students.emplace_back(studentId, studentName, password, 3);  // Status 3 for students
+}
 
 void Admin::deleteStudent(const std::string& studentId) {
     //need to search
@@ -23,18 +23,20 @@ void Admin::deleteStudent(const std::string& studentId) {
 void Admin::addProfessor(const std::string& professorId, const std::string& professorName, const std::string& password) {
     professors.emplace_back(professorId, professorName, password, 2);  // Status 2 for professors
 }
-*/
-/*
+
 void Admin::deleteProfessor(const std::string& professorId) {
 //need to search
+for( Professor* professor : professors){
+    if(professor->getName()==professorId){
+        delete professor;
+    }
 }
-*//*
+}
 
-void Admin::assignCourseToProfessor(const std::string& professorId, const std::string& courseCode) {
-    for (Professor& professor : professors) {
-        if (professor.getId() == professorId) {
-            professor.addCourse(courseCode);
-            return;
+void Admin::assignCourseToProfessor(const std::string& professorId, const std::Course& courseCode) { //esto no puedo ser un string tiene que ser un curso
+    for (Professor* professor : professors) {
+        if (professor->getId() == professorId) {
+            professor->addCourse(courseCode);
         }
     }
     std::cerr << "Error: Professor " << professorId << " not found." << std::endl;
