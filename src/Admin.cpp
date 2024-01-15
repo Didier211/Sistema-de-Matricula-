@@ -65,3 +65,7 @@ void Admin::findBestAverage() const {
 void Admin::listMostFailedCourses() const {
     // not ready
 }
+
+string Admin::toString() {
+    return std::string();
+}

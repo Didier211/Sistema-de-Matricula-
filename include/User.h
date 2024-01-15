@@ -38,7 +38,10 @@ public:
     void setPassword(const string &pass);
 
     void setStatus(int stat);
-    //void ;
+
+    virtual ~User();
+
+    virtual string toString()=0;
 };
 
 #endif //USER_H

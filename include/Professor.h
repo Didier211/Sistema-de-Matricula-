@@ -8,15 +8,14 @@
 
 #include "User.h"
 #include "Course.h"
+#include "Student.h"
 
 using namespace std;
 
 class Professor : public User {
 private:
-    vector<Course *> assignedCourses;
-    vector<Student *> students;
-
-
+   /* vector<Course *> assignedCourses;
+    vector<Student *>  students;*/
 public:
     Professor(const string &I, const string &N, const string &pass, int stat);
 
@@ -26,11 +25,11 @@ public:
 
     void updateGrade(const string &studentId, const string &courseCode, double newGrade);
 
-    void viewCourseGrades(const string &courseCode) const;
+    /*void viewCourseGrades(const string &courseCode) const;*/
 
-    void addCourse(Course &course);
+    /*void addCourse(Course &course);*/
 
-    Course *findCourse(const string &courseCode) const;
+    string toString();
 };
 
 #endif // PROFESSOR_H

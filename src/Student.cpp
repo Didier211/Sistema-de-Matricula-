@@ -21,15 +21,21 @@ void Student ::addCourse(Course &course) {
     for (const Course* enrolledCourse : enrolledCourses) {
         if (enrolledCourse->getCode() == course.getCode()) {
             std::cout << "Error: Course " << course.getCode() << " is already assigned to Student " << name << std::endl;
-            return;
+
         }
     }
 
     // Assign the Student to the course
     course.addStudent(this);
     enrolledCourses.push_back(&course);
+
+    //Aqui creo que hay un error, porque siempre lo va a asignar
 }
 
 void Student::viewGrades() const {
   //to be done
+}
+
+string Student::toString() {
+    return std::string();
 }

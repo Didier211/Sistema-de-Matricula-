@@ -46,6 +46,8 @@ public:
     void findBestAverage() const;
 
     void listMostFailedCourses() const;
+
+    string toString();
 };
 
 #endif // ADMIN_H

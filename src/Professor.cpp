@@ -28,8 +28,6 @@ void Professor::viewStudentsInCourse(const std::string &courseCode) const {
     std::cout << "Error: Course " << courseCode << " not found." << std::endl;
 }
 
-*//*
-
 void Professor::updateGrade(const std::string &studentId, const std::string &courseCode, double newGrade) {
     for (Course *course: assignedCourses) {
         if (course->getCode() == courseCode) {
@@ -40,18 +38,17 @@ void Professor::updateGrade(const std::string &studentId, const std::string &cou
     std::cout << "Error: Course " << courseCode << " not found." << std::endl;
 }
 
-void Professor::viewCourseGrades(const std::string &courseCode) const {
+/*void Professor::viewCourseGrades(const std::string &courseCode) const {
     for (Course *course: assignedCourses) {
         if (course->getCode() == courseCode) {
-            //Not ready
-            return;
+            //Not ready yet
         }
     }
     std::cout << "Error: Course " << courseCode << " not found." << std::endl;
 
-}
+}*/
 
-void Professor::addCourse(Course &course) {
+/*void Professor::addCourse(Course &course) {
     // Check if the course is already assigned to the professor
     for (const Course *assignedCourse: assignedCourses) {
         if (assignedCourse->getCode() == course.getCode()) {
@@ -64,13 +61,17 @@ void Professor::addCourse(Course &course) {
     // Assign the professor to the course
     course.setAssignedProfessor(this);
     assignedCourses.push_back(&course);
-}
+}*/
 
-Course *Professor::findCourse(const std::string &courseCode) const {
+/*Course *Professor::findCourse(const std::string &courseCode) const {
     for (Course *assignedCourse: assignedCourses) {
         if (assignedCourse->getCode() == courseCode) {
             return assignedCourse;
         }
     }
     return nullptr; // Course not found
+}*/
+
+string Professor::toString() {
+    return std::string();
 }
