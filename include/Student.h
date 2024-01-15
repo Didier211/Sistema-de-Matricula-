@@ -25,7 +25,7 @@ public:
 
     void viewGrades() const;
 
-    string toString();
+    string toString() override;
 };
 
 

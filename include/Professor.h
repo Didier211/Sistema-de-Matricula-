@@ -29,7 +29,7 @@ public:
 
     /*void addCourse(Course &course);*/
 
-    string toString();
+    string toString()override;
 };
 
 #endif // PROFESSOR_H

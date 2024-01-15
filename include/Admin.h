@@ -47,7 +47,7 @@ public:
 
     void listMostFailedCourses() const;
 
-    string toString();
+    string toString()override;
 };
 
 #endif // ADMIN_H
