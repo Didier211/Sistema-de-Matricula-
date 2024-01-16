@@ -32,7 +32,7 @@ public:
 
 
     // Add a student to the course with a Student object
-    void addStudent(const Student &student);
+    bool addStudent(const Student &student);
 
     // Record a grade for a student
     void recordGrade(const std::string &studentId, double grade);
