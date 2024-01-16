@@ -15,7 +15,6 @@ class Admin : public User {
 private:
     vector<Student> students;
     vector<Professor*> professors;
-    vector<Admin> admins;
     vector<Course> courses;
 public:
     Admin(const string &I, const string &N, const string &pass, int stat);
@@ -42,10 +41,6 @@ public:
 
     void deleteCourse(const string &courseCode);
 
-    // Additional functions
-    void findBestAverage() const;
-
-    void listMostFailedCourses() const;
 
     string toString()override;
 };
