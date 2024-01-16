@@ -13,11 +13,11 @@ Course::Course(const string &name, const string &code, const Professor &assigned
        }
    }
 }
-
+/*
 Course::Course(const std::string &name, const std::string &code, const Professor &assignedProfessor,
                double initialGrade)
         : name(name), code(code), assignedProfessor((Professor *) &assignedProfessor), initialGrade(initialGrade) {
-}
+}*/
 
 const std::string &Course::getName() const {
     return name;
@@ -38,9 +38,9 @@ void Course::setAssignedProfessor(Professor *professor) {
 void Course::addStudent(const Student &student) {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (students[i][j].getId().empty()) {
-                students[i][j] = student;
-                grades[i][j]= initialGrade;
+            if (students[i][j]->getId().empty()) {
+                students[i][j] = new Student(student);
+                grades[i][j]= 100;
                 return;
             }
         }
@@ -52,7 +52,7 @@ void Course::recordGrade(const std::string &studentId, double grade) {
     // Find the student in the vector and record the grade
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (students[i][j].getId() == studentId) {
+            if (students[i][j]->getId() == studentId) {
                 grades[i][j] = grade;
                 return;
             }
@@ -69,8 +69,8 @@ void Course::printInfo() const {
     std::cout << "Students and Grades:" << std::endl;
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (!students[i][j].getId().empty()) {
-                std::cout << "Student ID: " << students[i][j].getId()
+            if (!students[i][j]->getId().empty()) {
+                std::cout << "Student ID: " << students[i][j]->getId()
                           << ", Name: " << students[i][j].getName()
                           << ", Grade: " << grades[i][j] << std::endl;
             }
