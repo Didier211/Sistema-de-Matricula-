@@ -31,7 +31,7 @@ void Course::setAssignedProfessor(Professor *professor) {
 void Course::addStudent(const Student &student) {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (students[i][j].getUserId().empty()) {
+            if (students[i][j].getId().empty()) {
                 students[i][j] = student;
                 return;
             }
@@ -44,7 +44,7 @@ void Course::recordGrade(const std::string &studentId, double grade) {
     // Find the student in the vector and record the grade
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (students[i][j].getUserId() == studentId) {
+            if (students[i][j].getId() == studentId) {
                 grades[i][j] = grade;
                 return;
             }
