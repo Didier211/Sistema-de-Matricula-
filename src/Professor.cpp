@@ -76,6 +76,6 @@ string Professor::toString() {
     stringstream s;
     s<<"Name: "<<getName()<<endl;
     s<<"Id: "<<getId()<<endl;
-    
+    s<<"Status: "<<getStatus()<<endl; 
     return s.str();
 }
