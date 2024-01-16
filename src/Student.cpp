@@ -37,5 +37,11 @@ void Student::viewGrades() const {
 }
 
 string Student::toString() {
-    return std::string();
+    stringstream s;
+    s<<"---Student Information---"<<endl;
+    s<<"Name: "<<getName()<<endl;
+    s<<"Id: "<<getId()<<endl;
+    s<<
+
+    return s.str();
 }
