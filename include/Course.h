@@ -11,6 +11,7 @@
 #include "Professor.h"
 #include "Student.h"
 
+
 class Course {
 
 private:
@@ -18,8 +19,8 @@ private:
     std::string code;
     Professor *assignedProfessor;
     double initialGrade; // Initial grade for all students in this course
-    std::vector<Student> students;
-    std::vector<double> grades;
+    double grades[5][6];
+    Student students [5][6];
 
 public:
     Course(const std::string &name, const std::string &code, const Professor &assignedProfessor, double initialGrade);
@@ -27,7 +28,9 @@ public:
     const std::string &getName() const;
 
     const std::string &getCode() const;
-    /* Professor* getAssignedProfessor() const;*/
+
+    Professor *getAssignedProfessor() const;
+
 
     // Add a student to the course with a Student object
     void addStudent(const Student &student);
@@ -40,6 +43,11 @@ public:
     // Assign the professor to the course
 
     void setAssignedProfessor(Professor *professor);
+
+    // Print the grades of all students in the course
+
+    void printGrades() const;
+
 };
 
 #endif // COURSE_H
