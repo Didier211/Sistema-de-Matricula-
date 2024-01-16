@@ -73,5 +73,7 @@ void Professor::updateGrade(const std::string &studentId, const std::string &cou
 }*/
 
 string Professor::toString() {
-    return std::string();
+    stringstream s;
+    
+    return s.str();
 }
