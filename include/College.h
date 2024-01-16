@@ -38,6 +38,8 @@ public:
     void deleteStudent(const string &studentId);
 
     void deleteCourse(const string &courseCode);
+
+    bool courseSearch(const string & courseCode);
 };
 
 
