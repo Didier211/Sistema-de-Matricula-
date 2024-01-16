@@ -6,6 +6,13 @@
 
 #include "Professor.h"
 
+Course::Course(const string &name, const string &code, const Professor &assignedProfessor):name(name),code(code),assignedProfessor((Professor*)&assignedProfessor){
+   for(int i=0;i<5;i++){
+       for(int j=0;j<6;j++){
+           grades[i][j]=100;
+       }
+   }
+}
 
 Course::Course(const std::string &name, const std::string &code, const Professor &assignedProfessor,
                double initialGrade)
@@ -70,3 +77,7 @@ void Course::printInfo() const {
         }
     }
 }
+
+
+
+

@@ -18,12 +18,11 @@ private:
     std::string name;
     std::string code;
     Professor *assignedProfessor;
-    double initialGrade; // Initial grade for all students in this course
     double grades[5][6];
-    Student students [5][6];
+    Student* students [5][6];
 
 public:
-    Course(const std::string &name, const std::string &code, const Professor &assignedProfessor, double initialGrade);
+    Course(const std::string &name, const std::string &code, const Professor &assignedProfessor);
 
     const std::string &getName() const;
 
