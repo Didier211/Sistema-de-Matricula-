@@ -27,7 +27,7 @@ public:
 
     const std::string &getCode() const;
 
-    Professor *getAssignedProfessor() const;
+    const Professor getAssignedProfessor() const;
 
 
     // Add a student to the course with a Student object
@@ -40,7 +40,7 @@ public:
     void printInfo() const;
     // Assign the professor to the course
 
-    void setAssignedProfessor(Professor *professor);
+    void setAssignedProfessor(Professor professor);
 
     // Print the grades of all students in the course
 
