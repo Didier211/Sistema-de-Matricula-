@@ -4,7 +4,16 @@
 
 
 #include "Student.h"
+Student::Student() {
+name="default";
+id="default";
+password="default";
+status=3;
+}
+
 Student::Student(const string& I, const string& N, const string& pass, int stat): User(I,N,pass,stat){}
+
+
 Student::~Student() {
 
 }
