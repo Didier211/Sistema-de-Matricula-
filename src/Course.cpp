@@ -33,6 +33,7 @@ void Course::addStudent(const Student &student) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j].getId().empty()) {
                 students[i][j] = student;
+                grades[i][j]= initialGrade;
                 return;
             }
         }
