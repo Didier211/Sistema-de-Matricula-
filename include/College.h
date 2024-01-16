@@ -1,0 +1,45 @@
+//
+// Created by sebas on 15/1/2024.
+//
+
+#ifndef MAIN_COLLEGE_H
+#define MAIN_COLLEGE_H
+#include "Course.h"
+#include "Professor.h"
+#include "Student.h"
+#include "Admin.h"
+#include "User.h"
+#include <vector>
+#include <iostream>
+
+using namespace std;
+
+class College {
+private:
+    vector<Course> courses;
+    vector<User> users;
+public:
+    explicit College(const vector<Course> &courses);
+
+    virtual ~College();
+
+    void addAdmin(const string &adminId, const string &adminName, const string &password);
+
+    void addProfessor(const string &professorId, const string &professorName, const string &password);
+
+    void addStudent(const string &studentId, const string &studentName, const string &password);
+
+    void addCourse(const string &courseName, const string &courseCode);
+
+    void deleteAdmin(const string &adminId);
+
+    void deleteProfessor(const string &professorId);
+
+    void deleteStudent(const string &studentId);
+
+    void deleteCourse(const string &courseCode);
+};
+
+
+
+#endif //MAIN_COLLEGE_H
