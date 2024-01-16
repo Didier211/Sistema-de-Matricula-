@@ -10,6 +10,7 @@ Course::Course(const string &name, const string &code, const Professor &assigned
    for(int i=0;i<5;i++){
        for(int j=0;j<6;j++){
            grades[i][j]=100;
+           students[i][j]= nullptr; 
        }
    }
 }
@@ -41,7 +42,6 @@ void Course::addStudent(const Student &student) {
             if (students[i][j]->getId().empty()) {
                 students[i][j] = new Student(student);
                 grades[i][j]= 100;
-                return;
             }
         }
     }
@@ -54,7 +54,6 @@ void Course::recordGrade(const std::string &studentId, double grade) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j]->getId() == studentId) {
                 grades[i][j] = grade;
-                return;
             }
         }
     }
