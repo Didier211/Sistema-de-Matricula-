@@ -29,37 +29,43 @@ void Course::setAssignedProfessor(Professor *professor) {
 }*/
 
 void Course::addStudent(const Student &student) {
-
-    students.push_back(student); // Agregar el objeto Student al final del vector
-    grades.push_back(initialGrade);
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            if (students[i][j].getUserId().empty()) {
+                students[i][j] = student;
+                return;
+            }
+        }
+    }
+    std::cout << "Course is full. Cannot add more students." << std::endl;
 }
 
 void Course::recordGrade(const std::string &studentId, double grade) {
     // Find the student in the vector and record the grade
-    for (const Student &student: students) {
-        if (student.getId() == studentId) {
-            grades.push_back(grade);
-            std::cout << "Grade saved successfully" << std::endl;
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            if (students[i][j].getUserId() == studentId) {
+                grades[i][j] = grade;
+                return;
+            }
         }
     }
-
-    std::cout << "Error: Student " << studentId << " not found in the course " << code << std::endl;
+    std::cout << "Student with ID " << studentId << " not found in the course." << std::endl;
 }
 
 
 void Course::printInfo() const {
-    std::cout << "Course: " << name << " | NCR: (" << code << ")" << std::endl;
-    if (assignedProfessor != nullptr)
-        std::cout << "Professor: " << assignedProfessor->getName() << std::endl;
-    else {
-        std::cout << "No assigned professor." << std::endl;
-    }
+    std::cout << "Course Name: " << name << ", Code: " << code << std::endl;
+    std::cout << "Assigned Professor: " << assignedProfessor << std::endl;
 
-
-    // Print information about each student and their grade
-    for (const Student &student: students) {
-        std::cout << "Student: " << student.getId() << " | Name: " << student.getName()
-                  << " | Grade: " << grades << std::endl;
+    std::cout << "Students and Grades:" << std::endl;
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            if (!students[i][j].getUserId().empty()) {
+                std::cout << "Student ID: " << students[i][j].getUserId()
+                          << ", Name: " << students[i][j].getUserName()
+                          << ", Grade: " << grades[i][j] << std::endl;
+            }
+        }
     }
 }
-
