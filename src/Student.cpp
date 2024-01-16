@@ -16,7 +16,7 @@ void Student :: viewCourses() const {
     }
 }
 
-void Student ::enrollCourse(string code) {
+void Student ::enrollCourse(const string& code) {
     // Check if the course is already assigned to the student
     for (const Course* enrolledCourse : ) {
         if (enrolledCourse->getCode() == course.getCode()) {

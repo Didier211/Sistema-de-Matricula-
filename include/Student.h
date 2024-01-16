@@ -19,7 +19,7 @@ public:
 
     void viewCourses() const;
 
-    void enrollCourse(string code);
+    void enrollCourse(const string& code);
 
     void viewGrades() const;
 
