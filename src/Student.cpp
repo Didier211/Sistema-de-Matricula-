@@ -16,9 +16,9 @@ void Student :: viewCourses() const {
     }
 }
 
-void Student ::addCourse(Course &course) {
+void Student ::enrollCourse(string code) {
     // Check if the course is already assigned to the student
-    for (const Course* enrolledCourse : enrolledCourses) {
+    for (const Course* enrolledCourse : ) {
         if (enrolledCourse->getCode() == course.getCode()) {
             std::cout << "Error: Course " << course.getCode() << " is already assigned to Student " << name << std::endl;
 
