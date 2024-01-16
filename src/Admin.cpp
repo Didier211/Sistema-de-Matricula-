@@ -67,5 +67,6 @@ void Admin::listMostFailedCourses() const {
 }
 
 string Admin::toString() {
+    stringstream s; 
     return std::string();
 }
