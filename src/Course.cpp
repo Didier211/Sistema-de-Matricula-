@@ -33,6 +33,7 @@ void Course::addStudent(const Student &student) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j].getId().empty()) {
                 students[i][j] = student;
+                grades[i][j]= initialGrade;
                 return;
             }
         }
@@ -61,9 +62,9 @@ void Course::printInfo() const {
     std::cout << "Students and Grades:" << std::endl;
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (!students[i][j].getUserId().empty()) {
-                std::cout << "Student ID: " << students[i][j].getUserId()
-                          << ", Name: " << students[i][j].getUserName()
+            if (!students[i][j].getId().empty()) {
+                std::cout << "Student ID: " << students[i][j].getId()
+                          << ", Name: " << students[i][j].getName()
                           << ", Grade: " << grades[i][j] << std::endl;
             }
         }
