@@ -12,8 +12,6 @@
 using namespace std;
 
 class Student : public User {
-private:
-    vector<Course*> enrolledCourses;
 public:
     Student(const string &I, const string &N, const string &pass, int stat);
 
@@ -21,7 +19,7 @@ public:
 
     void viewCourses() const;
 
-    void addCourse(Course &course);
+    void enrollCourse(string code);
 
     void viewGrades() const;
 
