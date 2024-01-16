@@ -41,7 +41,6 @@ string Student::toString() {
     s<<"---Student Information---"<<endl;
     s<<"Name: "<<getName()<<endl;
     s<<"Id: "<<getId()<<endl;
-    s<<
-
+    s<<"Status: "<<getStatus()<<endl;
     return s.str();
 }
