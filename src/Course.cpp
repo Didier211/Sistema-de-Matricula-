@@ -71,7 +71,7 @@ void Course::printInfo() const {
         for (int j = 0; j < 6; ++j) {
             if (!students[i][j]->getId().empty()) {
                 std::cout << "Student ID: " << students[i][j]->getId()
-                          << ", Name: " << students[i][j].getName()
+                          << ", Name: " << students[i][j]->getName()
                           << ", Grade: " << grades[i][j] << std::endl;
             }
         }
