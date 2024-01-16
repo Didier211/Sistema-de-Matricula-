@@ -71,3 +71,12 @@ void College::deleteCourse(const string &courseCode) {
         }
     }
 }
+
+bool College::courseSearch(const string & courseCode){
+    for(int i = 0; i < courses.size(); ++i){
+        if(courses[i].getCode()==courseCode){
+            return true;
+        }
+    }
+    return false;
+}
