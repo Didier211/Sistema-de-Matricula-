@@ -14,7 +14,6 @@ using namespace std;
 int main() {
     system("cls");
     cout << "Universidad Nacional de Costa Rica" << endl;
-
     User *admin = new Admin("102310456", "admin", "****", 1);
     User *professor = new Professor("503030145", "admin", "****", 2);
     User *student = new Student("402310824", "admin", "****", 0);
