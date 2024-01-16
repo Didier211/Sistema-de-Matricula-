@@ -71,5 +71,5 @@ string Admin::toString() {
     s<<"Name: "<<getName()<<endl;
     s<<"Id: "<<getId()<<endl;
     s<<"Status: "<<getStatus()<<endl;
-    return s.str(); 
+    return s.str();
 }
