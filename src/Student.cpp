@@ -33,8 +33,10 @@ void Student ::addCourse(Course &course) {
 }
 
 void Student::viewGrades() const {
-  //to be done
+//to be done
 }
+
+
 
 string Student::toString(){
     stringstream s;
@@ -44,3 +46,4 @@ string Student::toString(){
     s<<"Status: "<<getStatus()<<endl;
     return s.str();
 }
+
