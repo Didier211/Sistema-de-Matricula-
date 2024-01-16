@@ -7,7 +7,6 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 #include "Professor.h"
 #include "Student.h"
 
@@ -17,7 +16,7 @@ class Course {
 private:
     std::string name;
     std::string code;
-    Professor *assignedProfessor;
+    Professor assignedProfessor;
     double grades[5][6];
     Student* students [5][6];
 
