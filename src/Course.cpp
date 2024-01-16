@@ -12,11 +12,15 @@ Course::Course(const string &name, const string &code, const Professor &assigned
            grades[i][j]=100;
        }
    }
+   for(int i=0;i<5;i++){
+       for(int j=0;j<6;j++){
+           students[i][j]=new Student();
+       }
+   }
 }
 
-Course::Course(const std::string &name, const std::string &code, const Professor &assignedProfessor,
-               double initialGrade)
-        : name(name), code(code), assignedProfessor((Professor *) &assignedProfessor), initialGrade(initialGrade) {
+Course::Course(const std::string &name, const std::string &code, const Professor &assignedProfessor)
+        : name(name), code(code), assignedProfessor((Professor *) &assignedProfessor)) {
 }
 
 const std::string &Course::getName() const {
