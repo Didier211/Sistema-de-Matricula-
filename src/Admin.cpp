@@ -69,5 +69,6 @@ void Admin::listMostFailedCourses() const {
 string Admin::toString() {
     stringstream s;
     s<<"Name: "<<getName()<<endl;
+    s<<"Id: "<<getId()<<endl; 
     return std::string();
 }
