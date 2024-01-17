@@ -8,17 +8,20 @@
 
 #include "User.h"
 #include "Course.h"
+#include <vector>
 
 using namespace std;
 
 class Student : public User {
+private:
+    vector<Course*> enrolledCourses;
 public:
     Student();
     Student(const string &I, const string &N, const string &pass, int stat);
 
     virtual ~Student();
 
-    void viewCourses() const;
+    void viewCourse(string &code ) const;
 
     void enrollCourse(const string& code);
 
