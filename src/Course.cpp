@@ -50,9 +50,9 @@ void Course::searchStudentInCourse(const string &studentId) const {
 string Course::printInfo() const {
     stringstream s;
     s << "Course Name: " << name << ", Code: " << code << std::endl;
-    std::cout << "Assigned Professor: " << assignedProfessor.getName() << std::endl;
+    s << "Assigned Professor: " << assignedProfessor.getName() << std::endl;
 
-    std::cout << "Students and Grades:" << std::endl;
+    s << "Students and Grades:" << std::endl;
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             if (!students[i][j]->getId().empty()) {
