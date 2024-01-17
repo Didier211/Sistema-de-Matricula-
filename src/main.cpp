@@ -45,7 +45,7 @@ int main() {
     Menu subMenuProfessor("Professor-view", {
             {"Sub-option 1", nullptr},
             {"View-students", nullptr},
-            {"View-Courses", nullptr},
+            {"View-CoursesProfessor", nullptr},
             {"Back",         nullptr}
     });
 
