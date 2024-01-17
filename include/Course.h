@@ -31,7 +31,7 @@ public:
 
     void setAssignedProfessor(Professor& professor);
 
-    void printInfo() const;
+    string printInfo() const;
 
     void searchStudentInCourse(const string& studentId) const;
 
