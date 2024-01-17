@@ -35,6 +35,7 @@ public:
 
     void searchStudentInCourse(const string& studentId) const;
 
+    void addStudent(Student& student);
 };
 
 #endif // COURSE_H

@@ -65,6 +65,18 @@ string Course::printInfo() const {
     return s.str();
 }
 
+void Course::addStudent(Student &student) {
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            if (students[i][j]->getId().empty()) {
+                students[i][j] = &student;
+                return;
+            }
+        }
+    }
+    cout << "Course is full" << endl;
+}
+
 
 
 
