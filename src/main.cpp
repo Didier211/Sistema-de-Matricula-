@@ -14,11 +14,6 @@ using namespace std;
 int main() {
     system("cls");
     cout << "Universidad Nacional de Costa Rica" << endl;
-    Professor *prof = new Professor("402310824", "Juan", "****", 2);
-    Admin *adm = new Admin("402310824", "Felipe", "****", 1);
-    Student *stud = new Student("402310824", "Pedro", "****", 3);
-    Course *course = new Course("Progra 1", "40213", *prof);
-
 
     cout << "Welcome to the College management system" << endl;
     cout << "Please enter your user ID" << endl;
@@ -28,9 +23,10 @@ int main() {
     string password;
     cin >> password;
 
+
     Menu subSubMenuAdminCourses("Manage-courses", {
-            {"Sub-option 1", nullptr},
-            {"Sub-option 2", nullptr},
+            {"Enter-course", nullptr},
+            {"Eliminate-course", nullptr},
             {"Back",         nullptr}
     });
 
@@ -48,7 +44,8 @@ int main() {
 
     Menu subMenuProfessor("Professor-view", {
             {"Sub-option 1", nullptr},
-            {"Sub-option 2", nullptr},
+            {"View-students", nullptr},
+            {"View-Courses", nullptr},
             {"Back",         nullptr}
     });
 
