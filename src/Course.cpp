@@ -47,8 +47,9 @@ void Course::searchStudentInCourse(const string &studentId) const {
 
 }
 
-/*void Course::printInfo() const {
-    std::cout << "Course Name: " << name << ", Code: " << code << std::endl;
+string Course::printInfo() const {
+    stringstream s;
+    s << "Course Name: " << name << ", Code: " << code << std::endl;
     std::cout << "Assigned Professor: " << assignedProfessor.getName() << std::endl;
 
     std::cout << "Students and Grades:" << std::endl;
@@ -61,7 +62,7 @@ void Course::searchStudentInCourse(const string &studentId) const {
             }
         }
     }
-}*/
+}
 
 
 
