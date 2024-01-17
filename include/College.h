@@ -29,15 +29,12 @@ public:
 
     const vector<Student> &getStudents() const;
 
-    /*void addAdmin(const string &adminId, const string &adminName, const string &password);*/
-
     void addProfessor(const string &professorId, const string &professorName, const string &password);
 
     void addStudent(const string &studentId, const string &studentName, const string &password);
 
     void addCourse(const string &courseName, const string &courseCode, Professor *professor);
 
-   /* void deleteAdmin(const string &adminId);*/
 
     void deleteProfessor(const string &professorId);
 
