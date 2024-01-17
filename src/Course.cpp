@@ -4,7 +4,7 @@
 
 #include "Course.h"
 
-#include "Professor.h"
+
 
 Course::Course(const string &name, const string &code, const Professor &assignedProfessor) : name(name), code(code),
                                                                                              assignedProfessor(assignedProfessor) {
