@@ -80,3 +80,12 @@ bool College::courseSearch(const string & courseCode){
     }
     return false;
 }
+
+Course College::getCourses(const string &courseCode){
+    for(int i = 0; i < courses.size(); ++i){
+        if(courses[i].getCode()==courseCode){
+            return courses[i];
+        }
+    }
+    return courses[0];
+}

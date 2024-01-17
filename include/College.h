@@ -40,6 +40,8 @@ public:
     void deleteCourse(const string &courseCode);
 
     bool courseSearch(const string & courseCode);
+
+    Course getCourses(const string &courseCode);
 };
 
 
