@@ -27,24 +27,13 @@ public:
 
     const std::string &getCode() const;
 
-    const Professor getAssignedProfessor() const;
+    Professor getAssignedProfessor() const;
 
+    void setAssignedProfessor(Professor& professor);
 
-    // Add a student to the course with a Student object
-    void addStudent(const Student &student);
-
-    // Record a grade for a student
-    void recordGrade(const std::string &studentId, double grade);
-
-    // Print information about the course, including students and grades
     void printInfo() const;
-    // Assign the professor to the course
 
-    void setAssignedProfessor(Professor professor);
-
-    // Print the grades of all students in the course
-
-    void printGrades() const;
+    void searchStudentInCourse(const string& studentId) const;
 
 };
 

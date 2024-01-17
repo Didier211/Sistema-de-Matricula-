@@ -24,42 +24,30 @@ const std::string &Course::getCode() const {
     return code;
 }
 
-void Course::setAssignedProfessor(Professor professor) {
+void Course::setAssignedProfessor(Professor& professor) {
     assignedProfessor = professor;
 }
 
-const Professor Course::getAssignedProfessor() const {
+Professor Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
-void Course::addStudent(const Student &student) {
-    for (int i = 0; i < 5; ++i) {
-        for (int j = 0; j < 6; ++j) {
-            if (students[i][j]->getId().empty()) {
-                students[i][j] = new Student(student);
-                grades[i][j] = 100;
-                return;
-            }
-        }
-    }
-    std::cout << "Course is full. Cannot add more students." << std::endl;
-}
-
-void Course::recordGrade(const std::string &studentId, double grade) {
-    // Find the student in the vector and record the grade
+void Course::searchStudentInCourse(const string &studentId) const {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j]->getId() == studentId) {
-                grades[i][j] = grade;
-                return;
+                cout << "Student ID: " << students[i][j]->getId()
+                     << ", Name: " << students[i][j]->getName()
+                     << ", Grade: " << grades[i][j] << endl;
+
             }
         }
     }
-    std::cout << "Student with ID " << studentId << " not found in the course." << std::endl;
+    cout << "Student not found" << endl;
+
 }
 
-
-void Course::printInfo() const {
+/*void Course::printInfo() const {
     std::cout << "Course Name: " << name << ", Code: " << code << std::endl;
     std::cout << "Assigned Professor: " << assignedProfessor.getName() << std::endl;
 
@@ -73,7 +61,7 @@ void Course::printInfo() const {
             }
         }
     }
-}
+}*/
 
 
 
