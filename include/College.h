@@ -4,6 +4,7 @@
 
 #ifndef MAIN_COLLEGE_H
 #define MAIN_COLLEGE_H
+
 #include "Course.h"
 #include "Professor.h"
 #include "Student.h"
@@ -19,22 +20,25 @@ private:
     vector<Professor> professors;
     vector<Student> students;
 public:
+    //Constructor
     explicit College();
 
+    //Destructor
     virtual ~College();
 
+    //Getters and Setters
     const vector<Course> &getCourses() const;
 
     const vector<Professor> &getProfessors() const;
 
     const vector<Student> &getStudents() const;
 
-    void addProfessor(const string &professorId, const string &professorName, const string &password);
+    //Methods
+    void addProfessor(Professor &professor);
 
-    void addStudent(const string &studentId, const string &studentName, const string &password);
+    void addStudent(Student &student);
 
-    void addCourse(const string &courseName, const string &courseCode, Professor *professor);
-
+    void addCourse(Course &course); //Correct
 
     void deleteProfessor(const string &professorId);
 
@@ -42,15 +46,13 @@ public:
 
     void deleteCourse(const string &courseCode);
 
-    bool courseSearch(const string & courseCode);
+    bool courseSearch(const string &courseCode);
 
     Course getCourse(const string &courseCode);
 
-    void showCoursesStudent(string &id) const;
-
-    void addStudentToCourse(const string &courseCode, const string &studentId);
+   /* void showCoursesStudent(string &id) const;*/
+   
 };
-
 
 
 #endif //MAIN_COLLEGE_H
