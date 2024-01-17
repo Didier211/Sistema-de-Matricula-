@@ -56,7 +56,7 @@ string Student::toString(){
 
 void Student::showCourses(College &college) const {
   //need to fix
-  
+
 }
 
 void Student::viewCourse(const string& code) const {

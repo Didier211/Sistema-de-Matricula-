@@ -36,6 +36,12 @@ public:
     void searchStudentInCourse(const string& studentId) const;
 
     void addStudent(Student& student);
+
+    void addGrade(Student& student, double grade);
+
+    void setGrades(double grades[5][6]);
+
+    Student* getStudents() const;
 };
 
 #endif // COURSE_H

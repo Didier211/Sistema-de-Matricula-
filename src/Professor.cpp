@@ -9,33 +9,28 @@ Professor::Professor(const string &I, const string &N, const string &pass, int s
         : User(I, N, pass, stat) {
 }
 
-void Professor::viewCourses() const {
+void Professor::viewCourses(string &id) const {
     std::cout << "Courses taught by Professor " << name << ":" << std::endl;
-    for (const Course *course: assignedCourses) {
-        std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
+
+    for(auto i = 0; i < curse->getProfessors().size(); i++) {
+        if(curse->getProfessors()[i]->getId() == id) {
+                std::cout << curse->getProfessors()[i] << std::endl;
+        }
     }
 }
 
 
 //need to fix the next meth
 void Professor::viewStudentsInCourse(const std::string &courseCode) const {
-    for (const Course *course: assignedCourses) {
-        if (course->getCode() == courseCode) {
-            std::cout << "Students in Course " << courseCode << ":" << std::endl;
-            course->printInfo();
-        }
+    if(assignedCourse->getCode()==courseCode){
+        assignedCourse->printInfo();
     }
-    std::cout << "Error: Course " << courseCode << " not found." << std::endl;
 }
 
 void Professor::updateGrade(const std::string &studentId, const std::string &courseCode, double newGrade) {
-    for (Course *course: assignedCourses) {
-        if (course->getCode() == courseCode) {
-            course->recordGrade(studentId, newGrade);
-            return;
-        }
-    }
-    std::cout << "Error: Course " << courseCode << " not found." << std::endl;
+ //need to fix
+
+
 }
 
 /*void Professor::viewCourseGrades(const std::string &courseCode) const {
@@ -78,4 +73,8 @@ string Professor::toString() {
     s<<"Id: "<<getId()<<endl;
     s<<"Status: "<<getStatus()<<endl;
     return s.str();
+}
+
+Course *Professor::getAssignedCourse() const {
+    return assignedCourse;
 }

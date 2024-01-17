@@ -112,9 +112,7 @@ const vector<Student> &College::getStudents() const {
 }
 
 void College::showCoursesStudent(string &id) const {
-    for (Course course: courses) {
-
-    }
+   //need to fix
 }
 
 
@@ -132,6 +130,21 @@ void College::addStudentToCourse(const string &courseCode, const string &student
         }
     }
     cout << "Course not found" << endl;
+}
+
+void College::addProfessorToCourse(const string &courseCode, const string &professorId) {
+    for (int i = 0; i < courses.size(); ++i) {
+        if (courses[i].getCode() == courseCode) {
+            for(int j=0; j<professors.size(); j++){
+                if(professors[j].getId()==professorId){
+                    courses[i].setAssignedProfessor(professors[j]);
+                    cout << "Professor added successfully" << endl;
+                }
+            }
+        }
+    }
+    cout << "Course not found" << endl;
+
 }
 
 

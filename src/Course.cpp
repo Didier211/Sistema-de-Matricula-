@@ -77,6 +77,29 @@ void Course::addStudent(Student &student) {
     cout << "Course is full" << endl;
 }
 
+void Course::addGrade(Student &student, double grade) {
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            if (students[i][j]->getId() == student.getId()) {
+                grades[i][j] = grade;
+            }
+        }
+    }
+    cout << "Student not found" << endl;
+}
+
+void Course::setGrades(double (*grades)[6]) {
+    for (int i = 0; i < 5; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            this->grades[i][j] = grades[i][j];
+        }
+    }
+}
+
+Student *Course::getStudents() const {
+    return students[5][6];
+}
+
 
 
 

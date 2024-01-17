@@ -14,12 +14,14 @@ using namespace std;
 
 class Professor : public User {
 private:
+   College* curse;
    /* vector<Course *> assignedCourses;
     vector<Student *>  students;*/
+   Course* assignedCourse;
 public:
     Professor(const string &I, const string &N, const string &pass, int stat);
 
-    void viewCourses() const;
+    void viewCourses(string &id) const;
 
     void viewStudentsInCourse(const string &courseCode) const;
 
@@ -30,6 +32,10 @@ public:
     /*void addCourse(Course &course);*/
 
     string toString()override;
+
+    Course* getAssignedCourse() const;
+
+    void setAssignedCourse(Course* assignedCourse);
 };
 
 #endif // PROFESSOR_H
