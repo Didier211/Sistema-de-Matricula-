@@ -20,16 +20,22 @@ Student::~Student() {
 
 }
 
-void Student :: viewCourses() const {
-    std::cout << "Student's Enrolled Courses " << name << ":" << std::endl;
-    for (const Course *course: enrolledCourses) {
-        std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
+void Student::enrollCourse(const string &code, College &college) {
+   if (college.courseSearch(code)) {
+        for (Course *course: enrolledCourses) {
+            if (course->getCode() == code) {
+                cout << "You are already enrolled in this course" << endl;
+            } else if (course->getCode() != code){
+                enrolledCourses.push_back();
+            }
+        }
     }
-}
 
-void Student ::enrollCourse(const string& code) {
+    }
 
-}
+
+
+
 
 void Student::viewGrades() const {
 

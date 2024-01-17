@@ -8,13 +8,14 @@
 
 #include "User.h"
 #include "Course.h"
+#include"College.h"
 #include <vector>
 
 using namespace std;
 
 class Student : public User {
 private:
-    vector<Course*> enrolledCourses;
+    /*vector<Course*> enrolledCourses;*/
 public:
     Student();
     Student(const string &I, const string &N, const string &pass, int stat);
@@ -25,7 +26,7 @@ public:
 
     void viewCourse(const string& code ) const;
 
-    void enrollCourse(const string& code);
+    void enrollCourse(const string& code,College& college);
 
     void viewGrades() const;
 
