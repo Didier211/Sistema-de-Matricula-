@@ -17,10 +17,9 @@ using namespace std;
 class College {
 private:
     vector<Course> courses;
-    vector<Admin> admins;
     vector<Professor> professors;
     vector<Student> students;
-
+    /*vector<Admin>admins;*/
 public:
     explicit College();
 
@@ -28,13 +27,11 @@ public:
 
     const vector<Course> &getCourses1() const;
 
-    const vector<Admin> &getAdmins() const;
-
     const vector<Professor> &getProfessors() const;
 
     const vector<Student> &getStudents() const;
 
-    void addAdmin(const string &adminId, const string &adminName, const string &password);
+    /*void addAdmin(const string &adminId, const string &adminName, const string &password);*/
 
     void addProfessor(const string &professorId, const string &professorName, const string &password);
 
@@ -42,7 +39,7 @@ public:
 
     void addCourse(const string &courseName, const string &courseCode, Professor *professor);
 
-    void deleteAdmin(const string &adminId);
+   /* void deleteAdmin(const string &adminId);*/
 
     void deleteProfessor(const string &professorId);
 

@@ -15,10 +15,10 @@ College::~College() {
 
 }
 
-void College::addAdmin(const string &adminId, const string &adminName, const string &password) {
+/*void College::addAdmin(const string &adminId, const string &adminName, const string &password) {
     Admin admin(adminId, adminName, password, 1);
     admins.push_back(admin);
-}
+}*/
 
 void College::addProfessor(const string &professorId, const string &professorName, const string &password) {
     Professor professor(professorId, professorName, password, 2);
@@ -35,7 +35,7 @@ void College::addCourse(const string &courseName, const string &courseCode, Prof
     courses.push_back(course);
 }
 
-void College::deleteAdmin(const string &adminId) {
+/*void College::deleteAdmin(const string &adminId) {
     for (int i = 0; i < admins.size(); ++i) {
         if (admins[i].getId() == adminId && admins[i].getStatus() == 2) {
             admins.erase(admins.begin() + i);
@@ -44,7 +44,7 @@ void College::deleteAdmin(const string &adminId) {
         }
     }
     cout << "Admin not found" << endl;
-}
+}*/
 
 void College::deleteProfessor(const string &professorId) {
     for (int i = 0; i < professors.size(); ++i) {
