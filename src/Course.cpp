@@ -62,6 +62,7 @@ string Course::printInfo() const {
             }
         }
     }
+    return s.str();
 }
 
 
