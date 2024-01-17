@@ -7,7 +7,6 @@
 #include "Course.h"
 #include "Professor.h"
 #include "Student.h"
-#include "Admin.h"
 #include "User.h"
 #include <vector>
 #include <iostream>
@@ -19,7 +18,6 @@ private:
     vector<Course> courses;
     vector<Professor> professors;
     vector<Student> students;
-    /*vector<Admin>admins;*/
 public:
     explicit College();
 

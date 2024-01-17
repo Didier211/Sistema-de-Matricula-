@@ -18,30 +18,39 @@ private:
     std::string code;
     Professor assignedProfessor;
     double grades[5][6];
-    Student* students [5][6];
+    Student students [5][6];
 
 public:
-    Course(const std::string &name, const std::string &code, const Professor &assignedProfessor);
-
+    //Constructor
+    Course(const std::string &name, const std::string &code);
+    //Destructor
+    virtual ~Course();
+    //Getters and Setters
     const std::string &getName() const;
 
     const std::string &getCode() const;
 
-    Professor getAssignedProfessor() const;
-
     void setAssignedProfessor(Professor& professor);
-
+    Professor getAssignedProfessor() const;
+    //Methods
     string printInfo() const;
 
     void searchStudentInCourse(const string& studentId) const;
+    //toString
 
-    void addStudent(Student& student);
+
+
+
+
+
+
+  /*  void addStudent(Student& student);
 
     void addGrade(Student& student, double grade);
 
     void setGrades(double grades[5][6]);
 
-    Student* getStudents() const;
+    Student* getStudents() const;*/
 };
 
 #endif // COURSE_H

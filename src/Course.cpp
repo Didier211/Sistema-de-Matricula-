@@ -5,17 +5,22 @@
 #include "Course.h"
 
 
-
-Course::Course(const string &name, const string &code, const Professor &assignedProfessor) : name(name), code(code),
-                                                                                             assignedProfessor(assignedProfessor) {
+//Constructor
+Course::Course(const string &name, const string &code) : name(name), code(code) {
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 6; j++) {
             grades[i][j] = 100;
-            students[i][j] = new Student();
+            students[i][j] = Student();
         }
     }
 }
 
+//Destructor
+Course::~Course() {
+
+}
+
+//Getters and Setters
 const std::string &Course::getName() const {
     return name;
 }
@@ -24,7 +29,7 @@ const std::string &Course::getCode() const {
     return code;
 }
 
-void Course::setAssignedProfessor(Professor& professor) {
+void Course::setAssignedProfessor(Professor &professor) {
     assignedProfessor = professor;
 }
 
@@ -32,12 +37,13 @@ Professor Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
+// Methods
 void Course::searchStudentInCourse(const string &studentId) const {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (students[i][j]->getId() == studentId) {
-                cout << "Student ID: " << students[i][j]->getId()
-                     << ", Name: " << students[i][j]->getName()
+            if (students[i][j].getId() == studentId) {
+                cout << "Student ID: " << students[i][j].getId()
+                     << ", Name: " << students[i][j].getName()
                      << ", Grade: " << grades[i][j] << endl;
 
             }
@@ -55,17 +61,23 @@ string Course::printInfo() const {
     s << "Students and Grades:" << std::endl;
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
-            if (!students[i][j]->getId().empty()) {
-                s << "Student ID: " << students[i][j]->getId()
-                          << ", Name: " << students[i][j]->getName()
-                          << ", Grade: " << grades[i][j] << std::endl;
+            if (!students[i][j].getId().empty()) {
+                s << "Student ID: " << students[i][j].getId()
+                  << ", Name: " << students[i][j].getName()
+                  << ", Grade: " << grades[i][j] << std::endl;
             }
         }
     }
     return s.str();
 }
 
-void Course::addStudent(Student &student) {
+
+
+/*void Course::searchGrade(const string &studentId) const {
+
+}*/
+
+/*void Course::addStudent(Student &student) {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j]->getId().empty()) {
@@ -75,9 +87,9 @@ void Course::addStudent(Student &student) {
         }
     }
     cout << "Course is full" << endl;
-}
+}*/
 
-void Course::addGrade(Student &student, double grade) {
+/*void Course::addGrade(Student &student, double grade) {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             if (students[i][j]->getId() == student.getId()) {
@@ -86,19 +98,19 @@ void Course::addGrade(Student &student, double grade) {
         }
     }
     cout << "Student not found" << endl;
-}
+}*/
 
-void Course::setGrades(double (*grades)[6]) {
+/*void Course::setGrades(double (*grades)[6]) {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             this->grades[i][j] = grades[i][j];
         }
     }
-}
+}*/
 
-Student *Course::getStudents() const {
+/*Student *Course::getStudents() const {
     return students[5][6];
-}
+}*/
 
 
 

@@ -4,69 +4,56 @@
 
 
 #include "Student.h"
+
+//Constructor
 Student::Student() {
-name="default";
-id="default";
-password="default";
-status=3;
+    name = "default";
+    id = "default";
+    password = "default";
+    status = 3;
 }
 
-Student::Student(const string& I, const string& N, const string& pass, int stat): User(I,N,pass,stat){
-
+Student::Student(const string &I, const string &N, const string &pass, int stat, Course &) : User(I, N, pass, stat) {
+    course = (Course *) &course;
 }
-
+//Destructor
 
 Student::~Student() {
-
+    delete course;
 }
+//Getters and Setters
 
-void Student::enrollCourse(const string &code, College &college) {
-   if (college.courseSearch(code)) {
-        for (Course *course: enrolledCourses) {
-            if (course->getCode() == code) {
-                cout << "You are already enrolled in this course" << endl;
-            } else if (course->getCode() != code){
-                enrolledCourses.push_back();
-            }
-        }
+//Methods
+
+void Student::showCourse(string &id) const {
+    course->searchStudentInCourse(id);
+}
+/*void Student::enrollCourse(const string &code) {
+   if (course->getCode() == code) {
+        std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
+
     }
 
-    }
+}*/
 
 
-
-
-
-void Student::viewGrades() const {
-
-
-
+void Student::viewGrade(string &id) const {
+    course->searchStudentInCourse(id);
 }
 
-
-
-string Student::toString(){
+//toString
+string Student::toString() {
     stringstream s;
-    s<<"---Student Information---"<<endl;
-    s<<"Name: "<<getName()<<endl;
-    s<<"Id: "<<getId()<<endl;
-    s<<"Status: "<<getStatus()<<endl;
+    s << "---Student Information---" << endl;
+    s << "Name: " << getName() << endl;
+    s << "Id: " << getId() << endl;
+    s << "Status: " << getStatus() << endl;
     return s.str();
 }
 
-void Student::showCourses(College &college) const {
-  //need to fix
 
-}
 
-void Student::viewCourse(const string& code) const {
-for (const Course *course: enrolledCourses) {
-        if (course->getCode() == code) {
-            std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
-        }
-    }
-    std::cout << "Error: Course " << code << " not found." << std::endl;
 
-}
+
 
 

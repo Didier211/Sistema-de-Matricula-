@@ -5,17 +5,27 @@
 
 #include "Professor.h"
 
-Professor::Professor(const string &I, const string &N, const string &pass, int stat)
-        : User(I, N, pass, stat) {
+Professor::Professor(const string &I, const string &N, const string &pass, int stat, Course &course):User(I, N, pass, stat) {
+    assignedCourse = (Course*)&course;
+
 }
 
-void Professor::viewCourses(string &id) const {
-    std::cout << "Courses taught by Professor " << name << ":" << std::endl;
+Professor::~Professor() {
+delete assignedCourse;
+}
 
-    for(auto i = 0; i < curse->getProfessors().size(); i++) {
-        if(curse->getProfessors()[i]->getId() == id) {
-                std::cout << curse->getProfessors()[i] << std::endl;
-        }
+Course *Professor::getAssignedCourse() const {
+    return assignedCourse;
+}
+
+void Professor::setAssignedCourse(Course &assignedCours) {
+assignedCourse = (Course*)&assignedCours;
+}
+
+void Professor::viewCourse(string &code) const {
+    std::cout << "Courses taught by Professor " << name << ":" << std::endl;
+    if( assignedCourse->getCode()==code){
+        assignedCourse->printInfo();
     }
 }
 
@@ -27,11 +37,20 @@ void Professor::viewStudentsInCourse(const std::string &courseCode) const {
     }
 }
 
+string Professor::toString()  {
+    stringstream s;
+    s<<"Name: "<<getName()<<endl;
+    s<<"Id: "<<getId()<<endl;
+    s<<"Status: "<<getStatus()<<endl;
+    return s.str();
+}
+/*
 void Professor::updateGrade(const std::string &studentId, const std::string &courseCode, double newGrade) {
  //need to fix
 
 
 }
+*/
 
 /*void Professor::viewCourseGrades(const std::string &courseCode) const {
     for (Course *course: assignedCourses) {
@@ -67,14 +86,12 @@ void Professor::updateGrade(const std::string &studentId, const std::string &cou
     return nullptr; // Course not found
 }*/
 
-string Professor::toString() {
-    stringstream s;
-    s<<"Name: "<<getName()<<endl;
-    s<<"Id: "<<getId()<<endl;
-    s<<"Status: "<<getStatus()<<endl;
-    return s.str();
-}
 
-Course *Professor::getAssignedCourse() const {
-    return assignedCourse;
-}
+
+
+
+
+
+
+
+
