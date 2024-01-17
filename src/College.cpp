@@ -4,7 +4,12 @@
 
 #include "College.h"
 
-College::College(const vector<Course> &courses) : courses(courses) {}
+College::College() {
+    admins = vector<Admin>();
+    courses = vector<Course>();
+    professors = vector<Professor>();
+    students = vector<Student>();
+}
 
 College::~College() {
 
@@ -12,28 +17,28 @@ College::~College() {
 
 void College::addAdmin(const string &adminId, const string &adminName, const string &password) {
     Admin admin(adminId, adminName, password, 1);
-    users.push_back(admin);
+    admins.push_back(admin);
 }
 
 void College::addProfessor(const string &professorId, const string &professorName, const string &password) {
     Professor professor(professorId, professorName, password, 2);
-    users.push_back(professor);
+    professors.push_back(professor);
 }
 
 void College::addStudent(const string &studentId, const string &studentName, const string &password) {
     Student student(studentId, studentName, password, 0);
-    users.push_back(student);
+    students.push_back(student);
 }
 
-void College::addCourse(const string &courseName, const string &courseCode) {
-    Course course(courseCode, courseName);
+void College::addCourse(const string &courseName, const string &courseCode, Professor *professor) {
+    Course course(courseCode, courseName, *professor);
     courses.push_back(course);
 }
 
 void College::deleteAdmin(const string &adminId) {
-    for (int i = 0; i < users.size(); ++i) {
-        if (users[i].getId() == adminId && users[i].getStatus() == 2) {
-            users.erase(users.begin() + i);
+    for (int i = 0; i < admins.size(); ++i) {
+        if (admins[i].getId() == adminId && admins[i].getStatus() == 2) {
+            admins.erase(admins.begin() + i);
             cout << "Admin deleted successfully" << endl;
             return;
         }
@@ -42,9 +47,9 @@ void College::deleteAdmin(const string &adminId) {
 }
 
 void College::deleteProfessor(const string &professorId) {
-    for (int i = 0; i < users.size(); ++i) {
-        if (users[i].getId() == professorId && users[i].getStatus() == 1) {
-            users.erase(users.begin() + i);
+    for (int i = 0; i < professors.size(); ++i) {
+        if (professors[i].getId() == professorId && professors[i].getStatus() == 1) {
+            professors.erase(professors.begin() + i);
             cout << "Professor deleted successfully" << endl;
             return;
         }
@@ -53,9 +58,9 @@ void College::deleteProfessor(const string &professorId) {
 }
 
 void College::deleteStudent(const string &studentId) {
-    for (int i = 0; i < users.size(); ++i) {
-        if (users[i].getId() == studentId && users[i].getStatus() == 0) {
-            users.erase(users.begin() + i);
+    for (int i = 0; i < students.size(); ++i) {
+        if (students[i].getId() == studentId && students[i].getStatus() == 0) {
+            students.erase(students.begin() + i);
             cout << "Student deleted successfully" << endl;
             return;
         }
@@ -88,4 +93,20 @@ Course College::getCourses(const string &courseCode){
         }
     }
     return courses[0];
+}
+
+const vector<Course> &College::getCourses1() const {
+    return courses;
+}
+
+const vector<Admin> &College::getAdmins() const {
+    return admins;
+}
+
+const vector<Professor> &College::getProfessors() const {
+    return professors;
+}
+
+const vector<Student> &College::getStudents() const {
+    return students;
 }
