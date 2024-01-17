@@ -137,16 +137,18 @@ void College::addStudentToCourse(const string &courseCode, const string &student
 void College::addProfessorToCourse(const string &courseCode, const string &professorId) {
     for (int i = 0; i < courses.size(); ++i) {
         if (courses[i].getCode() == courseCode) {
-            for(int j=0; j<professors.size(); j++){
-                if(professors[j].getId()==professorId){
+            for(int j = 0; j < professors.size(); j++){
+                if(professors[j].getId() == professorId){
                     courses[i].setAssignedProfessor(professors[j]);
                     cout << "Professor added successfully" << endl;
+                    return;
                 }
             }
+            cout << "Professor not found" << endl;
+            return;
         }
     }
     cout << "Course not found" << endl;
-
 }
 
 
