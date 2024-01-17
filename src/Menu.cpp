@@ -29,15 +29,16 @@ void Menu::displayMenu() const {
 
 void Menu::handleUserInput() {
     std::string userChoice;
-   /* Professor *prof = new Professor("402310824", "Juan", "****", 2);
-    Admin *adm = new Admin("402310824", "Felipe", "****", 1);
-    Student *stud = new Student("402310824", "Pedro", "****", 3);
-    Course *course = new Course("Progra 1", "40213", *prof);*/
-    College *college = new College();
+    /* Professor *prof = new Professor("402310824", "Juan", "****", 2);
+     Admin *adm = new Admin("402310824", "Felipe", "****", 1);
+     Student *stud = new Student("402310824", "Pedro", "****", 3);
+     Course *course = new Course("Progra 1", "40213", *prof);*/
+    College *college = new College;
+    Professor *prof = new Professor("402310824", "Juan", "****", 2);
     /*college->addAdmin("402310824", "Felipe", "****");*/
     college->addProfessor("402310824", "Juan", "****");
     college->addStudent("402310824", "Pedro", "****");
-    college->addCourse("Progra 1", "40213", );
+    college->addCourse("Progra 1", "40213", prof);
 
 
     do {
@@ -46,15 +47,20 @@ void Menu::handleUserInput() {
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        if(userChoice=="View-courses"){
-            Student().showCourses();
-        }else if(userChoice=="enroll-courses"){
-            cout<<"Enter the course code you want to enroll: ";
+        if (userChoice == "View-courses") {
+            cout << "Enter the position of the student you want to see the courses: ";
+            int pos;
+            cin >> pos;
+            cout << endl;
+            college->getStudents()[pos].showCourses();
+
+        } else if (userChoice == "enroll-courses") {
+            cout << "Enter the course code you want to enroll: ";
             string courseCode;
-            cin>>courseCode;
+            cin >> courseCode;
 
 
-        }else if(userChoice=="View-grades"){
+        } else if (userChoice == "View-grades") {
             Student().viewGrades();
         }
         Node *current = head;
