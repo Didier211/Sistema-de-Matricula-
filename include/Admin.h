@@ -29,7 +29,6 @@ public:
 
     void deleteProfessor(const string &professorId);
 
-    void assignCourseToProfessor(const string &professorId, const string &courseCode);
 
     // Methods for admin management
     void addAdmin(const string &adminId, const string &adminName, const string &password);
