@@ -15,6 +15,13 @@ void Admin::addStudent(const std::string &studentId, const std::string &studentN
 
 void Admin::deleteStudent(const std::string &studentId) {
     //need to search
+    for (auto it = students.begin(); it != students.end();) {
+        if (it->getId() == studentId) {
+            it = students.erase(it);
+        } else {
+            ++it;
+        }
+    }
 }
 
 void
@@ -25,21 +32,12 @@ Admin::addProfessor(const std::string &professorId, const std::string &professor
 void Admin::deleteProfessor(const std::string &professorId) {
 //need to search
     for (Professor *professor: professors) {
-        if (professor->getName() == professorId) {
+        if (professor->getId() == professorId) {
             delete professor;
         }
     }
 }
 
-void Admin::assignCourseToProfessor(const std::string &professorId,
-                                    const std::Course &courseCode) { //esto no puedo ser un string tiene que ser un curso
-    for (Professor *professor: professors) {
-        if (professor->getId() == professorId) {
-            professor->addCourse(courseCode);
-        }
-    }
-    std::cerr << "Error: Professor " << professorId << " not found." << std::endl;
-}
 
 void Admin::addAdmin(const std::string &adminId, const std::string &adminName, const std::string &password) {
     admins.emplace_back(adminId, adminName, password, 1);  // Status 1 for admins
@@ -58,13 +56,8 @@ void Admin::deleteCourse(const std::string &courseCode) {
     //need to search
 }
 
-void Admin::findBestAverage() const {
-    // not ready
-}
 
-void Admin::listMostFailedCourses() const {
-    // not ready
-}
+
 
 string Admin::toString() {
     stringstream s;
