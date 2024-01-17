@@ -10,7 +10,6 @@
 #include <vector>
 #include "Student.h"
 #include "Professor.h"
-#include "Admin.h"
 #include "College.h"
 
 // \class Menu
