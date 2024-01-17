@@ -9,6 +9,7 @@
 #include "User.h"
 #include "Professor.h"
 #include "Course.h"
+#include "College.h"
 using namespace std;
 
 class Admin : public User {
