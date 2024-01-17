@@ -86,7 +86,7 @@ bool College::courseSearch(const string & courseCode){
     return false;
 }
 
-Course College::getCourses(const string &courseCode){
+Course College::getCourse(const string &courseCode){
     for(int i = 0; i < courses.size(); ++i){
         if(courses[i].getCode()==courseCode){
             return courses[i];
@@ -95,7 +95,7 @@ Course College::getCourses(const string &courseCode){
     return courses[0];
 }
 
-const vector<Course> &College::getCourses1() const {
+const vector<Course> &College::getCourses() const {
     return courses;
 }
 
@@ -110,3 +110,23 @@ const vector<Professor> &College::getProfessors() const {
 const vector<Student> &College::getStudents() const {
     return students;
 }
+
+void College::showCoursesStudent(string &id) const {
+    for (Course course: courses) {
+
+    }
+}
+
+void College::addStudentToCourse(const string &courseCode, const string &studentId) {
+    for (int i = 0; i < courses.size(); ++i) {
+        if (courses[i].getCode() == courseCode) {
+            courses[i].addStudent();
+            cout << "Student added successfully" << endl;
+            return;
+        }
+    }
+    cout << "Course not found" << endl;
+}
+
+
+

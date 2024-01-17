@@ -25,7 +25,7 @@ public:
 
     virtual ~College();
 
-    const vector<Course> &getCourses1() const;
+    const vector<Course> &getCourses() const;
 
     const vector<Professor> &getProfessors() const;
 
@@ -49,7 +49,11 @@ public:
 
     bool courseSearch(const string & courseCode);
 
-    Course getCourses(const string &courseCode);
+    Course getCourse(const string &courseCode);
+
+    void showCoursesStudent(string &id) const;
+
+    void addStudentToCourse(const string &courseCode, const string &studentId);
 };
 
 
