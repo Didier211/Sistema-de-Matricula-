@@ -117,6 +117,18 @@ void College::showCoursesStudent(string &id) const {
     }
 }
 
+
+Student *College::findStudentId(string &id) const {
+    for(auto&student: students){
+        if(student.getId()==id){
+            return const_cast<Student*>(&student);
+        }
+    }
+    return nullptr;
+}
+
+
+
 void College::addStudentToCourse(const string &courseCode, const string &studentId) {
     for (int i = 0; i < courses.size(); ++i) {
         if (courses[i].getCode() == courseCode) {
