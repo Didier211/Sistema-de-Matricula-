@@ -58,11 +58,71 @@ void Menu::handleUserInput() {
             cout << "Enter the course code you want to enroll: ";
             string courseCode;
             cin >> courseCode;
-
+            cout << endl;
+            college->getStudents()[0].enrollCourse(courseCode, *college);
 
         } else if (userChoice == "View-grades") {
-            Student().viewGrades();
-        }
+            cout << "Enter the position of the student you want to see the grades: ";
+            int pos;
+            cin >> pos;
+            cout << endl;
+            college->getStudents()[pos].viewGrades();
+        } else if (userChoice == "Enter-course") {
+            cout << "Enter the course code you want to enroll: ";
+            string courseCode;
+            cin >> courseCode;
+            cout << endl;
+            college->addCourse("Progra 1", "40213", prof);
+        } else if (userChoice == "Eliminate-course") {
+            cout << "Enter the course code you want to eliminate: ";
+            string courseCode;
+            cin >> courseCode;
+            cout << endl;
+            college->deleteCourse(courseCode);
+        } else if (userChoice == "Enter-professor") {
+            cout << "Enter the professor id you want to enroll: ";
+            string professorId;
+            cin >> professorId;
+            cout << endl;
+            college->addProfessor("402310824", "Juan", "****");
+        } else if (userChoice == "Eliminate-professor") {
+            cout << "Enter the professor id you want to eliminate: ";
+            string professorId;
+            cin >> professorId;
+            cout << endl;
+            college->deleteProfessor(professorId);
+        } else if (userChoice == "Enter-student") {
+            cout << "Enter the student id you want to enroll: ";
+            string studentId;
+            cin >> studentId;
+            cout << endl;
+            college->addStudent("402310824", "Pedro", "****");
+        } else if (userChoice == "Eliminate-student") {
+            cout << "Enter the student id you want to eliminate: ";
+            string studentId;
+            cin >> studentId;
+            cout << endl;
+            college->deleteStudent(studentId);
+        } else if (userChoice == "View-coursesProfessor") {
+            cout << "Enter the position of the professor you want to see the courses: ";
+            int pos;
+            cin >> pos;
+            cout << endl;
+            college->getProfessors()[pos].getAssignedCourse();
+        } else if (userChoice == "View-students") {
+            cout << "Enter the position of the professor you want to see the students: ";
+            int pos;
+            cin >> pos;
+            cout << endl;
+
+        } /*else if (userChoice == "Sub-option 1") {  //
+            cout << "Enter the position of the professor you want to see the students: ";
+            int pos;
+            cin >> pos;
+            cout << endl;
+            college->getProfessors()[pos].getAssignedCourse().showStudents();*/
+
+
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
