@@ -125,11 +125,13 @@ void College::addStudentToCourse(const string &courseCode, const string &student
                 if(students[j].getId()==studentId){
                     courses[i].addStudent((students[j]));
                     cout << "Student added successfully" << endl;
+                    return;
                 }
             }
         }
     }
     cout << "Course not found" << endl;
+    return;
 }
 
 void College::addProfessorToCourse(const string &courseCode, const string &professorId) {
