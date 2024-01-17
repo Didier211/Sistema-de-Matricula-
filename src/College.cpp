@@ -99,9 +99,9 @@ const vector<Course> &College::getCourses1() const {
     return courses;
 }
 
-const vector<Admin> &College::getAdmins() const {
+/*const vector<Admin> &College::getAdmins() const {
     return admins;
-}
+}*/
 
 const vector<Professor> &College::getProfessors() const {
     return professors;
