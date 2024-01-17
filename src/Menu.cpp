@@ -35,11 +35,14 @@ void Menu::handleUserInput() {
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
+        if(userChoice=="View-courses"){
 
+        }
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
                 current->subMenu->handleUserInput();
+
                 break;
             }
             current = current->next;
