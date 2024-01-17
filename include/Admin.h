@@ -3,7 +3,8 @@
 //
 
 
-#ifndef ADMIN_H
+
+/*#ifndef ADMIN_H
 #define ADMIN_H
 
 #include "User.h"
@@ -21,30 +22,9 @@ private:
 public:
     Admin(const string &I, const string &N, const string &pass, int stat);
 
-    // Methods for student management
-    void addStudent(const string &studentId, const string &studentName, const string &password);
-
-    void deleteStudent(const string &studentId);
-
-    // Methods for professor management
-    void addProfessor(const string &professorId, const string &professorName, const string &password);
-
-    void deleteProfessor(const string &professorId);
-
-
-    // Methods for admin management
-    void addAdmin(const string &adminId, const string &adminName, const string &password);
-
-    void deleteAdmin(const string &adminId);
-
-    // Methods for course management
-    void addCourse(const string &courseName, const string &courseCode);
-
-    void deleteCourse(const string &courseCode);
-
-
     string toString()override;
 };
 
-#endif // ADMIN_H
+#endif // ADMIN_H*/
+
 
