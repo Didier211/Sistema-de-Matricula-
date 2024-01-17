@@ -22,7 +22,7 @@ public:
 
     virtual ~Student();
 
-    void showCourses() const;
+    void showCourses(College &College) const;
 
     void viewCourse(const string& code ) const;
 

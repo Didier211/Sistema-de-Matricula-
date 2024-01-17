@@ -54,10 +54,9 @@ string Student::toString(){
     return s.str();
 }
 
-void Student::showCourses() const {
-    for(int i=0;i<enrolledCourses.size();i++){
-         viewCourse(enrolledCourses[i]->getCode());
-    }
+void Student::showCourses(College &college) const {
+  //need to fix
+  
 }
 
 void Student::viewCourse(const string& code) const {
