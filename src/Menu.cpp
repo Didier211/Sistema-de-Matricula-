@@ -34,7 +34,7 @@ void Menu::handleUserInput() {
     Student *stud = new Student("402310824", "Pedro", "****", 3);
     Course *course = new Course("Progra 1", "40213", *prof);*/
     College *college = new College();
-    college->addAdmin("402310824", "Felipe", "****");
+    /*college->addAdmin("402310824", "Felipe", "****");*/
     college->addProfessor("402310824", "Juan", "****");
     college->addStudent("402310824", "Pedro", "****");
     college->addCourse("Progra 1", "40213", );
