@@ -49,13 +49,8 @@ void Admin::deleteCourse(const std::string &courseCode) {
     //need to search
 }
 
-void Admin::findBestAverage() const {
-    // not ready
-}
 
-void Admin::listMostFailedCourses() const {
-    // not ready
-}
+
 
 string Admin::toString() {
     stringstream s;
