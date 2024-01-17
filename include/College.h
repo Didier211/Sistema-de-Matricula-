@@ -53,7 +53,7 @@ public:
 
     void showCoursesStudent(string &id) const;
 
-    Student* findStudentId(string &id) const;
+    Student findStudentId(string &id) const;
 
     void addStudentToCourse(const string &courseCode, const string &studentId);
 };
