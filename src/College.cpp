@@ -5,7 +5,7 @@
 #include "College.h"
 
 College::College() {
-    admins = vector<Admin>();
+   /* admins = vector<Admin>();*/
     courses = vector<Course>();
     professors = vector<Professor>();
     students = vector<Student>();
