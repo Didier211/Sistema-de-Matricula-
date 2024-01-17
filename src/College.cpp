@@ -118,13 +118,12 @@ void College::showCoursesStudent(string &id) const {
 }
 
 
-Student *College::findStudentId(string &id) const {
-    for(auto&student: students){
-        if(student.getId()==id){
-            return const_cast<Student*>(&student);
+Student College::findStudentId(string &id) const {
+    for(int i=0; i<students.size(); i++){
+        if(students[i].getId()==id){
+            return students[i];
         }
     }
-    return nullptr;
 }
 
 
@@ -132,7 +131,7 @@ Student *College::findStudentId(string &id) const {
 void College::addStudentToCourse(const string &courseCode, const string &studentId) {
     for (int i = 0; i < courses.size(); ++i) {
         if (courses[i].getCode() == courseCode) {
-            courses[i].addStudent();
+            courses[i].addStudent((findStudentId(studentId)));
             cout << "Student added successfully" << endl;
             return;
         }
