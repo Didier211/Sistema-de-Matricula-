@@ -15,6 +15,13 @@ void Admin::addStudent(const std::string &studentId, const std::string &studentN
 
 void Admin::deleteStudent(const std::string &studentId) {
     //need to search
+    for (auto it = students.begin(); it != students.end();) {
+        if (it->getId() == studentId) {
+            it = students.erase(it);
+        } else {
+            ++it;
+        }
+    }
 }
 
 void
@@ -25,7 +32,7 @@ Admin::addProfessor(const std::string &professorId, const std::string &professor
 void Admin::deleteProfessor(const std::string &professorId) {
 //need to search
     for (Professor *professor: professors) {
-        if (professor->getName() == professorId) {
+        if (professor->getId() == professorId) {
             delete professor;
         }
     }
