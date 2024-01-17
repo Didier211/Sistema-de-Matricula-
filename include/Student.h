@@ -21,7 +21,9 @@ public:
 
     virtual ~Student();
 
-    void viewCourse(string &code ) const;
+    void showCourses() const;
+
+    void viewCourse(const string& code ) const;
 
     void enrollCourse(const string& code);
 

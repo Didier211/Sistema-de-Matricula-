@@ -32,7 +32,8 @@ void Student ::enrollCourse(const string& code) {
 }
 
 void Student::viewGrades() const {
-    viewCourse();
+
+
 
 }
 
@@ -47,7 +48,13 @@ string Student::toString(){
     return s.str();
 }
 
-void Student::viewCourse(string &code) const {
+void Student::showCourses() const {
+    for(int i=0;i<enrolledCourses.size();i++){
+         viewCourse(enrolledCourses[i]->getCode());
+    }
+}
+
+void Student::viewCourse(const string& code) const {
 for (const Course *course: enrolledCourses) {
         if (course->getCode() == code) {
             std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
