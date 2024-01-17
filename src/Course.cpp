@@ -56,7 +56,7 @@ string Course::printInfo() const {
     for (int i = 0; i < 5; ++i) {
         for (int j = 0; j < 6; ++j) {
             if (!students[i][j]->getId().empty()) {
-                std::cout << "Student ID: " << students[i][j]->getId()
+                s << "Student ID: " << students[i][j]->getId()
                           << ", Name: " << students[i][j]->getName()
                           << ", Grade: " << grades[i][j] << std::endl;
             }
