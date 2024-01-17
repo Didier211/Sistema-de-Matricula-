@@ -31,15 +31,6 @@ void Admin::deleteProfessor(const std::string &professorId) {
     }
 }
 
-void Admin::assignCourseToProfessor(const std::string &professorId,
-                                    const std::Course &courseCode) { //esto no puedo ser un string tiene que ser un curso
-    for (Professor *professor: professors) {
-        if (professor->getId() == professorId) {
-            professor->addCourse(courseCode);
-        }
-    }
-    std::cerr << "Error: Professor " << professorId << " not found." << std::endl;
-}
 
 void Admin::addAdmin(const std::string &adminId, const std::string &adminName, const std::string &password) {
     admins.emplace_back(adminId, adminName, password, 1);  // Status 1 for admins
