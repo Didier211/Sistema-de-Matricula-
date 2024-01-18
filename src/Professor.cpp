@@ -11,8 +11,8 @@ Professor::Professor() {
     status = 1;
 }
 
-Professor::Professor(const string &I, const string &N, const string &pass, int stat, Course &):User(I, N, pass, stat) {
-    assignedCourse = (Course*)&assignedCourse;
+Professor::Professor(const string &I, const string &N, const string &pass, int stat, Course & course):User(I, N, pass, stat) {
+    assignedCourse = (Course*)&course;
 
 }
 
