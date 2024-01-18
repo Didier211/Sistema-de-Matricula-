@@ -15,13 +15,14 @@ int main() {
     cout << "Universidad Nacional de Costa Rica" << endl;
 
     cout << "Welcome to the College management system" << endl;
+    /*
     cout << "Please enter your user ID" << endl;
     string user;
     cin >> user;
     cout << "Please enter your password" << endl;
     string password;
     cin >> password;
-
+*/
 
     Menu subSubMenuAdminCourses("Manage-courses", {
             {"Enter-course", nullptr},

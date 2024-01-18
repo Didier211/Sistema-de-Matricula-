@@ -11,6 +11,9 @@ User::User() : id("default"), name("default"), password("default"), status(0) {
 
 User::User(const string &I, const string &N, const string &pass, int stat) : id(I), name(N), password(pass),
                                                                              status(stat) {}
+User::~User() {
+    // Destructor implementation
+}
 
 const string &User::getId() const {
     return id;

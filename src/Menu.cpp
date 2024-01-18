@@ -57,7 +57,7 @@ void Menu::handleUserInput() {
             string code;
             cin>>code;
             cout<<endl;
-            college->getStudents()[pos].viewCourse(code);
+            college->getStudents()[pos].showCourse(code);
 
         } /*else if (userChoice == "enroll-courses") {
             cout << "Enter the name: ";

@@ -5,11 +5,10 @@
 
 #ifndef STUDENT_H
 #define STUDENT_H
-
 #include "User.h"
-#include "Course.h"
-
 using namespace std;
+
+class Course;  // Forward declaration
 
 class Student : public User {
 private:
@@ -22,7 +21,7 @@ public:
 
     void showCourse(string &id) const;
 
-    void viewCourse(const string& code ) const;
+    //void viewCourse(const string& code ) const;
 
 //    void enrollCourse(const string& code);
 

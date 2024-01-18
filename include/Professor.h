@@ -7,10 +7,10 @@
 #define PROFESSOR_H
 
 #include "User.h"
-#include "Course.h"
-
-
 using namespace std;
+
+
+class Course;// Forward declaration
 
 class Professor : public User {
 private:
@@ -23,7 +23,7 @@ public:
     virtual ~Professor();
 
     //Getters and Setters
-    Course * getAssignedCourse() const;
+    Course *getAssignedCourse() const;
 
     void setAssignedCourse(Course &assignedCours);
 

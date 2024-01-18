@@ -2,7 +2,7 @@
 // Created by David on 1/1/2024.
 //
 
-
+#include "Course.h"
 #include "Professor.h"
 Professor::Professor() {
     name = "default";
