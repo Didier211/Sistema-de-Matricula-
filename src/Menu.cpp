@@ -29,18 +29,19 @@ void Menu::displayMenu() const {
 
 void Menu::handleUserInput() {
     std::string userChoice;
-    /* Professor *prof = new Professor("402310824", "Juan", "****", 2);
-     Admin *adm = new Admin("402310824", "Felipe", "****", 1);
-     Student *stud = new Student("402310824", "Pedro", "****", 3);
-     Course *course = new Course("Progra 1", "40213", *prof);*/
+
+    Course *course = new Course("Progra 1", "40213");
+    User *user1 = new Professor("402310824", "Juan", "****",1,*course);
+    User *user2 = new Student("402310824", "Pedro", "****", 2, *course);
+    User *user3 = new Student("402310824", "Felipe", "****", 2, *course);
+    Professor* professor=dynamic_cast<Professor*>(user1);
+    Student* student=dynamic_cast<Student*>(user2);
+    Student* student2=dynamic_cast<Student*>(user3);
     College *college = new College;
-    Professor *prof = new Professor("402310824", "Juan", "****", 2);
-    /*college->addAdmin("402310824", "Felipe", "****");*/
-    college->addProfessor("402310824", "Juan", "****");
-    college->addStudent("402310824", "Pedro", "****");
-    college->addCourse("Progra 1", "40213", prof);
-
-
+    college->addProfessor(*professor);
+    college->addStudent(*student2);
+    college->addStudent(*student);
+    
     do {
         std::cout << "\n" << title << ":\n";
         displayMenu();
@@ -52,7 +53,11 @@ void Menu::handleUserInput() {
             int pos;
             cin >> pos;
             cout << endl;
-            college->getStudents()[pos].showCourses();
+            cout<<"Enter the code of the course you want to see:";
+            string code;
+            cin>>code;
+            cout<<endl;
+            college->getStudents()[pos].viewCourse(code);
 
         } else if (userChoice == "enroll-courses") {
             cout << "Enter the course code you want to enroll: ";

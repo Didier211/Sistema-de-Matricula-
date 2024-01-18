@@ -15,7 +15,8 @@ class Professor : public User {
 private:
     Course *assignedCourse;
 public:
-    Professor(const string &I, const string &N, const string &pass, int stat, Course &course);
+    Professor();
+    Professor(const string &I, const string &N, const string &pass, int stat, Course &);
 
     //Destructor
     virtual ~Professor();

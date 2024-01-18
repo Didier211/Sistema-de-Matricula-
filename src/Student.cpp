@@ -10,7 +10,7 @@ Student::Student() {
     name = "default";
     id = "default";
     password = "default";
-    status = 3;
+    status = 2;
 }
 
 Student::Student(const string &I, const string &N, const string &pass, int stat, Course &) : User(I, N, pass, stat) {
