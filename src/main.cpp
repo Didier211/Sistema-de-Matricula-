@@ -4,7 +4,6 @@
 #include <iostream>
 #include "Menu.h"
 #include "Course.h"
-#include "Admin.h"
 #include "Student.h"
 #include "Professor.h"
 #include "User.h"
