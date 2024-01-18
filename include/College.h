@@ -16,6 +16,7 @@ using namespace std;
 
 class College {
 private:
+//Maybe we need to use User instead of Professor and Student vectors to make it more general
     vector<Course> courses;
     vector<Professor> professors;
     vector<Student> students;
