@@ -9,6 +9,7 @@
 #include "User.h"
 #include "Course.h"
 
+
 using namespace std;
 
 class Professor : public User {
@@ -16,7 +17,7 @@ private:
     Course *assignedCourse;
 public:
     Professor();
-    Professor(const string &I, const string &N, const string &pass, int stat, Course &);
+    Professor(const string &I, const string &N, const string &pass, int stat,Course& );
 
     //Destructor
     virtual ~Professor();

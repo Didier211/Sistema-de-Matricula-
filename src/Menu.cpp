@@ -41,7 +41,7 @@ void Menu::handleUserInput() {
     college->addProfessor(*professor);
     college->addStudent(*student2);
     college->addStudent(*student);
-    
+
     do {
         std::cout << "\n" << title << ":\n";
         displayMenu();
@@ -59,50 +59,53 @@ void Menu::handleUserInput() {
             cout<<endl;
             college->getStudents()[pos].viewCourse(code);
 
-        } else if (userChoice == "enroll-courses") {
-            cout << "Enter the course code you want to enroll: ";
-            string courseCode;
-            cin >> courseCode;
+        } /*else if (userChoice == "enroll-courses") {
+            cout << "Enter the name: ";
+            string name;
+            cin >> name;
             cout << endl;
-            college->getStudents()[0].enrollCourse(courseCode, *college);
+            cout << "Enter the code: ";
+            string code;
+            cin >> code;
+            cout << endl;
+            student->setName(name);
+            student->setCode(code);
 
-        } else if (userChoice == "View-grades") {
-            cout << "Enter the position of the student you want to see the grades: ";
-            int pos;
-            cin >> pos;
-            cout << endl;
-            college->getStudents()[pos].viewGrades();
-        } else if (userChoice == "Enter-course") {
+
+
+        } */else if (userChoice == "View-grades") {
+            course->printInfo();
+        } /*else if (userChoice == "Enter-course") {
             cout << "Enter the course code you want to enroll: ";
             string courseCode;
             cin >> courseCode;
             cout << endl;
             college->addCourse("Progra 1", "40213", prof);
-        } else if (userChoice == "Eliminate-course") {
+        }*/ else if (userChoice == "Eliminate-course") {
             cout << "Enter the course code you want to eliminate: ";
             string courseCode;
             cin >> courseCode;
             cout << endl;
             college->deleteCourse(courseCode);
-        } else if (userChoice == "Enter-professor") {
+        } /*else if (userChoice == "Enter-professor") {
             cout << "Enter the professor id you want to enroll: ";
             string professorId;
             cin >> professorId;
             cout << endl;
             college->addProfessor("402310824", "Juan", "****");
-        } else if (userChoice == "Eliminate-professor") {
+        }*/ else if (userChoice == "Eliminate-professor") {
             cout << "Enter the professor id you want to eliminate: ";
             string professorId;
             cin >> professorId;
             cout << endl;
             college->deleteProfessor(professorId);
-        } else if (userChoice == "Enter-student") {
+        } /*else if (userChoice == "Enter-student") {
             cout << "Enter the student id you want to enroll: ";
             string studentId;
             cin >> studentId;
             cout << endl;
             college->addStudent("402310824", "Pedro", "****");
-        } else if (userChoice == "Eliminate-student") {
+        }*/ else if (userChoice == "Eliminate-student") {
             cout << "Enter the student id you want to eliminate: ";
             string studentId;
             cin >> studentId;
