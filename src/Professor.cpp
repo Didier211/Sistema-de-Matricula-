@@ -4,9 +4,15 @@
 
 
 #include "Professor.h"
+Professor::Professor() {
+    name = "default";
+    id = "default";
+    password = "default";
+    status = 1;
+}
 
-Professor::Professor(const string &I, const string &N, const string &pass, int stat, Course &course):User(I, N, pass, stat) {
-    assignedCourse = (Course*)&course;
+Professor::Professor(const string &I, const string &N, const string &pass, int stat, Course &):User(I, N, pass, stat) {
+    assignedCourse = (Course*)&assignedCourse;
 
 }
 
@@ -44,6 +50,8 @@ string Professor::toString()  {
     s<<"Status: "<<getStatus()<<endl;
     return s.str();
 }
+
+
 /*
 void Professor::updateGrade(const std::string &studentId, const std::string &courseCode, double newGrade) {
  //need to fix

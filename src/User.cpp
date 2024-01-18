@@ -42,8 +42,7 @@ void User::setPassword(const std::string &pass) {
 
 void User::setStatus(int stat) {
     // need a text to explain
-    //1-Admin
-    //2-Professor
-    //3-Student
+    //1-Professor
+    //2-Student
     status = stat;
 }
