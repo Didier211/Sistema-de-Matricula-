@@ -8,9 +8,11 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include "College.h"
 #include "Student.h"
 #include "Professor.h"
-#include "College.h"
+#include "Course.h"
+#include "User.h"
 
 // \class Menu
 // \brief The menu class represent a Menu
@@ -43,7 +45,9 @@ public:
 
     void displayMenu() const;
 
-    void handleUserInput();
+    void handleUserInput(College &college);
+
+    void handleOption(const std::string &opt, College &college);
 
     bool isDynamicallyAllocated() const;
 

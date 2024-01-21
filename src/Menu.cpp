@@ -27,20 +27,8 @@ void Menu::displayMenu() const {
     }
 }
 
-void Menu::handleUserInput() {
+void Menu::handleUserInput(College &college){
     std::string userChoice;
-
-    Course *course = new Course("Progra 1", "40213");
-    User *user1 = new Professor("402310824", "Juan", "****",1,*course);
-    User *user2 = new Student("402310824", "Pedro", "****", 2, *course);
-    User *user3 = new Student("402310824", "Felipe", "****", 2, *course);
-    Professor* professor=dynamic_cast<Professor*>(user1);
-    Student* student=dynamic_cast<Student*>(user2);
-    Student* student2=dynamic_cast<Student*>(user3);
-    College *college = new College;
-    college->addProfessor(*professor);
-    college->addStudent(*student2);
-    college->addStudent(*student);
 
     do {
         std::cout << "\n" << title << ":\n";
@@ -48,93 +36,11 @@ void Menu::handleUserInput() {
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        if (userChoice == "View-courses") {
-            cout << "Enter the position of the student you want to see the courses: ";
-            int pos;
-            cin >> pos;
-            cout << endl;
-            cout<<"Enter the code of the course you want to see:";
-            string code;
-            cin>>code;
-            cout<<endl;
-            college->getStudents()[pos].showCourse(code);
-
-        } /*else if (userChoice == "enroll-courses") {
-            cout << "Enter the name: ";
-            string name;
-            cin >> name;
-            cout << endl;
-            cout << "Enter the code: ";
-            string code;
-            cin >> code;
-            cout << endl;
-            student->setName(name);
-            student->setCode(code);
-
-
-
-        } */else if (userChoice == "View-grades") {
-            course->printInfo();
-        } /*else if (userChoice == "Enter-course") {
-            cout << "Enter the course code you want to enroll: ";
-            string courseCode;
-            cin >> courseCode;
-            cout << endl;
-            college->addCourse("Progra 1", "40213", prof);
-        }*/ else if (userChoice == "Eliminate-course") {
-            cout << "Enter the course code you want to eliminate: ";
-            string courseCode;
-            cin >> courseCode;
-            cout << endl;
-            college->deleteCourse(courseCode);
-        } /*else if (userChoice == "Enter-professor") {
-            cout << "Enter the professor id you want to enroll: ";
-            string professorId;
-            cin >> professorId;
-            cout << endl;
-            college->addProfessor("402310824", "Juan", "****");
-        }*/ else if (userChoice == "Eliminate-professor") {
-            cout << "Enter the professor id you want to eliminate: ";
-            string professorId;
-            cin >> professorId;
-            cout << endl;
-            college->deleteProfessor(professorId);
-        } /*else if (userChoice == "Enter-student") {
-            cout << "Enter the student id you want to enroll: ";
-            string studentId;
-            cin >> studentId;
-            cout << endl;
-            college->addStudent("402310824", "Pedro", "****");
-        }*/ else if (userChoice == "Eliminate-student") {
-            cout << "Enter the student id you want to eliminate: ";
-            string studentId;
-            cin >> studentId;
-            cout << endl;
-            college->deleteStudent(studentId);
-        } else if (userChoice == "View-coursesProfessor") {
-            cout << "Enter the position of the professor you want to see the courses: ";
-            int pos;
-            cin >> pos;
-            cout << endl;
-            college->getProfessors()[pos].getAssignedCourse();
-        } else if (userChoice == "View-students") {
-            cout << "Enter the position of the professor you want to see the students: ";
-            int pos;
-            cin >> pos;
-            cout << endl;
-
-        } /*else if (userChoice == "Sub-option 1") {  //
-            cout << "Enter the position of the professor you want to see the students: ";
-            int pos;
-            cin >> pos;
-            cout << endl;
-            college->getProfessors()[pos].getAssignedCourse().showStudents();*/
-
-
+        handleOption(userChoice,college);
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
-                current->subMenu->handleUserInput();
+                current->subMenu->handleUserInput(college);
 
                 break;
             }
@@ -154,3 +60,40 @@ void Menu::clear() {
     head = nullptr;
 }
 
+void Menu::handleOption(const string &opt,College &college){
+    if (opt == "View-courses") {
+
+    } else if (opt == "enroll-courses") {
+
+    } else if (opt == "View-grades") {
+
+    } else if (opt == "View-students") {
+
+    } else if (opt == "View-CoursesProfessor") {
+    } else if (opt == "Enter-student") {
+    cout<<"Enter the name of the student"<<endl;
+    string name;
+    cin>>name;
+    cout<<"Enter the id of the student"<<endl;
+    string id;
+    cin>>id;
+    cout<<"Enter the age of the student"<<endl;
+    int age;
+    cin>>age;
+    cout<<"Enter the password of the student"<<endl;
+    string password;
+    cin>>password;
+    cout<<"Enter the code of the student"<<endl;
+    string code;
+    cin>>code;
+    college.addUser(code,new Student(id,name,password,2));
+    } else if (opt == "Eliminate-student") {
+    } else if (opt == "Enter-professor") {
+    } else if (opt == "Eliminate-student") {
+    } else if (opt == "Eliminate-student") {
+    } else if (opt == "Enter-professor") {
+    } else if (opt == "Eliminate-student") {
+    }else if(opt=="Show-All-Users-In-College"){
+        college.showAllUsers();
+    }
+}

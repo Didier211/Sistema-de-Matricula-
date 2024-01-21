@@ -15,14 +15,8 @@ int main() {
     cout << "Universidad Nacional de Costa Rica" << endl;
 
     cout << "Welcome to the College management system" << endl;
-    /*
-    cout << "Please enter your user ID" << endl;
-    string user;
-    cin >> user;
-    cout << "Please enter your password" << endl;
-    string password;
-    cin >> password;
-*/
+    College college;
+
 
     Menu subSubMenuAdminCourses("Manage-courses", {
             {"Enter-course", nullptr},
@@ -60,6 +54,7 @@ int main() {
             {"Manage-students",   &subSubMenuAdminStudent},
             {"Manage-professors", &subSubMenuAdminProfessor},
             {"Manage-courses",    &subSubMenuAdminCourses},
+            {"Show-All-Users-In-College", nullptr},
             {"Back",              nullptr}
     });
 
@@ -70,7 +65,7 @@ int main() {
             {"Exit",           nullptr}
     });
 
-    mainMenu.handleUserInput();
+    mainMenu.handleUserInput( college);
 
     return 0;
 }

@@ -8,7 +8,7 @@
 #include <iostream>
 #include <string>
 #include "Professor.h"
-#include "Student.h"
+
 
 
 class Course {
@@ -16,22 +16,22 @@ class Course {
 private:
     std::string name;
     std::string code;
-    Professor assignedProfessor;
-    double grades[5][6];
-    Student students [5][6];
-
+    Professor* assignedProfessor;
 public:
     //Constructor
-    Course(const std::string &name, const std::string &code);
+
+    Course(const std::string &name, const std::string &code,Professor& prof);
     //Destructor
+
     virtual ~Course();
     //Getters and Setters
+
     const std::string &getName() const;
 
     const std::string &getCode() const;
 
     void setAssignedProfessor(Professor& professor);
-    Professor getAssignedProfessor() const;
+    Professor* getAssignedProfessor() const;
     //Methods
     string printInfo() const;
 

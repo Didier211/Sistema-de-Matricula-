@@ -14,33 +14,17 @@ Student::Student() {
     status = 2;
 }
 
-Student::Student(const string &I, const string &N, const string &pass, int stat, Course &) : User(I, N, pass, stat) {
-    course = (Course *) &course;
+Student::Student(const string &I, const string &N, const string &pass, int stat) : User(I, N, pass, stat) {
 }
+
 //Destructor
 
 Student::~Student() {
-    delete course;
+
 }
 //Getters and Setters
 
 //Methods
-
-void Student::showCourse(string &id) const {
-    course->searchStudentInCourse(id);
-}
-/*void Student::enrollCourse(const string &code) {
-   if (course->getCode() == code) {
-        std::cout << "Course: " << course->getName() << " (" << course->getCode() << ")" << std::endl;
-
-    }
-
-}*/
-
-
-void Student::viewGrade(string &id) const {
-    course->searchStudentInCourse(id);
-}
 
 //toString
 string Student::toString() {
