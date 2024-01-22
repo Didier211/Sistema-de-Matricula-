@@ -55,6 +55,8 @@ int main() {
             {"Manage-professors", &subSubMenuAdminProfessor},
             {"Manage-courses",    &subSubMenuAdminCourses},
             {"Show-All-Users-In-College", nullptr},
+            {"Show-All-Professors-In-College", nullptr},
+            {"Show-All-Students-In-College", nullptr},
             {"Back",              nullptr}
     });
 
@@ -65,7 +67,7 @@ int main() {
             {"Exit",           nullptr}
     });
 
-    mainMenu.handleUserInput( college);
+    mainMenu.handleUserInput(college);
 
     return 0;
 }

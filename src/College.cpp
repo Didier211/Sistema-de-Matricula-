@@ -16,6 +16,27 @@ void College::showAllUsers() {
     }
 }
 
+void College::addCourse(string code, Course *course) {
+courses[code]=course;
+}
+
+void College::showAllProfessors() {
+    for (const auto &us: users) {
+        if (us.second->getStatus() == 1) {
+            std::cout << "Code: " << us.first;
+            cout << us.second->toString() << endl << endl;
+        }
+    }
+}
+void College::showAllStudents(){
+    for (const auto &us: users) {
+        if (us.second->getStatus() == 2) {
+            std::cout << "Code: " << us.first;
+            cout << us.second->toString() << endl << endl;
+        }
+    }
+}
+
 
 
 
