@@ -77,16 +77,10 @@ void Menu::handleOption(const string &opt,College &college){
     cout<<"Enter the id of the student"<<endl;
     string id;
     cin>>id;
-    cout<<"Enter the age of the student"<<endl;
-    int age;
-    cin>>age;
     cout<<"Enter the password of the student"<<endl;
     string password;
     cin>>password;
-    cout<<"Enter the code of the student"<<endl;
-    string code;
-    cin>>code;
-    college.addUser(code,new Student(id,name,password,2));
+    college.addUser(id,new Student(id,name,password,2));
     } else if (opt == "Eliminate-student") {
     }else if (opt == "Eliminate-student") {
     } else if (opt == "Eliminate-student") {
@@ -100,10 +94,7 @@ void Menu::handleOption(const string &opt,College &college){
         cout<<"Enter the password of the professor"<<endl;
         string password;
         cin>>password;
-        cout<<"Enter the code of the professor"<<endl;
-        string code;
-        cin>>code;
-        college.addUser(code,new Professor(id,name,password,1));
+        college.addUser(id,new Professor(id,name,password,1));
     } else if (opt == "Eliminate-student") {
     }else if(opt=="Show-All-Users-In-College"){
         college.showAllUsers();
