@@ -46,10 +46,10 @@ string Course::toString() const {
         s << "Code: " << getCode() << endl;
         s << "Professor: " << getAssignedProfessor()->getName() << endl;
         s << "Students: " << endl;
-        for(int i=0;i<students.size();i++){
+       /* for(int i=0;i<students.size();i++){
             Person* person = &students[i];
             person->getName();
-        }
+        }*/
 
 
         return s.str();

@@ -27,7 +27,7 @@ void Menu::displayMenu() const {
     }
 }
 
-void Menu::handleUserInput(College &college){
+void Menu::handleUserInput(College &college) {
     std::string userChoice;
 
     do {
@@ -36,7 +36,7 @@ void Menu::handleUserInput(College &college){
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        handleOption(userChoice,college);
+        handleOption(userChoice, college);
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
@@ -102,6 +102,8 @@ void Menu::handleOption(const string &opt, College &college) {
         string password;
         cin >> password;
         college.addUser(id, new Student(id, name, password, 2));
+        cout << "You have been registered" << endl;
+
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Eliminate-student") {
@@ -116,6 +118,8 @@ void Menu::handleOption(const string &opt, College &college) {
         string password;
         cin >> password;
         college.addUser(id, new Professor(id, name, password, 1));
+        cout << "You have been registered" << endl;
+
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Show-All-Users-In-College") {
         college.showAllUsers();
@@ -138,10 +142,10 @@ void Menu::handleOption(const string &opt, College &college) {
         } else {
             cout << "You are not a professor" << endl;
         }
-    }else if(opt=="Show-All-Courses-with-all-information"){
-    college.showAllCourses();
-    }
-    else if (opt == "Eliminate-course") {
+    } else if (opt == "Show-All-Courses-with-all-information") {
+        college.showAllCourses();
+
+    } else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {
     } else if (opt == "Exit") {
     } else {
