@@ -8,6 +8,7 @@
 #include <iostream>
 #include <string>
 #include "Professor.h"
+#include "Student.h"
 #include <vector>
 
 
