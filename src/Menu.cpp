@@ -67,7 +67,7 @@ void Menu::handleOption(const string &opt, College &college) {
         cin >> id;
         college.findUser(id);
         if (college.findUser(id)->getStatus() == 2) {
-            college.findUser(id)->toString();
+            cout<<college.findUser(id)->toString();
         } else {
             cout << "You are not a student" << endl;
         }
@@ -90,7 +90,8 @@ void Menu::handleOption(const string &opt, College &college) {
 
     } else if (opt == "View-students") {
 
-    } else if (opt == "View-CoursesProfessor") {
+
+
     } else if (opt == "Enter-student") {
         cout << "Enter the name of the student" << endl;
         string name;
