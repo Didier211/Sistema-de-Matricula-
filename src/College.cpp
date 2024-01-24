@@ -31,7 +31,6 @@ void College::showAllProfessors() {
 void College::showAllStudents(){
     for (const auto &us: users) {
         if (us.second->getStatus() == 2) {
-            std::cout << "Code: " << us.first;
             cout << us.second->toString() << endl << endl;
         }
     }
@@ -56,7 +55,6 @@ Person *College::findUser(string code) {
 
 void College::showAllCourses() {
 for( const auto& co:courses){
-    std::cout << "Code: " << co.first;
     cout<<co.second->toString()<<endl<<endl;
 }
 }

@@ -37,9 +37,7 @@ int main() {
     });
 
     Menu subMenuProfessor("Professor-view", {
-            {"Sub-option 1", nullptr},
-            {"View-students", nullptr},
-            {"View-CoursesProfessor", nullptr},
+            {"View-CourseProfessor", nullptr},
             {"Back",         nullptr}
     });
 

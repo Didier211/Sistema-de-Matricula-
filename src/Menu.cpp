@@ -77,6 +77,7 @@ void Menu::handleOption(const string &opt, College &college) {
         cin >> id;
         college.findUser(id);
         if (college.findUser(id)->getStatus() == 2) {
+            cout <<"Hi "<<college.findUser(id)->getName()<<endl;
             cout << "Enter the code of the course" << endl;
             string code;
             cin >> code;
@@ -88,11 +89,7 @@ void Menu::handleOption(const string &opt, College &college) {
 
     } else if (opt == "View-grades") {
 
-    } else if (opt == "View-students") {
-
-
-
-    } else if (opt == "Enter-student") {
+    }  else if (opt == "Enter-student") {
         cout << "Enter the name of the student" << endl;
         string name;
         cin >> name;
@@ -105,8 +102,6 @@ void Menu::handleOption(const string &opt, College &college) {
         college.addUser(id, new Student(id, name, password, 2));
         cout << "You have been registered" << endl;
 
-    } else if (opt == "Eliminate-student") {
-    } else if (opt == "Eliminate-student") {
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Enter-professor") {
         cout << "Enter the name of the professor" << endl;
@@ -140,6 +135,7 @@ void Menu::handleOption(const string &opt, College &college) {
         cin >> id;
         if (college.findUser(id)->getStatus() == 1) {
             college.addCourse(code, new Course(name, code, (Professor *) college.findUser(id)));
+            cout << "You have been registered" << endl;
         } else {
             cout << "You are not a professor" << endl;
         }
