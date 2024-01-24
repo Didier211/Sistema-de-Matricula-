@@ -32,6 +32,10 @@ Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
+void Course::addStudent(Student &student) {
+    students.push_back((Student*)&student);
+}
+
 // Methods
 
 

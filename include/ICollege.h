@@ -18,6 +18,10 @@ public:
     virtual void showAllStudents() = 0;
 
     virtual void addCourse(string code, Course *course) = 0;
+
+    virtual User* findUser(string code) = 0;
+
+    virtual Course* findCourse(string code) = 0;
 };
 
 

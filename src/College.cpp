@@ -37,6 +37,25 @@ void College::showAllStudents(){
     }
 }
 
+Course *College::findCourse(string code) {
+    for( const auto& co:courses){
+        if(co.first==code){
+            return co.second;
+        }
+    }return nullptr;
+}
+
+User *College::findUser(string code) {
+    for(const auto& us:users){
+        if(us.first==code){
+            return us.second;
+        }
+    }
+    return nullptr;
+}
+
+
+
 
 
 

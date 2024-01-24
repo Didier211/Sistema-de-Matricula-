@@ -4,19 +4,20 @@
 
 #ifndef COURSE_H
 #define COURSE_H
-
+#include "ICourse.h"
 #include <iostream>
 #include <string>
 #include "Professor.h"
+#include <vector>
 
 
-
-class Course {
+class Course:public ICourse {
 
 private:
     std::string name;
     std::string code;
     Professor* assignedProfessor;
+    vector<Student*> students;
 public:
     //Constructor
 
@@ -33,10 +34,11 @@ public:
     void setAssignedProfessor(Professor& professor);
     Professor* getAssignedProfessor() const;
     //Methods
-    string printInfo() const;
+    void addStudent(Student& student) override;
 
     void searchStudentInCourse(const string& studentId) const;
     //toString
+
 
 
 

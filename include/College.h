@@ -17,16 +17,19 @@ private:
     map<string, Course *> courses;
 public:
     //Methods
-    void addUser(string code, User *user);
+    void addUser(string code, User *user)override;
 
-    void showAllUsers();
+    void showAllUsers()override;
 
-     void addCourse(string code, Course *course);
+     void addCourse(string code, Course *course)override;
 
      void showAllProfessors();
 
      void showAllStudents();
 
+     User* findUser(string code) override;
+
+     Course* findCourse(string code)override;
 };
 
 
