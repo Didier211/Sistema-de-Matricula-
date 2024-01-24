@@ -33,7 +33,7 @@ string Student::toString() {
     s << "Id: " << getId() << endl;
     s << "Status: " << getStatus() << endl;
     s<<"Courses: "<<endl;
-    getCourses();
+
 
     return s.str();
 }
