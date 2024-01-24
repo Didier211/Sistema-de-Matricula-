@@ -35,6 +35,14 @@ string Student::toString() {
     return s.str();
 }
 
+vector<Course *> Student::getCourses() {
+    return courses;
+}
+
+void Student::addCourse(Course *course) {
+courses.push_back(course);
+}
+
 
 
 

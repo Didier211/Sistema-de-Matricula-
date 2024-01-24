@@ -60,10 +60,33 @@ void Menu::clear() {
     head = nullptr;
 }
 
-void Menu::handleOption(const string &opt,College &college){
+void Menu::handleOption(const string &opt, College &college) {
     if (opt == "View-courses") {
-
+        cout << "Enter your id" << endl;
+        string id;
+        cin >> id;
+        college.findUser(id);
+        if (college.findUser(id)->getStatus() == 2) {
+            for (auto &course: ((Student *) college.findUser(id))->getCourses()) {
+                cout << course->getName() << endl;
+            }
+        } else {
+            cout << "You are not a student" << endl;
+        }
     } else if (opt == "enroll-courses") {
+        cout << "Enter your id" << endl;
+        string id;
+        cin >> id;
+        college.findUser(id);
+        if (college.findUser(id)->getStatus() == 2) {
+            cout << "Enter the code of the course" << endl;
+            string code;
+            cin >> code;
+            college.findCourse(code)->addStudent((Student *) college.findUser(id));
+            cout << "You have been enrolled in the course" << endl;
+        } else {
+            cout << "You are not a student" << endl;
+        }
 
     } else if (opt == "View-grades") {
 
@@ -71,37 +94,51 @@ void Menu::handleOption(const string &opt,College &college){
 
     } else if (opt == "View-CoursesProfessor") {
     } else if (opt == "Enter-student") {
-    cout<<"Enter the name of the student"<<endl;
-    string name;
-    cin>>name;
-    cout<<"Enter the id of the student"<<endl;
-    string id;
-    cin>>id;
-    cout<<"Enter the password of the student"<<endl;
-    string password;
-    cin>>password;
-    college.addUser(id,new Student(id,name,password,2));
+        cout << "Enter the name of the student" << endl;
+        string name;
+        cin >> name;
+        cout << "Enter the id of the student" << endl;
+        string id;
+        cin >> id;
+        cout << "Enter the password of the student" << endl;
+        string password;
+        cin >> password;
+        college.addUser(id, new Student(id, name, password, 2));
     } else if (opt == "Eliminate-student") {
-    }else if (opt == "Eliminate-student") {
+    } else if (opt == "Eliminate-student") {
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Enter-professor") {
-        cout<<"Enter the name of the professor"<<endl;
+        cout << "Enter the name of the professor" << endl;
         string name;
-        cin>>name;
-        cout<<"Enter the id of the professor"<<endl;
+        cin >> name;
+        cout << "Enter the id of the professor" << endl;
         string id;
-        cin>>id;
-        cout<<"Enter the password of the professor"<<endl;
+        cin >> id;
+        cout << "Enter the password of the professor" << endl;
         string password;
-        cin>>password;
-        college.addUser(id,new Professor(id,name,password,1));
+        cin >> password;
+        college.addUser(id, new Professor(id, name, password, 1));
     } else if (opt == "Eliminate-student") {
-    }else if(opt=="Show-All-Users-In-College"){
+    } else if (opt == "Show-All-Users-In-College") {
         college.showAllUsers();
-    }else if(opt=="Show-All-Professors-In-College"){
+    } else if (opt == "Show-All-Professors-In-College") {
         college.showAllProfessors();
-    }else if(opt=="Show-All-Students-In-College"){
+    } else if (opt == "Show-All-Students-In-College") {
         college.showAllStudents();
+    } else if (opt == "Enter-course") {
+        cout << "Enter the name of the course" << endl;
+        string name;
+        cin >> name;
+        cout << "Enter the code of the course" << endl;
+        string code;
+        cin >> code;
+        cout << "Enter the id of the professor" << endl;
+        string id;
+        cin >> id;
+        if (college.findUser(id)->getStatus() == 1) {
+            college.addCourse(code, new Course(code, name, (Professor *) college.findUser(id)));
+        } else {
+            cout << "You are not a professor" << endl;
+        }
     }
-
 }

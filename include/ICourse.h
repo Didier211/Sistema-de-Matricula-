@@ -6,8 +6,10 @@
 #define MAIN_ICOURSE_H
 #include "Student.h"
 #include "Course.h"
+
 class ICourse {
 public:
-    virtual void addStudent(Student& student) = 0;
+    virtual void addStudent(Student* student) = 0;
+
 };
 #endif //MAIN_ICOURSE_H

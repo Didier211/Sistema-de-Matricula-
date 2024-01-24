@@ -9,19 +9,22 @@
 #include <string>
 #include "Professor.h"
 #include <vector>
+#include "Student.h"
 
-
+class Professor;
+class Student;
 class Course:public ICourse {
 
 private:
     std::string name;
     std::string code;
-    Professor* assignedProfessor;
+    Professor* assignedProfessor;//aggregation
     vector<Student*> students;
+
 public:
     //Constructor
 
-    Course(const std::string &name, const std::string &code,Professor& prof);
+    Course(const std::string &name, const std::string &code,Professor* prof);
     //Destructor
 
     virtual ~Course();
@@ -31,12 +34,18 @@ public:
 
     const std::string &getCode() const;
 
-    void setAssignedProfessor(Professor& professor);
+    void setAssignedProfessor(Professor* professor);
+
     Professor* getAssignedProfessor() const;
+
     //Methods
-    void addStudent(Student& student) override;
+    void addStudent(Student* student) override;
 
     void searchStudentInCourse(const string& studentId) const;
+
+    vector<Student*> getStudents();
+
+
     //toString
 
 
