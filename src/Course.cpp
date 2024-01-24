@@ -48,7 +48,7 @@ string Course::toString() const {
         s << "Students: " << endl;
         for(int i=0;i<students.size();i++){
             Person* person = &students[i];
-            person->getName()
+            person->getName();
         }
 
 
