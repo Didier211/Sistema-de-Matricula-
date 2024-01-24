@@ -82,6 +82,7 @@ void Menu::handleOption(const string &opt, College &college) {
             string code;
             cin >> code;
             college.findCourse(code)->addStudent((Student *) college.findUser(id));
+            college.findUser(id)->addCourse(college.findCourse(code));
             cout << "You have been enrolled in the course" << endl;
         } else {
             cout << "You are not a student" << endl;
