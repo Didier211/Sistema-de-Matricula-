@@ -32,7 +32,18 @@ string Student::toString() {
     s << "Name: " << getName() << endl;
     s << "Id: " << getId() << endl;
     s << "Status: " << getStatus() << endl;
+    s<<"Courses: "<<endl;
+    getCourses();
+
     return s.str();
+}
+
+vector<Course *> Student::getCourses() {
+    return courses;
+}
+
+void Student::addCourse(Course *course) {
+courses.push_back(course);
 }
 
 

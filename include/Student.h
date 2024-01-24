@@ -6,10 +6,14 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 #include "Person.h"
+#include "Course.h"
+#include <vector>
 
+
+class Course;
 class Student : public Person {
 private:
-
+vector<Course*> courses;
 public:
     Student();
 
@@ -18,6 +22,10 @@ public:
     virtual ~Student();
 
     string toString() override;
+
+    void addCourse(Course* course);
+
+    vector<Course*> getCourses();
 };
 
 

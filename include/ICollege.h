@@ -22,6 +22,8 @@ public:
     virtual Person* findUser(string code) = 0;
 
     virtual Course* findCourse(string code) = 0;
+
+    virtual void showAllCourses() = 0;
 };
 
 

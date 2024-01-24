@@ -6,7 +6,7 @@
 
 
 //Constructor
-Course::Course(const string &name, const string &code,Professor& prof) : name(name), code(code) , assignedProfessor((Professor*)&prof){
+Course::Course(const string &name, const string &code,Professor* prof) : name(name), code(code) , assignedProfessor(prof){
 
 }
 
@@ -24,17 +24,34 @@ const std::string &Course::getCode() const {
     return code;
 }
 
-void Course::setAssignedProfessor(Professor &professor) {
-    assignedProfessor = (Professor*)&professor;
+void Course::setAssignedProfessor(Professor *professor) {
+    assignedProfessor = professor;
 }
 
 Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
-void Course::addStudent(Student &student) {
-    students.push_back((Student*)&student);
+void Course::addStudent(Student *student) {
+    students.push_back(student);
 }
+
+vector<Student *> Course::getStudents() const {
+    return students;
+}
+
+string Course::toString() const {
+        stringstream s;
+        s << "Name: " << getName() << endl;
+        s << "Code: " << getCode() << endl;
+        s << "Professor: " << getAssignedProfessor()->getName() << endl;
+        s << "Students: " << endl;
+        getStudents();
+
+
+        return s.str();
+    }
+
 
 // Methods
 

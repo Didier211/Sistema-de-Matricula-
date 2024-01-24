@@ -54,6 +54,13 @@ Person *College::findUser(string code) {
     return nullptr;
 }
 
+void College::showAllCourses() {
+for( const auto& co:courses){
+    std::cout << "Code: " << co.first;
+    cout<<co.second->toString()<<endl<<endl;
+}
+}
+
 
 
 

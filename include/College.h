@@ -30,6 +30,9 @@ public:
      Person* findUser(string code) override;
 
      Course* findCourse(string code)override;
+
+     void showAllCourses() override;
+
 };
 
 

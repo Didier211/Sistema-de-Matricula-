@@ -57,6 +57,7 @@ int main() {
             {"Show-All-Users-In-College", nullptr},
             {"Show-All-Professors-In-College", nullptr},
             {"Show-All-Students-In-College", nullptr},
+            {"Show-All-Courses-with-all-information",nullptr},
             {"Back",              nullptr}
     });
 

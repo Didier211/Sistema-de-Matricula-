@@ -4,24 +4,27 @@
 
 #ifndef COURSE_H
 #define COURSE_H
-#include "ICourse.h"
+
 #include <iostream>
 #include <string>
 #include "Professor.h"
 #include <vector>
 
 
-class Course:public ICourse {
+class Professor;
+class Student;
+class Course {
 
 private:
     std::string name;
     std::string code;
-    Professor* assignedProfessor;
+    Professor* assignedProfessor;//aggregation
     vector<Student*> students;
+
 public:
     //Constructor
 
-    Course(const std::string &name, const std::string &code,Professor& prof);
+    Course(const std::string &name, const std::string &code,Professor* prof);
     //Destructor
 
     virtual ~Course();
@@ -31,12 +34,18 @@ public:
 
     const std::string &getCode() const;
 
-    void setAssignedProfessor(Professor& professor);
+    void setAssignedProfessor(Professor* professor);
+
     Professor* getAssignedProfessor() const;
+
     //Methods
-    void addStudent(Student& student) override;
+    void addStudent(Student* student);
 
     void searchStudentInCourse(const string& studentId) const;
+
+    vector<Student*> getStudents() const;
+
+    string toString() const;
     //toString
 
 
