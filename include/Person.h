@@ -10,7 +10,7 @@
 
 using namespace std;
 
-class User {
+class Person {
 
 protected:
     string id;
@@ -19,9 +19,9 @@ protected:
     int status;
 
 public:
-    User();
+    Person();
 
-    User(const string &I, const string &N, const string &pass, int stat);
+    Person(const string &I, const string &N, const string &pass, int stat);
 
     const string &getId() const;
 
@@ -39,7 +39,7 @@ public:
 
     void setStatus(int stat);
 
-    virtual ~User();
+    virtual ~Person();
 
     virtual string toString()=0;
 };

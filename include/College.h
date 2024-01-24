@@ -13,11 +13,11 @@ using namespace std;
 
 class College:public ICollege {
 private:
-    map<string, User *> users;
+    map<string, Person *> users;
     map<string, Course *> courses;
 public:
     //Methods
-    void addUser(string code, User *user)override;
+    void addUser(string code, Person *user)override;
 
     void showAllUsers()override;
 
@@ -27,7 +27,7 @@ public:
 
      void showAllStudents();
 
-     User* findUser(string code) override;
+     Person* findUser(string code) override;
 
      Course* findCourse(string code)override;
 };

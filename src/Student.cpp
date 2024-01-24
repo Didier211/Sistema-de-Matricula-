@@ -14,7 +14,7 @@ Student::Student() {
     status = 2;
 }
 
-Student::Student(const string &I, const string &N, const string &pass, int stat) : User(I, N, pass, stat) {
+Student::Student(const string &I, const string &N, const string &pass, int stat) : Person(I, N, pass, stat) {
 }
 
 //Destructor

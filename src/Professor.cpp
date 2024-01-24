@@ -11,7 +11,7 @@ Professor::Professor() {
 }
 
 
-Professor::Professor(const string &I, const string &N, const string &pass, int stat ):User(I, N, pass, stat) {
+Professor::Professor(const string &I, const string &N, const string &pass, int stat ): Person(I, N, pass, stat) {
 }
 
 string Professor::toString()  {

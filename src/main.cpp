@@ -6,7 +6,7 @@
 #include "Course.h"
 #include "Student.h"
 #include "Professor.h"
-#include "User.h"
+#include "Person.h"
 
 using namespace std;
 

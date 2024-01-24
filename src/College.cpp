@@ -5,7 +5,7 @@
 #include "College.h"
 
 
-void College::addUser(string code, User *user) {
+void College::addUser(string code, Person *user) {
 users[code]=user;
 }
 
@@ -45,7 +45,7 @@ Course *College::findCourse(string code) {
     }return nullptr;
 }
 
-User *College::findUser(string code) {
+Person *College::findUser(string code) {
     for(const auto& us:users){
         if(us.first==code){
             return us.second;

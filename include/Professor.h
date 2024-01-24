@@ -6,9 +6,9 @@
 #ifndef PROFESSOR_H
 #define PROFESSOR_H
 
-#include "User.h"
+#include "Person.h"
 
-class Professor : public User {
+class Professor : public Person {
 private:
 
 public:

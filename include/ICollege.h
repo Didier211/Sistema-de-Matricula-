@@ -5,11 +5,11 @@
 #ifndef MAIN_ICOLLEGE_H
 #define MAIN_ICOLLEGE_H
 
-#include "User.h"
+#include "Person.h"
 #include "Course.h"
 class ICollege {
 public:
-    virtual void addUser(string code, User *user) = 0;
+    virtual void addUser(string code, Person *user) = 0;
 
     virtual void showAllUsers() = 0;
 
@@ -19,7 +19,7 @@ public:
 
     virtual void addCourse(string code, Course *course) = 0;
 
-    virtual User* findUser(string code) = 0;
+    virtual Person* findUser(string code) = 0;
 
     virtual Course* findCourse(string code) = 0;
 };

@@ -12,7 +12,7 @@
 #include "Student.h"
 #include "Professor.h"
 #include "Course.h"
-#include "User.h"
+#include "Person.h"
 
 // \class Menu
 // \brief The menu class represent a Menu
