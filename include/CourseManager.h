@@ -6,7 +6,7 @@
 #define MAIN_COURSEMANAGER_H
 #include<iostream>
 #include<sstream>
-
+#include"ICollege.h"
 #include"Course.h"
 #include"Student.h"
 #include"Professor.h"
