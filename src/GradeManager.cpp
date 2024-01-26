@@ -19,5 +19,6 @@ double GradeManager::calcularPromedio(vector<double>& exams,double& project) con
 }
 
 string GradeManager::mostrarInformacion(vector<double>& exams,double& project) const {
-    return std::string();
+    stringstream s;
+    
 }
