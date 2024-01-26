@@ -20,5 +20,9 @@ double GradeManager::calcularPromedio(vector<double>& exams,double& project) con
 
 string GradeManager::mostrarInformacion(vector<double>& exams,double& project) const {
     stringstream s;
+    s<<"Informacion de las Calificaciones"<<endl;
+    for(int i=0; i<exams.size(); i++){
+        s<<"Examen #"<<i+1<<": "<<exams[i]<<" pts"<<endl;
+    }
     
 }
