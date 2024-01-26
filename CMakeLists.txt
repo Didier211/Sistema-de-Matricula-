@@ -20,7 +20,9 @@ include_directories(include)            # Add include directory
 file(GLOB SRC src/*.cpp include/*.h)    # Add source files
 add_executable(main ${SRC}
         src/CourseManager.cpp
-        include/CourseManager.h)
+        include/CourseManager.h
+        src/Grade.cpp
+        include/Grade.h)
 # Copy compile_commands.json to project root
 add_custom_target(
         copy-compile-commands ALL
