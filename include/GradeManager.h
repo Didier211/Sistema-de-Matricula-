@@ -6,15 +6,16 @@
 #define MAIN_GRADEMANAGER_H
 #include<iostream>
 #include<sstream>
+#include<vector>
 #include"IGrade.h"
 #include"Grade.h"
 using namespace std;
 
 class GradeManager:public IGrade {
 public:
-    bool addExam(vector<double*>& exams, double& notaExamen) const override;
-    double calcularPromedio(vector<double*>& exams,double& project) const override;
-    string mostrarInformacion(vector<double*>& exams,double& project) const override;
+    bool addExam(vector<double>& exams, double& notaExamen) const override;
+    double calcularPromedio(vector<double>& exams,double& project) const override;
+    string mostrarInformacion(vector<double>& exams,double& project) const override;
 };
 
 
