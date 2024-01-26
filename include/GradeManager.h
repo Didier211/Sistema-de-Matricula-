@@ -7,11 +7,11 @@
 #include<iostream>
 #include<sstream>
 #include<vector>
-#include"IGrade.h"
+#include"IGradeManager.h"
 #include"Grade.h"
 using namespace std;
 
-class GradeManager:public IGrade {
+class GradeManager:public IGradeManager {
 public:
     bool addExam(vector<double>& exams, double& notaExamen) const override;
     double calcularPromedio(vector<double>& exams,double& project) const override;
