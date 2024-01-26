@@ -24,5 +24,6 @@ string GradeManager::mostrarInformacion(vector<double>& exams,double& project) c
     for(int i=0; i<exams.size(); i++){
         s<<"Examen #"<<i+1<<": "<<exams[i]<<" pts"<<endl;
     }
-    
+    s<<"Projecto: "<<project<<" pts"<<endl;
+    return s.str(); 
 }
