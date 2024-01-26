@@ -24,16 +24,5 @@ void Grade::setProject(double &project) {
     this->project=project;
 }
 
-void Grade::addExam() const {
-    GradeManager:addExam();
 
-}
 
-void Grade::promedio() const {
-
-}
-
-string Grade::toString() const {
-    stringstream s;
-    s<<GradeManager::mostrarInformacion(exams,project);
-}

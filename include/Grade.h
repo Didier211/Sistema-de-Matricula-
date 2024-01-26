@@ -16,7 +16,6 @@ class Grade {
 private:
     vector<double>exams;
     double project;
-    const IGradeManager& gradeManager;
 public:
     Grade(double& project );
 
@@ -27,13 +26,6 @@ public:
     double getProject();
 
     void setProject(double& project);
-
-    void addExam() const;
-
-    void promedio() const;
-
-    string toString() const;
-
 
 
 };
