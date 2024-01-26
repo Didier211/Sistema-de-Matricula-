@@ -24,6 +24,8 @@ public:
 
     void setProject(double& project);
 
+    string toString();
+
 
 };
 

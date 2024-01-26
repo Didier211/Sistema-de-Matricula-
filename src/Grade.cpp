@@ -23,3 +23,12 @@ double Grade::getProject() {
 void Grade::setProject(double &project) {
     this->project=project;
 }
+
+string Grade::toString() {
+    stringstream s;
+    s<<"Calificacion"<<endl;
+    for(int i=0; i<exams.size(); i++){
+        s<<"Examen #"<<i+1<<": "<<exams[i]<<endl;
+    }
+    s<<"Proyecto: "<<project<<endl; 
+}
