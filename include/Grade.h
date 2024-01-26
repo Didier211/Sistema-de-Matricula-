@@ -4,10 +4,15 @@
 
 #ifndef MAIN_GRADE_H
 #define MAIN_GRADE_H
-
+#include<iostream>
+#include<sstream>
+#include<vector>
+using namespace std;
 
 class Grade {
-
+public:
+    vector<double>exams;
+    
 };
 
 
