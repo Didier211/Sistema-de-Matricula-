@@ -10,9 +10,20 @@
 using namespace std;
 
 class Grade {
-public:
+private:
     vector<double>exams;
-    
+    int cantidadExamenes;
+    double project;
+public:
+    Grade(int &cantidadExamenes,double& project );
+
+    ~Grade();
+
+    vector<double> getExams();
+
+    double getProject();
+
+
 };
 
 
