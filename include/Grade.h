@@ -23,6 +23,8 @@ public:
 
     double getProject();
 
+    void setProject(double& project);
+
 
 };
 
