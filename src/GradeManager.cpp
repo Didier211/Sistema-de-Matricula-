@@ -5,7 +5,8 @@
 #include "GradeManager.h"
 
 bool GradeManager::addExam(vector<double>& exams, double& notaExamen) const {
-    
+    exams.push_back(notaExamen);
+    return true;
 }
 
 double GradeManager::calcularPromedio(vector<double>& exams,double& project) const {
