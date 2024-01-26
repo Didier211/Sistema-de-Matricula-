@@ -1,0 +1,17 @@
+//
+// Created by didie on 26/1/2024.
+//
+
+#include "GradeManager.h"
+
+bool GradeManager::addExam(vector<double*>& exams, double& notaExamen) const {
+    return false;
+}
+
+double GradeManager::calcularPromedio(vector<double*>& exams,double& project) const {
+    return 0;
+}
+
+string GradeManager::mostrarInformacion(vector<double*>& exams,double& project) const {
+    return std::string();
+}
