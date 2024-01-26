@@ -9,6 +9,7 @@ bool GradeManager::addExam(vector<double>& exams, double& notaExamen) const {
     return true;
 }
 
+//Preguntar sobre este metodo
 double GradeManager::calcularPromedio(vector<double>& exams,double& project) const {
     double sum = project;
     for (double exam : exams) {
