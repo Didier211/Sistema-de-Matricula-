@@ -12,12 +12,10 @@
 using namespace std;
 
 class GradeManager:public IGradeManager {
-private:
-    vector<double>exams;
 public:
-    bool addExam(vector<double>& exams, double& notaExamen) const override;
-    double calculateAverage(vector<double>& exams,double& project) const override;
-    string showInformation(vector<double>& exams,double& project) const override;
+    bool addExam(double&) const override;
+    double calculateAverage(double&) const override;
+    string showInformation(double&) const override;
 };
 
 
