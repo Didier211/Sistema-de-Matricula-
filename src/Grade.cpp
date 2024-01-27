@@ -21,8 +21,7 @@ void Grade::setProject(double &newProject) {
 }
 
 void Grade::addExam(double& gradeExam)  {
-    gradeManager.addExam(gradeExam);
-
+    gradeManager.addExam(exams,gradeExam);
 }
 
 double Grade::calculateAverage() const {
