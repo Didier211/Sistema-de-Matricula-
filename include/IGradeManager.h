@@ -12,8 +12,8 @@ using namespace std;
 class IGradeManager{
 public:
 
-    virtual bool addExam(vector<double>& , double& )const=0;
-    virtual double calcularPromedio(vector<double>& ,double&)const=0;
-    virtual string mostrarInformacion(vector<double>& , double&)const=0;
+    virtual bool addExam(double&)const=0;
+    virtual double calculateAverage(double&)const=0;
+    virtual string showInformation(double&)const=0;
 };
 #endif //MAIN_IGRADEMANAGER_H

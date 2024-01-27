@@ -16,8 +16,8 @@ private:
     vector<double>exams;
 public:
     bool addExam(vector<double>& exams, double& notaExamen) const override;
-    double calcularPromedio(vector<double>& exams,double& project) const override;
-    string mostrarInformacion(vector<double>& exams,double& project) const override;
+    double calculateAverage(vector<double>& exams,double& project) const override;
+    string showInformation(vector<double>& exams,double& project) const override;
 };
 
 

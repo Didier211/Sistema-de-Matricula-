@@ -10,7 +10,7 @@ bool GradeManager::addExam(vector<double>& exams, double& notaExamen) const {
 }
 
 //Preguntar sobre este metodo
-double GradeManager::calcularPromedio(vector<double>& exams,double& project) const {
+double GradeManager::calculateAverage(vector<double>& exams,double& project) const {
     double sum = project;
     for (double exam : exams) {
         sum += exam;
@@ -18,7 +18,7 @@ double GradeManager::calcularPromedio(vector<double>& exams,double& project) con
     return sum / (exams.size() + 1);
 }
 
-string GradeManager::mostrarInformacion(vector<double>& exams,double& project) const {
+string GradeManager::showInformation(vector<double>& exams,double& project) const {
     stringstream s;
     s<<"Informacion de las Calificaciones"<<endl;
     for(int i=0; i<exams.size(); i++){
