@@ -20,5 +20,17 @@ void Grade::setProject(double &newProject) {
     project=newProject;
 }
 
+void Grade::addExam(double notaExam) const {
+
+}
+
+double Grade::calculateAverage() const {
+    return 0;
+}
+
+string Grade::showInformation() const {
+    return std::string();
+}
+
 
 
