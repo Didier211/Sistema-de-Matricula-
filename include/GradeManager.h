@@ -12,6 +12,8 @@
 using namespace std;
 
 class GradeManager:public IGradeManager {
+private:
+    vector<double>exams;
 public:
     bool addExam(vector<double>& exams, double& notaExamen) const override;
     double calcularPromedio(vector<double>& exams,double& project) const override;
