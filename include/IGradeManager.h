@@ -12,7 +12,7 @@ using namespace std;
 class IGradeManager{
 public:
 
-    virtual bool addExam(const std::vector<double>& ,double&)const=0;
+    virtual bool addExam(std::vector<double>& ,double&)const=0;
     virtual double calculateAverage(const std::vector<double>& ,double&)const=0;
     virtual string showInformation(const std::vector<double>& ,double&)const=0;
 };

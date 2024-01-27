@@ -4,7 +4,7 @@
 
 #include "GradeManager.h"
 
-bool GradeManager::addExam(const std::vector<double>& exams, double& gradeExam) const {
+bool GradeManager::addExam(std::vector<double>& exams, double& gradeExam) const {
     exams.push_back(gradeExam);
     return true;
 }

@@ -13,7 +13,7 @@ using namespace std;
 
 class GradeManager:public IGradeManager {
 public:
-    bool addExam(const std::vector<double>& exams, double& gradeExam) const override;
+    bool addExam(std::vector<double>& exams, double& gradeExam) const override;
     double calculateAverage(const std::vector<double>& exams, double& project) const override;
     string showInformation(const std::vector<double>& exams, double& project) const override;
 };
