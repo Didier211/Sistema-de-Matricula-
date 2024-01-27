@@ -21,8 +21,7 @@ public:
     Grade(double& project, GradeManager& gradeManager);
 
     ~Grade();
-
-    vector<double> getExams();
+    
 
     double getProject();
 

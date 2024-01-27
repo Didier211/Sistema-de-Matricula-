@@ -12,10 +12,6 @@ Grade::~Grade() {
 
 }
 
-vector<double> Grade::getExams() {
-    return exams;
-}
-
 double Grade::getProject() {
     return project;
 }
