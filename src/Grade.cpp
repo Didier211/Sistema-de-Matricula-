@@ -24,12 +24,12 @@ void Grade::addExam(double& gradeExam)  {
     gradeManager.addExam(exams,gradeExam);
 }
 
-double Grade::calculateAverage() const {
-    return 0;
+double Grade::calculateAverage()  {
+    return gradeManager.calculateAverage(exams, project);
 }
 
 string Grade::showInformation() const {
-    return std::string();
+    
 }
 
 

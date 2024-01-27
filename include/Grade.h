@@ -28,7 +28,7 @@ public:
 
     void addExam(double& gradeExam);
 
-    double calculateAverage() const;
+    double calculateAverage();
 
     string showInformation() const;
 
