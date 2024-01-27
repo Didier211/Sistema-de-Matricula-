@@ -28,8 +28,8 @@ double Grade::calculateAverage()  {
     return gradeManager.calculateAverage(exams, project);
 }
 
-string Grade::showInformation() const {
-    
+string Grade::showInformation()  {
+    return gradeManager.showInformation(exams, project);
 }
 
 

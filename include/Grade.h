@@ -30,7 +30,7 @@ public:
 
     double calculateAverage();
 
-    string showInformation() const;
+    string showInformation();
 
 
 };
