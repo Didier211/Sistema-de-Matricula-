@@ -20,7 +20,8 @@ void Grade::setProject(double &newProject) {
     project=newProject;
 }
 
-void Grade::addExam(double notaExam) const {
+void Grade::addExam(double& gradeExam)  {
+    gradeManager.addExam(gradeExam);
 
 }
 

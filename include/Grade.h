@@ -14,20 +14,19 @@ using namespace std;
 
 class Grade {
 private:
-    //vector<double>exams;
     double project;
-    GradeManager& grademanager;
+    vector<double>exams;
+    GradeManager& gradeManager; //Dependencia
 public:
     Grade(double& project, GradeManager& gradeManager);
 
     ~Grade();
 
-
     double getProject();
 
     void setProject(double& newProject);
 
-    void addExam(double notaExam) const;
+    void addExam(double& gradeExam);
 
     double calculateAverage() const;
 
