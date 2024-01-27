@@ -27,6 +27,12 @@ public:
 
     void setProject(double& newProject);
 
+    void addExam(double notaExam) const;
+
+    double calculateAverage() const;
+
+    string showInformation() const;
+
 
 };
 
