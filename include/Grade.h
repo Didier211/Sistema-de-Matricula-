@@ -14,10 +14,11 @@ using namespace std;
 
 class Grade {
 private:
-    vector<double>exams;
+    //vector<double>exams;
     double project;
+    GradeManager& grademanager;
 public:
-    Grade(double& project );
+    Grade(double& project, GradeManager& gradeManager);
 
     ~Grade();
 
