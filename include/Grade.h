@@ -21,11 +21,11 @@ public:
     Grade(double& project, GradeManager& gradeManager);
 
     ~Grade();
-    
+
 
     double getProject();
 
-    void setProject(double& project);
+    void setProject(double& newProject);
 
 
 };

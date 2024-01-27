@@ -16,8 +16,8 @@ double Grade::getProject() {
     return project;
 }
 
-void Grade::setProject(double &project) {
-    this->project=project;
+void Grade::setProject(double &newProject) {
+    project=newProject;
 }
 
 
