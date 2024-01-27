@@ -4,7 +4,7 @@
 
 #include "Grade.h"
 
-Grade::Grade( double &project, GradeManager& gradeManager):project(project),grademanager(gradeManager) {
+Grade::Grade( double &project, GradeManager& gradeManager):project(project),gradeManager(gradeManager) {
 
 }
 

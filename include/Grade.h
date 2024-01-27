@@ -9,7 +9,6 @@
 #include<vector>
 #include"GradeManager.h"
 #include"IGradeManager.h"
-#include"IGradeManager.h"
 using namespace std;
 
 class Grade {

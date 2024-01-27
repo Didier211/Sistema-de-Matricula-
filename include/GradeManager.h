@@ -8,7 +8,6 @@
 #include<sstream>
 #include<vector>
 #include"IGradeManager.h"
-#include"Grade.h"
 using namespace std;
 
 class GradeManager:public IGradeManager {
