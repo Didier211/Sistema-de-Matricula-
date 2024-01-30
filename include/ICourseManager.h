@@ -15,6 +15,9 @@ public:
 
     void virtual addStudent()const=0;
 
+    void virtual searchStudentInCourse() const=0;
+
+
 
 };
 
