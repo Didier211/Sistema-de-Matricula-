@@ -17,6 +17,11 @@ Student CourseManager::searchStudentInCourse(vector<Student *> &students, string
     }
 }
 
+bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &) const {
+    auto iterator=grades.find(id);
+}
+
+
 bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &newProject) const {
     auto iterator = grades.find(id);
     if(iterator!=grades.end()){
@@ -27,11 +32,12 @@ bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, doub
     }
 }
 
-bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newGrade) const {
+bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newGrade, int& numberExam) const {
     auto iterator = grades.find(id);
     if(iterator!=grades.end()){
         iterator->second->addExam(newExam);
     }
 }
+
 
 

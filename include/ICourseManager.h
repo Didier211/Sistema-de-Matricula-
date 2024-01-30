@@ -17,9 +17,11 @@ public:
 
     Student virtual searchStudentInCourse(vector<Student*>& ,string&) const=0;
 
+    bool virtual addExam(map<string, Grade*>&,string&, double&)const =0;
+
     bool virtual editGradeProject(map<string, Grade*>&,string&, double&)const=0;
 
-    bool virtual editGradeExam(map<string, Grade*>&,string&, double&)const=0;
+    bool virtual editGradeExam(map<string, Grade*>&,string&, double&, int&)const=0;
 
     void virtual finalGrade(string)const=0;
 
