@@ -4,6 +4,6 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(Student &student) const {
-    
+void CourseManager::addStudent(Course& course, Student &student) const {
+
 }
