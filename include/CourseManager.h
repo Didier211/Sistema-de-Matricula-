@@ -18,6 +18,9 @@ using namespace std;
 class CourseManager {
 public:
 
+void addStudent();
+
+void searchStudentInCourse() const;
 
 
 
