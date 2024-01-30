@@ -3,3 +3,7 @@
 //
 
 #include "CourseManager.h"
+
+void CourseManager::addStudent(Student &student) const {
+    
+}
