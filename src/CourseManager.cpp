@@ -4,9 +4,9 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&grades, Student &student) const {
+void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student &student) const {
     students.push_back(&student);
-    
+    grades.insert(std::make_pair(student.getId(), &grade));
 }
 
 Student CourseManager::searchStudentInCourse(vector<Student *> &students, string &id) const {

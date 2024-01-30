@@ -13,7 +13,7 @@ using namespace std;
 class ICourseManager{
 public:
 
-    void virtual addStudent(vector<Student*>& students,map<string,Grade*>&grades, Student& )const=0;
+    void virtual addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student& )const=0;
 
     Student virtual searchStudentInCourse(vector<Student*>& students,string&) const=0;
 
