@@ -21,6 +21,9 @@ bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, doub
     auto iterador = grades.find(id);
     if(iterador!=grades.end()){
         iterador->second->setProject( newProject);
+        return true;
+    }else{
+        return false;
     }
 }
 
