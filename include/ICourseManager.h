@@ -19,6 +19,8 @@ public:
 
     void virtual addGradeProject(string&, double& , IGradeManager&)const=0;
 
+    void virtual addGradeExam(string&, double& , IGradeManager&)const=0;
+
     void virtual editGrade(string, double)const=0;
 
 
