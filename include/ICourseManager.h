@@ -13,13 +13,13 @@ using namespace std;
 class ICourseManager{
 public:
 
-    void virtual addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student& )const=0;
+    void virtual addStudent(vector<Student*>&,map<string,Grade*>&,Grade& grade, Student& )const=0;
 
-    Student virtual searchStudentInCourse(vector<Student*>& students,string&) const=0;
+    Student virtual searchStudentInCourse(vector<Student*>& ,string&) const=0;
 
-    void virtual editGradeProject(string&, double& , IGradeManager&)const=0;
+    void virtual editGradeProject(map<string, Grade*>&,string&, double& , IGradeManager&)const=0;
 
-    void virtual editGradeExam(string&, double& , IGradeManager&)const=0;
+    void virtual editGradeExam(map<string, Grade*>&,string&, double& , IGradeManager&)const=0;
 
     void virtual editGrade(string, double)const=0;
 

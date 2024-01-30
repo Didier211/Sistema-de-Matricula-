@@ -17,4 +17,8 @@ Student CourseManager::searchStudentInCourse(vector<Student *> &students, string
     }
 }
 
+void CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &project, IGradeManager &) const {
+    for()
+}
+
 

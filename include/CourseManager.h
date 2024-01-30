@@ -23,9 +23,9 @@ void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& gra
 
 Student searchStudentInCourse(vector<Student*>& students,std::string & id) const override;
 
-void editGradeProject(std::string & id, double & project, IGradeManager &) const override;
+void editGradeProject(map<string, Grade*>&grades,std::string & id, double & project, IGradeManager &) const override;
 
-void editGradeExam(std::string &, double &, IGradeManager &) const override;
+void editGradeExam(map<string, Grade*>&grades,std::string &, double &, IGradeManager &) const override;
 
 void editGrade(std::string, double) const override;
 
