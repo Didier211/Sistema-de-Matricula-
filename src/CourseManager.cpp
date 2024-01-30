@@ -10,7 +10,9 @@ void CourseManager::addStudent(vector<Student*>& students, Student &student) con
 
 Student CourseManager::searchStudentInCourse(vector<Student *> &students, string &id) const {
     for(int i=0; i<students.size(); i++){
-        
+        if(students[i]->getId()==id){
+            return *students[i];
+        }
     }
 }
 
