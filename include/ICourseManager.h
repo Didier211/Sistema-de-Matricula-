@@ -19,6 +19,10 @@ public:
 
     void virtual addGrade()const=0;
 
+    void virtual editGrade()const=0;
+
+    
+
 
 };
 
