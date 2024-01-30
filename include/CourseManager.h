@@ -32,7 +32,6 @@ bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade
 bool finalGrade(std::string) const override;
 
 
-    ;
 };
 
 

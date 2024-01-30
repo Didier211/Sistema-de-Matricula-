@@ -14,10 +14,11 @@ Student* CourseManager::searchStudentInCourse(vector<Student*>& students, string
     for (int i = 0; i < students.size(); i++) {
         if (students[i]->getId() == id) {
             return students[i];
-    }else{
-        return nullptr;
+        }
     }
+    return nullptr;
 }
+
 
 
 bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &newExam) const {
