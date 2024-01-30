@@ -23,7 +23,7 @@ void addStudent(Student &) const override;
 
 void searchStudentInCourse(std::string &) const override;
 
-
+void addGrade(std::string &, double &, double &, IGradeManager &) const override; 
 
 
 
