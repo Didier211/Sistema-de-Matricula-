@@ -23,6 +23,8 @@ public:
 
     void virtual editGrade(string, double)const=0;
 
+    void virtual finalGrade(string)const=0;
+
 
 
 

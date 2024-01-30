@@ -25,7 +25,11 @@ Student searchStudentInCourse(std::string & id) const override;
 
 void addGradeProject(std::string & id, double & project, IGradeManager &) const override;
 
+void addGradeExam(std::string &, double &, IGradeManager &) const override;
+
 void editGrade(std::string, double) const override;
+
+void finalGrade(std::string) const override;
 
 
 
