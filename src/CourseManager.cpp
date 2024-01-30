@@ -8,4 +8,10 @@ void CourseManager::addStudent(vector<Student*>& students, Student &student) con
     students.push_back(&student);
 }
 
+Student CourseManager::searchStudentInCourse(vector<Student *> &students, string &id) const {
+    for(int i=0; i<students.size(); i++){
+        
+    }
+}
+
 
