@@ -17,7 +17,7 @@ public:
 
     Student virtual searchStudentInCourse(vector<Student*>& ,string&) const=0;
 
-    void virtual editGradeProject(map<string, Grade*>&,string&, double& , IGradeManager&)const=0;
+    bool virtual editGradeProject(map<string, Grade*>&,string&, double&)const=0;
 
     void virtual editGradeExam(map<string, Grade*>&,string&, double& , IGradeManager&)const=0;
 

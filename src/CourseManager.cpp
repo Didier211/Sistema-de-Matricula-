@@ -17,7 +17,7 @@ Student CourseManager::searchStudentInCourse(vector<Student *> &students, string
     }
 }
 
-void CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &newProject, IGradeManager &) const {
+bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &newProject) const {
     auto iterador = grades.find(id);
     if(iterador!=grades.end()){
         iterador->second->setProject( newProject);
