@@ -21,7 +21,7 @@ public:
 
 void addStudent(vector<Student*>& students, Student & student) const override;
 
-Student searchStudentInCourse(std::string & id) const override;
+Student searchStudentInCourse(vector<Student*>& students,std::string & id) const override;
 
 void addGradeProject(std::string & id, double & project, IGradeManager &) const override;
 

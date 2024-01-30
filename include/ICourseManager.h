@@ -15,7 +15,7 @@ public:
 
     void virtual addStudent(vector<Student*>& students, Student& )const=0;
 
-    Student virtual searchStudentInCourse(string&) const=0;
+    Student virtual searchStudentInCourse(vector<Student*>& students,string&) const=0;
 
     void virtual addGradeProject(string&, double& , IGradeManager&)const=0;
 

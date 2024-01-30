@@ -7,3 +7,5 @@
 void CourseManager::addStudent(vector<Student*>& students, Student &student) const {
     students.push_back(&student);
 }
+
+
