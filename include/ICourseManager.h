@@ -19,9 +19,7 @@ public:
 
     bool virtual editGradeProject(map<string, Grade*>&,string&, double&)const=0;
 
-    void virtual editGradeExam(map<string, Grade*>&,string&, double& , IGradeManager&)const=0;
-
-    void virtual editGrade(string, double)const=0;
+    bool virtual editGradeExam(map<string, Grade*>&,string&, double&)const=0;
 
     void virtual finalGrade(string)const=0;
 

@@ -27,4 +27,8 @@ bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, doub
     }
 }
 
+bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newExam) const {
+    auto iterador = grades.find(id);
+}
+
 
