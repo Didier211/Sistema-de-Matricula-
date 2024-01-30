@@ -9,6 +9,7 @@
 #include <string>
 #include "Professor.h"
 #include "Student.h"
+#include "Grade.h"
 #include <vector>
 #include <map>
 
@@ -22,6 +23,7 @@ private:
     std::string code;
     Professor* assignedProfessor;//aggregation
     vector<Student*> students;
+    map<string, Grade*>grades; 
 
 
 public:
