@@ -17,9 +17,9 @@ public:
 
     Student virtual searchStudentInCourse(vector<Student*>& students,string&) const=0;
 
-    void virtual addGradeProject(string&, double& , IGradeManager&)const=0;
+    void virtual editGradeProject(string&, double& , IGradeManager&)const=0;
 
-    void virtual addGradeExam(string&, double& , IGradeManager&)const=0;
+    void virtual editGradeExam(string&, double& , IGradeManager&)const=0;
 
     void virtual editGrade(string, double)const=0;
 
