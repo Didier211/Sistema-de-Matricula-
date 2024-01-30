@@ -4,6 +4,6 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(Course& course, Student &student) const {
-
+void CourseManager::addStudent(vector<Student*>& students, Student &student) const {
+    students.push_back(&student);
 }
