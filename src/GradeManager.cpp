@@ -27,3 +27,7 @@ string GradeManager::showInformation(const std::vector<double>& exams, double& p
     s<<"Projecto: "<<project<<" pts"<<endl;
     return s.str();
 }
+
+bool GradeManager::editExam(vector<double> &exams, double &gradeExam, int &numberExam) const {
+    
+}
