@@ -27,6 +27,8 @@ public:
 
     void addExam(double& gradeExam);
 
+    void editExam(double &gradeExam, int &numberExam);
+
     double calculateAverage();
 
     string showInformation();

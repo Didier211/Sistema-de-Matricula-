@@ -24,6 +24,11 @@ void Grade::addExam(double& gradeExam)  {
     gradeManager.addExam(exams,gradeExam);
 }
 
+void Grade::editExam(double &gradeExam, int &numberExam) {
+    gradeManager.editExam(exams, gradeExam, numberExam);
+
+}
+
 double Grade::calculateAverage()  {
     return gradeManager.calculateAverage(exams, project);
 }
@@ -31,6 +36,8 @@ double Grade::calculateAverage()  {
 string Grade::showInformation()  {
     return gradeManager.showInformation(exams, project);
 }
+
+
 
 
 

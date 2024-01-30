@@ -30,4 +30,5 @@ string GradeManager::showInformation(const std::vector<double>& exams, double& p
 
 bool GradeManager::editExam(vector<double> &exams, double &gradeExam, int &numberExam) const {
     exams[numberExam-1]= gradeExam;
+    return true;
 }
