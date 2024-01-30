@@ -13,6 +13,7 @@ class IGradeManager{
 public:
 
     virtual bool addExam(std::vector<double>& ,double&)const=0;
+    virtual bool editExam(std::vector<double>&, double&, int&)const=0;
     virtual double calculateAverage(const std::vector<double>& ,double&)const=0;
     virtual string showInformation(const std::vector<double>& ,double&)const=0;
 };

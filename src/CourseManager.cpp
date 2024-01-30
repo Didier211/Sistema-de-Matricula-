@@ -23,7 +23,7 @@ bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, dou
         iterator->second->addExam(newExam);
         return true;
     }else{
-        return false; 
+        return false;
     }
 }
 
@@ -41,7 +41,7 @@ bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, doub
 bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newGrade, int& numberExam) const {
     auto iterator = grades.find(id);
     if(iterator!=grades.end()){
-        iterator->second->addExam(newExam);
+
     }
 }
 
