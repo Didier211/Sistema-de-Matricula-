@@ -17,8 +17,12 @@ Student CourseManager::searchStudentInCourse(vector<Student *> &students, string
     }
 }
 
-bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &) const {
+bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &newExam) const {
     auto iterator=grades.find(id);
+    if(iterator!=grades.end()){
+        iterator->second->addExam(newExam);
+        return true;
+    }
 }
 
 
