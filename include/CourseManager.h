@@ -6,17 +6,22 @@
 #define MAIN_COURSEMANAGER_H
 #include<iostream>
 #include<sstream>
+#include<map>
 #include"ICollege.h"
 #include"Course.h"
 #include"Student.h"
 #include"Professor.h"
 #include"Grade.h"
+#include"GradeManager.h"
 
 class CourseManager {
-public:
+private:
+    Course* course;
 
 
-    
+
+
+
 };
 
 
