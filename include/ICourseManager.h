@@ -7,7 +7,17 @@
 
 #include<iostream>
 #include<sstream>
-#include<iostream>
-#include""
+#include"Student.h"
+using namespace std;
+
+class ICourseManager{
+public:
+
+    void virtual addStudent()const=0;
+
+
+};
+
+
 
 #endif //MAIN_ICOURSEMANAGER_H
