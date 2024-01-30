@@ -21,6 +21,8 @@ public:
 
 void addStudent(Student &) const override;
 
+void searchStudentInCourse(std::string &) const override;
+
 
 
 
