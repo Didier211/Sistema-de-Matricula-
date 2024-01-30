@@ -17,7 +17,7 @@ public:
 
     Student virtual searchStudentInCourse(string&) const=0;
 
-    void virtual addGrade(string&, double& , double&, IGradeManager&)const=0;
+    void virtual addGradeProject(string&, double& , IGradeManager&)const=0;
 
     void virtual editGrade(string, double)const=0;
 
