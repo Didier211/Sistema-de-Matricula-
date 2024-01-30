@@ -23,7 +23,7 @@ public:
 
     virtual bool editGradeExam(map<string, Grade*>&,string&, double&, int&)const=0;
 
-    virtual bool finalGrade(string)const=0;
+    virtual double finalGrade(map<string, Grade*>&, string)const=0;
 
 
 

@@ -51,5 +51,14 @@ bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, doub
         return false;
 }
 
+double CourseManager::finalGrade(map<string, Grade*>&grades, std::string id) const {
+    auto iterator= grades.find(id);
+    if(iterator!=grades.end()){
+        return iterator->second->calculateAverage();
+    }else{
+        return 0;
+    }
+}
+
 
 

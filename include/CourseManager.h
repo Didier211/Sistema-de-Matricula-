@@ -29,7 +29,7 @@ bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newP
 
 bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam) const override;
 
-bool finalGrade(std::string) const override;
+double finalGrade(map<string, Grade*>&, std::string) const override;
 
 
 };
