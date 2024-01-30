@@ -10,9 +10,13 @@
 #include"Course.h"
 #include"Student.h"
 #include"Professor.h"
+#include"Grade.h"
 
 class CourseManager {
+public:
 
+
+    
 };
 
 
