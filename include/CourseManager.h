@@ -19,9 +19,9 @@ using namespace std;
 class CourseManager:public ICourseManager {
 public:
 
-void addStudent(Student &) const override;
+void addStudent(Student & student) const override;
 
-void searchStudentInCourse(std::string &) const override;
+Student searchStudentInCourse(std::string & id) const override;
 
 void addGrade(std::string &, double &, double &, IGradeManager &) const override;
 
