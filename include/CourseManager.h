@@ -8,6 +8,7 @@
 #include<sstream>
 #include<map>
 #include"ICollege.h"
+#include"ICourseManager.h"
 #include"Course.h"
 #include"Student.h"
 #include"Professor.h"
@@ -15,12 +16,13 @@
 #include"GradeManager.h"
 using namespace std;
 
-class CourseManager {
+class CourseManager:public ICourseManager {
 public:
 
-void addStudent();
+void addStudent(Student &) const override;
 
-void searchStudentInCourse() const;
+
+
 
 
 
