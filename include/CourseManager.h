@@ -19,7 +19,7 @@ using namespace std;
 class CourseManager:public ICourseManager {
 public:
 
-void addStudent(vector<Student*>& students, Student & student) const override;
+void addStudent(vector<Student*>& students,map<string, Grade*>&grades, Student & student) const override;
 
 Student searchStudentInCourse(vector<Student*>& students,std::string & id) const override;
 
