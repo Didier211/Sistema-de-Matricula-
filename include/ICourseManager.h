@@ -17,6 +17,7 @@ public:
 
     void virtual searchStudentInCourse() const=0;
 
+    void virtual addGrade()const=0;
 
 
 };
