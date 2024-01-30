@@ -21,7 +21,7 @@ public:
 
 void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student & student) const override;
 
-Student searchStudentInCourse(vector<Student*>& students,std::string & id) const override;
+Student *searchStudentInCourse(vector<Student *> &students, string &id);
 
 bool addExam(map<std::string, Grade *> &, std::string &, double &) const override;
 
@@ -29,15 +29,10 @@ bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newP
 
 bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam) const override;
 
-void finalGrade(std::string) const override;
+bool finalGrade(std::string) const override;
 
 
-
-
-
-
-
-
+    ;
 };
 
 

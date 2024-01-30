@@ -9,13 +9,16 @@ void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&gra
     grades.insert(std::make_pair(student.getId(), &grade));
 }
 
-Student CourseManager::searchStudentInCourse(vector<Student *> &students, string &id) const {
-    for(int i=0; i<students.size(); i++){
-        if(students[i]->getId()==id){
-            return *students[i];
-        }
+
+Student* CourseManager::searchStudentInCourse(vector<Student*>& students, string& id) {
+    for (int i = 0; i < students.size(); i++) {
+        if (students[i]->getId() == id) {
+            return students[i];
+    }else{
+        return nullptr;
     }
 }
+
 
 bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &newExam) const {
     auto iterator=grades.find(id);
@@ -43,9 +46,8 @@ bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, doub
     if(iterator!=grades.end()){
         iterator->second->editExam(newGrade, numberExam);
         return true;
-    }else{
+    }else
         return false;
-    }
 }
 
 
