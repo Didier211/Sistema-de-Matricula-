@@ -22,6 +22,8 @@ bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, dou
     if(iterator!=grades.end()){
         iterator->second->addExam(newExam);
         return true;
+    }else{
+        return false; 
     }
 }
 
