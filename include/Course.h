@@ -10,6 +10,7 @@
 #include "Professor.h"
 #include "Student.h"
 #include <vector>
+#include <map>
 
 
 class Professor;
@@ -21,6 +22,7 @@ private:
     std::string code;
     Professor* assignedProfessor;//aggregation
     vector<Student*> students;
+
 
 public:
     //Constructor

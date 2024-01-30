@@ -13,10 +13,11 @@
 #include"Professor.h"
 #include"Grade.h"
 #include"GradeManager.h"
+using namespace std;
 
 class CourseManager {
-private:
-    Course* course;
+public:
+
 
 
 
