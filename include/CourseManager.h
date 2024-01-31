@@ -17,7 +17,7 @@
 #include"GradeManager.h"
 using namespace std;
 
-class CourseManager:public ICourseManager {
+class CourseManager {
 public:
 
 void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student* & student) const override;

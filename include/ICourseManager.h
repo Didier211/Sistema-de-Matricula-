@@ -4,7 +4,7 @@
 
 #ifndef MAIN_ICOURSEMANAGER_H
 #define MAIN_ICOURSEMANAGER_H
-
+/*
 #include<iostream>
 #include<sstream>
 #include"Person.h"
@@ -31,6 +31,6 @@ public:
 
 };
 
-
+*/
 
 #endif //MAIN_ICOURSEMANAGER_H
