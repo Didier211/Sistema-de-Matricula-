@@ -14,7 +14,7 @@ void College::showAllUsers() {
 }
 
 void College::showAllProfessors() {
-   collegeManager->showAllProfessors(users);
+   CollegeManager::showAllProfessors(users); 
 }
 void College::showAllStudents(){
 collegeManager->showAllStudents(users);
