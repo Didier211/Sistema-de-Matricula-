@@ -19,13 +19,13 @@ public:
 
     static void showAllStudents(map<string, Person*>& users);
 
-    void addCourse(map<string, Course *>&courses,std::string& code, Course *&course) const override;
+    static void addCourse(map<string, Course *>&courses,std::string& code, Course *&course);
 
-    Person * findUser(map<string, Person*>& users,std::string& code) const override;
+    static Person * findUser(map<string, Person*>& users,std::string& code);
 
-    Course * findCourse(map<string, Course *>&courses, std::string& code) const override;
+    static Course * findCourse(map<string, Course *>&courses, std::string& code);
 
-    void showAllCourses(map<string, Course *>&) const override;
+    static void showAllCourses(map<string, Course *>&);
 
 };
 
