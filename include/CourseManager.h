@@ -20,17 +20,17 @@ using namespace std;
 class CourseManager {
 public:
 
-void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student* & student) const override;
+static void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student* & student);
 
 Student* searchStudentInCourse(vector<Student *> &students, string &id);
 
-bool addExam(map<std::string, Grade *> &, std::string &, double &) const override;
+bool addExam(map<std::string, Grade *> &, std::string &, double &);
 
-bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newProject) const override;
+bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newProject);
 
-bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam) const override;
+bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam);
 
-double finalGrade(map<string, Grade*>&, std::string) const override;
+double finalGrade(map<string, Grade*>&, std::string) ;
 
 
 };
