@@ -25,7 +25,6 @@ private:
     Professor* assignedProfessor;//aggregation
     vector<Student*> students;
     map<string, Grade*>grades;
-    CourseManager* courseManager;
 
 
 public:
