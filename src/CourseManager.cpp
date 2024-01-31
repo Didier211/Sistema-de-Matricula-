@@ -6,7 +6,7 @@
 
 
 void CourseManager::addStudent(vector<Student *> &students, map<string, Grade *> &grades, Grade &grade, Student *&student) {
-    students.push_back(&student);
+    students.push_back(student);
     grades.insert(std::make_pair(student->getId(), &grade));
 }
 
