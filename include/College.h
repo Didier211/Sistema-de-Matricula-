@@ -5,33 +5,36 @@
 #ifndef MAIN_COLLEGE_H
 #define MAIN_COLLEGE_H
 
-#include "ICollege.h"
+#include "CollegeManager.h"
+#include "Student.h"
+#include "Person.h"
 #include <map>
 #include <iostream>
 
 using namespace std;
 
-class College:public ICollege {
+class College {
 private:
     map<string, Person *> users;
     map<string, Course *> courses;
+    CollegeManager* collegeManager;
 public:
     //Methods
-    void addUser(string code, Person *user)override;
+    void addUser(string code, Person *user);
 
-    void showAllUsers()override;
-
-     void addCourse(string code, Course *course)override;
+    void showAllUsers();
 
      void showAllProfessors();
 
      void showAllStudents();
 
-     Person* findUser(string code) override;
+    void addCourse(string code, Course *course);
 
-     Course* findCourse(string code)override;
+     Person* findUser(string code);
 
-     void showAllCourses() override;
+     Course* findCourse(string code);
+
+     void showAllCourses();
 
 };
 

@@ -15,8 +15,7 @@ Student* CourseManager::searchStudentInCourse(vector<Student*>& students, string
         if (students[i]->getId() == id) {
             return students[i];
         }
-    }
-    return nullptr;
+    }return nullptr;
 }
 
 

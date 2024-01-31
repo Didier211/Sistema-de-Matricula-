@@ -32,13 +32,10 @@ Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
-void Course::addStudent(Student *student) {
-    students.push_back(student);
-}
-
 vector<Student *> Course::getStudents() const {
     return students;
 }
+
 
 string Course::toString() const {
         stringstream s;
@@ -54,11 +51,34 @@ string Course::toString() const {
     }
 
 
+
+
 // Methods
 
+void Course::addStudent(Grade&grade, Student &student) {
+    courseManager->addStudent(students,grades,grade,student);
 
+}
 
+Student* Course::searchStudentInCourse(string &studentId)  {
+    return courseManager->searchStudentInCourse(students,studentId);
+}
 
+bool Course::addExam(string & id, double & newExam) {
+    return courseManager->addExam(grades,id,newExam);
+}
+
+bool Course::editGradeProject(string &id, double &newProject) {
+    return courseManager->editGradeProject(grades,id,newProject);
+}
+
+bool Course::editGradeExam(string &id, double &newGrade, int &numberExam) {
+    return courseManager->editGradeExam(grades,id,newGrade,numberExam);
+}
+
+double Course::finalGrade(std::string& id) {
+    return courseManager->finalGrade(grades, id);
+}
 
 
 

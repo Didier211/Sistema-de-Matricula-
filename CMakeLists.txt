@@ -26,7 +26,9 @@ add_executable(main ${SRC}
         include/IGradeManager.h
         src/GradeManager.cpp
         include/GradeManager.h
-        include/ICourseManager.h)
+        include/ICourseManager.h
+        src/CollegeManager.cpp
+        include/CollegeManager.h)
 # Copy compile_commands.json to project root
 add_custom_target(
         copy-compile-commands ALL

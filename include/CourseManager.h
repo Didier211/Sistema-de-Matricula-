@@ -7,7 +7,8 @@
 #include<iostream>
 #include<sstream>
 #include<map>
-#include"ICollege.h"
+#include<vector>
+#include"ICollegeManager.h"
 #include"ICourseManager.h"
 #include"Course.h"
 #include"Student.h"
@@ -21,7 +22,7 @@ public:
 
 void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student & student) const override;
 
-Student *searchStudentInCourse(vector<Student *> &students, string &id);
+Student* searchStudentInCourse(vector<Student *> &students, string &id);
 
 bool addExam(map<std::string, Grade *> &, std::string &, double &) const override;
 
