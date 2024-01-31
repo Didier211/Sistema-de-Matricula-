@@ -4,11 +4,11 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student &student) {
-    students.push_back(&student);
-    grades.insert(std::make_pair(student.getId(), &grade));
-}
 
+void CourseManager::addStudent(vector<Student *> &students, map<string, Grade *> &grades, Grade &grade, Student *&student) {
+    students.push_back(&student);
+    grades.insert(std::make_pair(student->getId(), &grade));
+}
 
 Student* CourseManager::searchStudentInCourse(vector<Student*>& students, string& id) {
     for (int i = 0; i < students.size(); i++) {
