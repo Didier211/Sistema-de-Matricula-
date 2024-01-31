@@ -14,10 +14,10 @@ void College::showAllUsers() {
 }
 
 void College::showAllProfessors() {
-   CollegeManager::showAllProfessors(users); 
+   CollegeManager::showAllProfessors(users);
 }
 void College::showAllStudents(){
-collegeManager->showAllStudents(users);
+CollegeManager::showAllStudents(users); 
 }
 
 void College::addCourse(string code, Course *course) {
