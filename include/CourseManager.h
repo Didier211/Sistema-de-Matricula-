@@ -22,15 +22,15 @@ public:
 
 static void addStudent(vector<Student*>& students,map<string, Grade*>&grades,Grade& grade, Student* & student);
 
-Student* searchStudentInCourse(vector<Student *> &students, string &id);
+static Student* searchStudentInCourse(vector<Student *> &students, string &id);
 
-bool addExam(map<std::string, Grade *> &, std::string &, double &);
+static bool addExam(map<std::string, Grade *> &, std::string &, double &);
 
-bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newProject);
+ static bool editGradeProject(map<string, Grade*>&grades,std::string & id, double & newProject);
 
-bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam);
+ static bool editGradeExam(map<string, Grade*>&grades,std::string &id, double & newGrade, int& numberExam);
 
-double finalGrade(map<string, Grade*>&, std::string) ;
+static double finalGrade(map<string, Grade*>&, std::string) ;
 
 
 };
