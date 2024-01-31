@@ -6,11 +6,11 @@
 
 
 void College::addUser(string code, Person *user) {
-collegeManager->addUser(users,code,user);
+CollegeManager::addUser(users,code,user);
 }
 
 void College::showAllUsers() {
-    collegeManager->showAllUsers(users);
+    CollegeManager::showAllUsers(users);
 }
 
 void College::showAllProfessors() {
