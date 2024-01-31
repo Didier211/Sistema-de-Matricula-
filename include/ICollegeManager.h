@@ -4,7 +4,7 @@
 
 #ifndef MAIN_ICOLLEGEMANAGER_H
 #define MAIN_ICOLLEGEMANAGER_H
-
+/*
 #include "Person.h"
 #include "Course.h"
 #include "CourseManager.h"
@@ -29,5 +29,5 @@ public:
     virtual void showAllCourses(map<string, Course*>&) const= 0;
 };
 
-
+*/
 #endif //MAIN_ICOLLEGEMANAGER_H
