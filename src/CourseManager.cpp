@@ -4,7 +4,7 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student &student) const {
+void CourseManager::addStudent(vector<Student*>& students,map<string,Grade*>&grades,Grade& grade, Student &student) {
     students.push_back(&student);
     grades.insert(std::make_pair(student.getId(), &grade));
 }
@@ -20,7 +20,7 @@ Student* CourseManager::searchStudentInCourse(vector<Student*>& students, string
 
 
 
-bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &newExam) const {
+bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, double &newExam) {
     auto iterator=grades.find(id);
     if(iterator!=grades.end()){
         iterator->second->addExam(newExam);
@@ -31,7 +31,7 @@ bool CourseManager::addExam(map<std::string, Grade *> & grades, string & id, dou
 }
 
 
-bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &newProject) const {
+bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, double &newProject) {
     auto iterator = grades.find(id);
     if(iterator!=grades.end()){
         iterator->second->setProject( newProject);
@@ -41,7 +41,7 @@ bool CourseManager::editGradeProject(map<string, Grade*>&grades,string &id, doub
     }
 }
 
-bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newGrade, int& numberExam) const {
+bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &newGrade, int& numberExam) {
     auto iterator = grades.find(id);
     if(iterator!=grades.end()){
         iterator->second->editExam(newGrade, numberExam);
@@ -50,7 +50,7 @@ bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, doub
         return false;
 }
 
-double CourseManager::finalGrade(map<string, Grade*>&grades, std::string id) const {
+double CourseManager::finalGrade(map<string, Grade*>&grades, std::string id) {
     auto iterator= grades.find(id);
     if(iterator!=grades.end()){
         return iterator->second->calculateAverage();
