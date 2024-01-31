@@ -17,7 +17,6 @@ class College {
 private:
     map<string, Person *> users;
     map<string, Course *> courses;
-    CollegeManager* collegeManager;
 public:
     //Methods
     void addUser(string code, Person *user);
