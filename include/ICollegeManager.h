@@ -9,6 +9,9 @@
 #include "Course.h"
 #include "CourseManager.h"
 #include<map>
+#include<iostream>
+#include<sstream>
+using namespace std;
 
 class ICollegeManager {
 public:
