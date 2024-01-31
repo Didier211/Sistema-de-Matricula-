@@ -7,6 +7,7 @@
 
 #include<iostream>
 #include<sstream>
+#include"Person.h"
 #include"Student.h"
 using namespace std;
 
