@@ -33,7 +33,7 @@ Person *College::findUser(string code) {
 }
 
 void College::showAllCourses() {
-collegeManager->showAllCourses(courses);
+CollegeManager::showAllCourses(courses);
 }
 
 
