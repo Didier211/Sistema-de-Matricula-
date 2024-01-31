@@ -21,7 +21,7 @@ CollegeManager::showAllStudents(users);
 }
 
 void College::addCourse(string code, Course *course) {
-collegeManager->addCourse(courses,code,course);
+CollegeManager::addCourse(courses,code,course); 
 }
 
 Course *College::findCourse(string code) {
