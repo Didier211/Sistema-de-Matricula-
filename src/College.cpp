@@ -21,11 +21,11 @@ CollegeManager::showAllStudents(users);
 }
 
 void College::addCourse(string code, Course *course) {
-CollegeManager::addCourse(courses,code,course); 
+CollegeManager::addCourse(courses,code,course);
 }
 
 Course *College::findCourse(string code) {
-    collegeManager->findCourse(courses, code);
+    return CollegeManager::findCourse(courses,code);
 }
 
 Person *College::findUser(string code) {
