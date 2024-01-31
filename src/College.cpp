@@ -17,7 +17,7 @@ void College::showAllProfessors() {
    CollegeManager::showAllProfessors(users);
 }
 void College::showAllStudents(){
-CollegeManager::showAllStudents(users); 
+CollegeManager::showAllStudents(users);
 }
 
 void College::addCourse(string code, Course *course) {
