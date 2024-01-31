@@ -4,7 +4,7 @@
 
 #ifndef MAIN_COLLEGEMANAGER_H
 #define MAIN_COLLEGEMANAGER_H
-/*
+
 #include<iostream>
 #include<sstream>
 #include"ICollegeManager.h"
@@ -28,6 +28,6 @@ public:
     void showAllCourses(map<string, Course *>&) const override;
 
 };
-*/
+
 
 #endif //MAIN_COLLEGEMANAGER_H
