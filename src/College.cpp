@@ -29,7 +29,7 @@ Course *College::findCourse(string code) {
 }
 
 Person *College::findUser(string code) {
-    collegeManager->findUser(users,code);
+    return CollegeManager::findUser(users,code); 
 }
 
 void College::showAllCourses() {
