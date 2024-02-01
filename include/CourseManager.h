@@ -8,9 +8,8 @@
 #include<sstream>
 #include<map>
 #include<vector>
-#include"ICollegeManager.h"
-#include"ICourseManager.h"
 #include"Course.h"
+#include"Person.h"
 #include"Student.h"
 #include"Professor.h"
 #include"Grade.h"
