@@ -50,7 +50,7 @@ public:
 
     string toString() const;
 
-    void addStudent(Grade& grade, Student& student);
+    void addStudent(Grade& grade, Student*& student);
 
     Student* searchStudentInCourse(string& studentId);
 

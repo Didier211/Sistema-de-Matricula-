@@ -55,9 +55,8 @@ string Course::toString() const {
 
 // Methods
 
-void Course::addStudent(Grade&grade, Student &student) {
-    //courseManager->addStudent(students,grades,grade,student);
-
+void Course::addStudent(Grade&grade, Student* &student) {
+    CourseManager::addStudent(students,grades,grade,student);
 }
 
 Student* Course::searchStudentInCourse(string &studentId)  {
