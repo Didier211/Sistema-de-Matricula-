@@ -17,7 +17,6 @@ int main() {
     cout << "Welcome to the College management system" << endl;
     College college;
 
-
     Menu subSubMenuAdminCourses("Manage-courses", {
             {"Enter-course", nullptr},
             {"Eliminate-course", nullptr},

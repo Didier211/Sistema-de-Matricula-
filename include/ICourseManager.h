@@ -4,11 +4,14 @@
 
 #ifndef MAIN_ICOURSEMANAGER_H
 #define MAIN_ICOURSEMANAGER_H
-/*
+
 #include<iostream>
 #include<sstream>
 #include"Person.h"
 #include"Student.h"
+#include"Grade.h"
+#include<vector>
+#include<map>
 using namespace std;
 
 class ICourseManager{
@@ -31,6 +34,6 @@ public:
 
 };
 
-*/
+
 
 #endif //MAIN_ICOURSEMANAGER_H

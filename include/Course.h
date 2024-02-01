@@ -8,11 +8,9 @@
 #include <iostream>
 #include <string>
 #include "Professor.h"
-#include "Student.h"
-#include "Grade.h"
 #include "CourseManager.h"
-#include <vector>
-#include <map>
+
+
 using namespace std;
 
 class Professor;
@@ -25,15 +23,16 @@ private:
     Professor* assignedProfessor;//aggregation
     vector<Student*> students;
     map<string, Grade*>grades;
-
-
+    CourseManager courseManager;
 public:
     //Constructor
 
     Course(const std::string &name, const std::string &code,Professor* prof);
+
     //Destructor
 
     virtual ~Course();
+
     //Getters and Setters
 
     const std::string &getName() const;
