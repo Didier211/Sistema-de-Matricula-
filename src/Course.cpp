@@ -68,7 +68,7 @@ bool Course::addExam(string & id, double & newExam) {
 }
 
 bool Course::editGradeProject(string &id, double &newProject) {
-    //return courseManager->editGradeProject(grades,id,newProject);
+    return CourseManager::editGradeProject(grades,id,newProject); 
 }
 
 bool Course::editGradeExam(string &id, double &newGrade, int &numberExam) {
