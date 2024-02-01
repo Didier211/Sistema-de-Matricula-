@@ -13,7 +13,7 @@
 #include "CourseManager.h"
 #include <vector>
 #include <map>
-
+using namespace std;
 
 class Professor;
 class Student;

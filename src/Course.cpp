@@ -77,7 +77,7 @@ bool Course::editGradeExam(string &id, double &newGrade, int &numberExam) {
 }
 
 double Course::finalGrade(std::string& id) {
-   // return courseManager->finalGrade(grades, id);
+   //z return courseManager->finalGrade(grades, id);
 }
 
 
