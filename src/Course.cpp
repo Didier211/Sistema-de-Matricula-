@@ -60,7 +60,7 @@ void Course::addStudent(Grade&grade, Student* &student) {
 }
 
 Student* Course::searchStudentInCourse(string &studentId)  {
-   // return courseManager->searchStudentInCourse(students,studentId);
+   CourseManager::searchStudentInCourse(students,studentId); 
 }
 
 bool Course::addExam(string & id, double & newExam) {
