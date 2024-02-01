@@ -8,6 +8,7 @@
 #include<sstream>
 #include<map>
 #include<vector>
+#include<string>
 #include"Course.h"
 #include"Person.h"
 #include"Student.h"
