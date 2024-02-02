@@ -55,6 +55,6 @@ double CourseManager::finalGrade(map<string, Grade *> &grades, string id) const 
         if (gra.first == id) {
             return gra.second->calculateAverage();
         }
-    }
+    }   
     return 0;
 }
