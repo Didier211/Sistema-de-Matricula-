@@ -6,35 +6,59 @@
 
 
 void College::addUser(string code, Person *user) {
-CollegeManager::addUser(users,code,user);
+    users[code]=user;
 }
 
 void College::showAllUsers() {
-    CollegeManager::showAllUsers(users);
-}
-
-void College::showAllProfessors() {
-   CollegeManager::showAllProfessors(users);
-}
-void College::showAllStudents(){
-CollegeManager::showAllStudents(users);
+    for (const auto& us : users) {
+        std::cout << "Code: " << us.first;
+        cout<<us.second->toString()<<endl<<endl;
+    }
 }
 
 void College::addCourse(string code, Course *course) {
-CollegeManager::addCourse(courses,code,course);
+    courses[code]=course;
+}
+
+void College::showAllProfessors() {
+    for (const auto &us: users) {
+        if (us.second->getStatus() == 1) {
+            std::cout << "Code: " << us.first;
+            cout << us.second->toString() << endl << endl;
+        }
+    }
+}
+void College::showAllStudents(){
+    for (const auto &us: users) {
+        if (us.second->getStatus() == 2) {
+            cout << us.second->toString() << endl << endl;
+        }
+    }
 }
 
 Course *College::findCourse(string code) {
-    return CollegeManager::findCourse(courses,code);
+    for( const auto& co:courses){
+        if(co.first==code){
+            return co.second;
+        }
+    }return nullptr;
 }
 
 Person *College::findUser(string code) {
-    return CollegeManager::findUser(users,code);
+    for(const auto& us:users){
+        if(us.first==code){
+            return us.second;
+        }
+    }
+    return nullptr;
 }
 
 void College::showAllCourses() {
-CollegeManager::showAllCourses(courses);
+    for( const auto& co:courses){
+        cout<<co.second->toString()<<endl<<endl;
+    }
 }
+
 
 
 

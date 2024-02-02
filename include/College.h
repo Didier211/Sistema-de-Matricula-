@@ -13,7 +13,7 @@
 
 using namespace std;
 
-class College {
+class College  {
 private:
     map<string, Person *> users;
     map<string, Course *> courses;
@@ -23,17 +23,17 @@ public:
 
     void showAllUsers();
 
-     void showAllProfessors();
+    void showAllProfessors();
 
-     void showAllStudents();
+    void showAllStudents();
 
     void addCourse(string code, Course *course);
 
-     Person* findUser(string code);
+    Person *findUser(string code);
 
-     Course* findCourse(string code);
+    Course *findCourse(string code);
 
-     void showAllCourses();
+    void showAllCourses();
 
 };
 

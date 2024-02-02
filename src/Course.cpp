@@ -32,51 +32,25 @@ Professor* Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
+void Course::addStudent(Student *student) {
+    students.push_back(student);
+}
+
 vector<Student *> Course::getStudents() const {
     return students;
 }
 
-
 string Course::toString() const {
-        stringstream s;
-        s << "Name: " << getName() << endl;
-        s << "Code: " << getCode() << endl;
-        s << "Professor: " << getAssignedProfessor()->getName() << endl;
-        s << "Students: " << endl;
-        for(int i=0; i<students.size(); i++){
-            s<<students[i]->getName()<<endl;
-        }
-
-        return s.str();
+    stringstream s;
+    s << "Name: " << getName() << endl;
+    s << "Code: " << getCode() << endl;
+    s << "Professor: " << getAssignedProfessor()->getName() << endl;
+    s << "Students: " << endl;
+    for(int i=0; i<students.size(); i++){
+        s<<students[i]->getName()<<endl;
     }
 
-
-
-
-// Methods
-
-void Course::addStudent(Grade&grade, Student* &student) {
-    CourseManager::addStudent(students,grades,grade,student);
-}
-
-Student* Course::searchStudentInCourse(string &studentId)  {
-   return CourseManager::searchStudentInCourse(students,studentId);
-}
-
-bool Course::addExam(string & id, double & newExam) {
-   return CourseManager::addExam(grades,id,newExam);
-}
-
-bool Course::editGradeProject(string &id, double &newProject) {
-    return CourseManager::editGradeProject(grades,id,newProject);
-}
-
-bool Course::editGradeExam(string &id, double &newGrade, int &numberExam) {
-    return CourseManager::editGradeExam(grades,id,newGrade,numberExam);
-}
-
-double Course::finalGrade(std::string& id) {
-   return CourseManager::finalGrade(grades,id);
+    return s.str();
 }
 
 

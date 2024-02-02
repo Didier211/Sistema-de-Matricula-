@@ -9,23 +9,16 @@
 #include<sstream>
 #include"ICollegeManager.h"
 
-class CollegeManager {
+class CollegeManager : public ICollegeManager{
 public:
-    static void addUser(map<string, Person*>& users, std::string& code, Person *&user);
-
-    static void showAllUsers(map<string, Person*>& users);
-
-    static void showAllProfessors(map<string, Person*>& users);
-
-    static void showAllStudents(map<string, Person*>& users);
-
-    static void addCourse(map<string, Course *>&courses,std::string& code, Course *&course);
-
-    static Person * findUser(map<string, Person*>& users,std::string& code);
-
-    static Course * findCourse(map<string, Course *>&courses, std::string& code);
-
-    static void showAllCourses(map<string, Course *>&);
+    void addUser(map<string, Person*>&persons, string& code, Person &user) const override;
+    void showAllUsers(map<string, Person*>&persons) const override;
+    void showAllProfessors(map<string, Person*>&persons) const override;
+    void showAllStudents(map<string, Person*>&persons) const override;
+    void addCourse(map<string, Course *>&, string& code, Course &course) const override;
+    Person* findUser(map<string, Person*>&persons, string& code) const override;
+    Course* findCourse(map<string, Course *>&courses, string& code) const override;
+    void showAllCourses(map<string, Course*>&courses) const override;
 
 };
 

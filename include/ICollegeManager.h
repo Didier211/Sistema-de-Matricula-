@@ -12,10 +12,10 @@
 #include<iostream>
 #include<sstream>
 using namespace std;
-/*
+
 class ICollegeManager {
 public:
-    virtual void addUser(map<string, Person*>&, string& code, Person *&user) const= 0;
+    virtual void addUser(map<string, Person*>&, string& code, Person &user) const= 0;
 
     virtual void showAllUsers(map<string, Person*>&) const= 0;
 
@@ -23,7 +23,7 @@ public:
 
     virtual void showAllStudents(map<string, Person*>&) const= 0;
 
-    virtual void addCourse(map<string, Course *>&, string& code, Course *&course) const= 0;
+    virtual void addCourse(map<string, Course *>&, string& code, Course &course) const= 0;
 
     virtual Person* findUser(map<string, Person*>&, string& code) const= 0;
 
@@ -31,6 +31,6 @@ public:
 
     virtual void showAllCourses(map<string, Course*>&) const= 0;
 };
-*/
+
 
 #endif //MAIN_ICOLLEGEMANAGER_H

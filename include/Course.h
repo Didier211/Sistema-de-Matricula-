@@ -9,7 +9,10 @@
 #include <string>
 #include "Professor.h"
 #include "CourseManager.h"
-
+#include "Student.h"
+#include "Grade.h"
+#include <vector>
+#include <map>
 
 using namespace std;
 
@@ -27,11 +30,9 @@ public:
     //Constructor
 
     Course(const std::string &name, const std::string &code,Professor* prof);
-
     //Destructor
 
     virtual ~Course();
-
     //Getters and Setters
 
     const std::string &getName() const;
@@ -42,24 +43,17 @@ public:
 
     Professor* getAssignedProfessor() const;
 
+    //Methods
+    void addStudent(Student* student);
+
+  /*  void searchStudentInCourse(const string& studentId) const;*/
+
     vector<Student*> getStudents() const;
 
-    //Methods
+
 
     string toString() const;
-
-    void addStudent(Grade& grade, Student*& student);
-
-    Student* searchStudentInCourse(string& studentId);
-
-    bool addExam(std::string &, double &);
-
-    bool editGradeProject(std::string & id, double & newProject);
-
-    bool editGradeExam(std::string &id, double & newGrade, int& numberExam);
-
-    double finalGrade(std::string&);
-
+    //toString
 
 
 
