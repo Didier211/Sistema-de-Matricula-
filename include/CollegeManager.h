@@ -5,9 +5,7 @@
 #ifndef MAIN_COLLEGEMANAGER_H
 #define MAIN_COLLEGEMANAGER_H
 
-#include<iostream>
-#include<sstream>
-#include"ICollegeManager.h"
+#include "ICollegeManager.h"
 
 class CollegeManager : public ICollegeManager{
 public:

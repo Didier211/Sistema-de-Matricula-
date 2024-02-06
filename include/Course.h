@@ -6,13 +6,11 @@
 #define COURSE_H
 
 #include <iostream>
-#include <string>
-#include "Professor.h"
-#include "CourseManager.h"
-#include "Student.h"
-#include "Grade.h"
 #include <vector>
 #include <map>
+#include "Professor.h"
+#include "Student.h"
+#include "Grade.h"//**
 
 using namespace std;
 

@@ -5,13 +5,11 @@
 #ifndef MAIN_COLLEGE_H
 #define MAIN_COLLEGE_H
 
-#include "CollegeManager.h"
-#include "Student.h"
-#include "Person.h"
 #include <map>
-#include <iostream>
+#include "Person.h"
+#include "Course.h"
 
-using namespace std;
+
 
 class College  {
 private:

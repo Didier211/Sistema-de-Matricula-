@@ -4,11 +4,10 @@
 
 #ifndef MAIN_GRADE_H
 #define MAIN_GRADE_H
-#include<iostream>
-#include<sstream>
-#include<vector>
-#include"GradeManager.h"
-#include"IGradeManager.h"
+#include <vector>
+#include <sstream>
+#include "GradeManager.h"//**
+
 using namespace std;
 
 class Grade {

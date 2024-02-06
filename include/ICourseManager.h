@@ -5,13 +5,11 @@
 #ifndef MAIN_ICOURSEMANAGER_H
 #define MAIN_ICOURSEMANAGER_H
 
-#include<iostream>
-#include<sstream>
-#include"Person.h"
-#include"Student.h"
-#include"Grade.h"
-#include<vector>
-#include<map>
+#include <vector>
+#include <map>
+#include "Student.h"
+#include "Grade.h"
+
 using namespace std;
 
 class ICourseManager{

@@ -5,12 +5,10 @@
 #ifndef MAIN_ICOLLEGEMANAGER_H
 #define MAIN_ICOLLEGEMANAGER_H
 
+#include <map>
 #include "Person.h"
 #include "Course.h"
-#include "CourseManager.h"
-#include<map>
-#include<iostream>
-#include<sstream>
+
 using namespace std;
 
 class ICollegeManager {

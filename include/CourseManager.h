@@ -4,8 +4,8 @@
 
 #ifndef MAIN_COURSEMANAGER_H
 #define MAIN_COURSEMANAGER_H
-#include "ICourseManager.h"
 
+#include "ICourseManager.h"
 
 class CourseManager:public ICourseManager {
 public:

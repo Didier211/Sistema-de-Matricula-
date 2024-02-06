@@ -4,7 +4,7 @@
 
 
 #include "Student.h"
-#include "Course.h"
+
 
 //Constructor
 Student::Student() {
