@@ -59,6 +59,10 @@ void College::showAllCourses() {
     }
 }
 
+map<string, Person *> College::getUsers() const {
+    return users;
+}
+
 
 
 

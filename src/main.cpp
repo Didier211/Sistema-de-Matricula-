@@ -7,6 +7,12 @@
 #include "Student.h"
 #include "Professor.h"
 #include "Person.h"
+#include "College.h"
+#include "CollegeManager.h"
+#include "GradeManager.h"
+#include "CourseManager.h"
+
+
 
 using namespace std;
 
@@ -16,6 +22,9 @@ int main() {
 
     cout << "Welcome to the College management system" << endl;
     College college;
+    CollegeManager collegeManager;
+    GradeManager gradeManager;
+    CourseManager courseManager;
 
     Menu subSubMenuAdminCourses("Manage-courses", {
             {"Enter-course", nullptr},
@@ -65,7 +74,7 @@ int main() {
             {"Exit",           nullptr}
     });
 
-    mainMenu.handleUserInput(college);
+    mainMenu.handleUserInput(college, collegeManager, gradeManager, courseManager);
 
     return 0;
 }

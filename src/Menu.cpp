@@ -27,7 +27,8 @@ void Menu::displayMenu() const {
     }
 }
 
-void Menu::handleUserInput(College &college) {
+void Menu::handleUserInput(College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+                           CourseManager &courseManager) {
     std::string userChoice;
 
     do {
@@ -36,11 +37,11 @@ void Menu::handleUserInput(College &college) {
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        handleOption(userChoice, college);
+        handleOption(userChoice, college, collegeManager, gradesManager, courseManager);
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
-                current->subMenu->handleUserInput(college);
+                current->subMenu->handleUserInput(college ,collegeManager,gradesManager,courseManager);
 
                 break;
             }
@@ -60,12 +61,13 @@ void Menu::clear() {
     head = nullptr;
 }
 
-void Menu::handleOption(const string &opt, College &college) {
+void Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+                        CourseManager &courseManager) {
     if (opt == "View-courses") {
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        college.findUser(id);
+        collegeManager.findUser(college.getUsers(), id);
         if (college.findUser(id)->getStatus() == 2) {
             cout<<college.findUser(id)->toString();
         } else {

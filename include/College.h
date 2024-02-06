@@ -33,6 +33,8 @@ public:
 
     void showAllCourses();
 
+    map<string, Person *> getUsers() const;
+
 };
 
 
