@@ -42,16 +42,10 @@ public:
     Professor* getAssignedProfessor() const;
 
     //Methods
-    void addStudent(Student* student);
-
-  /*  void searchStudentInCourse(const string& studentId) const;*/
 
     vector<Student*> getStudents() const;
 
-
-
     string toString() const;
-    //toString
 
 
 
