@@ -20,6 +20,10 @@ void Grade::setProject(double &newProject) {
     project=newProject;
 }
 
+vector<double> Grade::getExams() {
+    return exams;
+}
+
 
 
 

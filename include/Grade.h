@@ -23,6 +23,9 @@ public:
 
     void setProject(double& newProject);
 
+    vector<double> getExams();
+
+    
 
 };
 

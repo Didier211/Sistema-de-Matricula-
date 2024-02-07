@@ -50,5 +50,9 @@ string Course::toString() const {
     return s.str();
 }
 
+map<string, Grade *> Course::getGrades() const {
+    return grades;
+}
+
 
 

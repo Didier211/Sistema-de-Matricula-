@@ -41,8 +41,9 @@ public:
 
     Professor* getAssignedProfessor() const;
 
-    //Methods
     vector<Student*> getStudents() const;
+
+    map<string, Grade*> getGrades() const;
 
     string toString() const;
 

@@ -9,23 +9,25 @@
 #include <map>
 #include "Student.h"
 #include "Grade.h"
+#include "Course.h"
+#include "College.h"
 
 using namespace std;
 
 class ICourseManager{
 public:
 
-    virtual void addStudent(vector<Student*>&,map<string,Grade*>&,Grade& grade, Student& )const=0;
+    virtual void addStudent(College& college,Course& course,Grade& grade, Student& )const=0;
 
-    virtual Student*  searchStudentInCourse(vector<Student*>& ,string&) const=0;
+    virtual Student*  searchStudentInCourse(Course& course ,string&) const=0;
 
-    virtual bool addExam(map<string, Grade*>&,string&, double&)const =0;
+    virtual bool addExam(Course& course,string&, double&)const =0;
 
-    virtual bool editGradeProject(map<string, Grade*>&,string&, double&)const=0;
+    virtual bool editGradeProject(Course& course,string&, double&)const=0;
 
-    virtual bool editGradeExam(map<string, Grade*>&,string&, double&, int&)const=0;
+    virtual bool editGradeExam(Course& course,string&, double&, int&)const=0;
 
-    virtual double finalGrade(map<string, Grade*>&, string)const=0;
+    virtual double finalGrade(Course& course, string& )const=0;
 
 
 

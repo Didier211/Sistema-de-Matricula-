@@ -16,10 +16,10 @@ private:
     map<string, Person *> users;
     map<string, Course *> courses;
 public:
-    //Methods
 
+//getters and setters
     map <string, Person *> getUsers() const;
-
+    map <string, Course *> getCourses() const;
 
 
 };

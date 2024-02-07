@@ -5,46 +5,47 @@
 #include "CollegeManager.h"
 
 
-void CollegeManager::addUser(map<string, Person *> &persons, string &code, Person &user) const {
- persons[code] = &user;
+void CollegeManager::addUser(College& college, string &code, Person &user) const {
+    college.getUsers()[code] = &user;
 }
 
-void CollegeManager::showAllUsers(map<string, Person *> &persons) const {
-    for (auto &person : persons) {
-        cout << person.second->toString() << endl;
+void CollegeManager::showAllUsers(College& college) const {
+    for (auto &user : college.getUsers()) {
+        cout << user.second->toString() << endl;
     }
 }
 
-void CollegeManager::showAllProfessors(map<string, Person *> &persons) const {
-    for (auto &person : persons) {
-        if (person.second->getStatus() == 1) {
-            cout << person.second->toString() << endl;
+void CollegeManager::showAllProfessors(College& college) const {
+    for (auto &user : college.getUsers()) {
+        if (user.second->getStatus() == 1) {
+            cout << user.second->toString() << endl;
         }
     }
 }
 
-void CollegeManager::showAllStudents(map<string, Person *> &persons) const {
-    for (auto &person : persons) {
-        if (person.second->getStatus() == 2) {
-            cout << person.second->toString() << endl;
+void CollegeManager::showAllStudents(College& college) const {
+    for (auto &user : college.getUsers()) {
+        if (user.second->getStatus() == 2) {
+            cout << user.second->toString() << endl;
         }
     }
 }
 
-void CollegeManager::addCourse(map<string, Course *> &courses, string &code, Course &course) const {
-    courses[code] = &course;
+void CollegeManager::addCourse(College& college, string &code, Course &course) const {
+    college.getCourses()[code] = &course;
 }
 
-Person *CollegeManager::findUser(map<string, Person *> &persons, string &code) const {
-    return persons[code];
+Person *CollegeManager::findUser(College &college, string &code) const {
+
+    return  college.getUsers()[code];
 }
 
-Course *CollegeManager::findCourse(map<string, Course *> &courses, string &code) const {
-    return courses[code];
+Course *CollegeManager::findCourse(College& college, string &code) const {
+    return college.getCourses()[code];
 }
 
-void CollegeManager::showAllCourses(map<string, Course *> &courses) const {
-    for (auto &course : courses) {
+void CollegeManager::showAllCourses(College& college) const {
+    for (auto &course : college.getCourses()) {
         cout << course.second->toString() << endl;
     }
 }

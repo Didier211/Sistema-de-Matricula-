@@ -67,9 +67,9 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        collegeManager.findUser(college.getUsers(), id);
-        if (college.findUser(id)->getStatus() == 2) {
-            cout<<college.findUser(id)->toString();
+        collegeManager.findUser(college,id);
+        if (collegeManager.findUser(college,id)->getStatus() == 2) {
+            cout<<collegeManager.findUser(college,id)->toString();
         } else {
             cout << "You are not a student" << endl;
         }
@@ -77,14 +77,14 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        college.findUser(id);
-        if (college.findUser(id)->getStatus() == 2) {
-            cout <<"Hi "<<college.findUser(id)->getName()<<endl;
+        collegeManager.findUser(college,id);
+        if ( collegeManager.findUser(college,id)->getStatus() == 2) {
+            cout <<"Hi "<<collegeManager.findUser(college,id)->getName()<<endl;
             cout << "Enter the code of the course" << endl;
             string code;
             cin >> code;
-            college.findCourse(code)->addStudent((Student *) college.findUser(id));
-            college.findUser(id);
+            courseManager.findCourse(college,code);
+
             Student* ptrStudent=dynamic_cast<Student*>(college.findUser(id));
             ptrStudent->addCourse(college.findCourse(code));
             cout << "You have been enrolled in the course" << endl;

@@ -9,12 +9,12 @@
 
 class CourseManager:public ICourseManager {
 public:
-    void addStudent(vector<Student*>&students,map<string,Grade*>&grades,Grade& grade, Student& student)const override;
-    Student* searchStudentInCourse(vector<Student*>&students,string& id)const override;
-    bool addExam(map<string,Grade*>&grades,string& id,double& newExam)const override;
-    bool editGradeProject(map<string,Grade*>&grades,string&id,double&NewGradeProyect)const override;
-    bool editGradeExam(map<string,Grade*>&grades,string&id,double&grade,int& numExam)const override;
-    double finalGrade(map<string,Grade*>&grades,string id)const override;
+    void addStudent(College& college,Course& course,Grade& grade, Student& student)const override;
+    Student* searchStudentInCourse(Course& course ,string& id)const override;
+    bool addExam(Course& course ,string& id,double& newExam)const override;
+    bool editGradeProject(Course& course ,string&id,double&NewGradeProyect)const override;
+    bool editGradeExam(Course& course ,string&id,double&grade,int& numExam)const override;
+    double finalGrade(Course& course ,string& id)const override;
 };
 
 

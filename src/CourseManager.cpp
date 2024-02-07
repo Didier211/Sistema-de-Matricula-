@@ -4,33 +4,26 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(vector<Student *> &students, map<string, Grade *> &grades, Grade &grade,
-                               Student &student) const {
-    students.push_back(&student);
-    grades[student.getId()] = &grade;
+void CourseManager::addStudent(College& college,Course& course,Grade& grade, Student& student) const {
+    course.getStudents().push_back(&student);
+    course.getGrades()[student.getId()] = &grade;
 }
 
-Student *CourseManager::searchStudentInCourse(vector<Student *> &students, string &id) const {
-    for (int i = 0; i < students.size(); i++) {
-        if (students[i]->getId() == id) {
-            return students[i];
+Student *CourseManager::searchStudentInCourse(Course& course , string &id) const {
+    for (const auto &stu: course.getStudents()) {
+        if (stu->getId() == id) {
+            return stu;
         }
     }
     return nullptr;
 }
 
-bool CourseManager::addExam(map<string, Grade *> &grades, string &id, double &newExam) const {
-    for (const auto &gra: grades) {
-        if (gra.first == id) {
-            gra.second->addExam(newExam);
-            return true;
-        }
-    }
-    return false;
+bool CourseManager::addExam(Course& course , string &id, double &newExam) const {
+
 
 }
 
-bool CourseManager::editGradeProject(map<string, Grade *> &grades, string &id, double &NewGradeProyect) const {
+bool CourseManager::editGradeProject(Course& course , string &id, double &NewGradeProyect) const {
     for (const auto &gra: grades) {
         if (gra.first == id) {
             gra.second->setProject(NewGradeProyect);
@@ -40,7 +33,7 @@ bool CourseManager::editGradeProject(map<string, Grade *> &grades, string &id, d
     return false;
 }
 
-bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, double &grade, int &numExam) const {
+bool CourseManager::editGradeExam(Course& course , string &id, double &grade, int &numExam) const {
     for (const auto &gra: grades) {
         if (gra.first == id) {
             gra.second->editExam(grade, numExam);
@@ -50,7 +43,7 @@ bool CourseManager::editGradeExam(map<string, Grade *> &grades, string &id, doub
     return false;
 }
 
-double CourseManager::finalGrade(map<string, Grade *> &grades, string id) const {
+double CourseManager::finalGrade(Course& course , string id) const {
     for (const auto &gra: grades) {
         if (gra.first == id) {
             return gra.second->calculateAverage();
