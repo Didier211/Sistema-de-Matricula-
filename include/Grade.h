@@ -25,7 +25,11 @@ public:
 
     vector<double> getExams();
 
-    
+    bool addExam(double&);
+    bool editExam(double&, int&);
+    double calculateAverage();
+    string showInformation();
+
 
 };
 

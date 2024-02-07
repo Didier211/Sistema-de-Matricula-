@@ -5,16 +5,16 @@
 #ifndef MAIN_GRADEMANAGER_H
 #define MAIN_GRADEMANAGER_H
 
-#include "IGradeManager.h"
-
+#include<sstream>
+#include<vector>
 using namespace std;
 
-class GradeManager:public IGradeManager {
+class GradeManager {
 public:
-    bool addExam(std::vector<double>& exams, double& gradeExam) const override;
-    bool editExam(std::vector<double> &exams, double &gradeExam, int &numberExam) const override;
-    double calculateAverage(const std::vector<double>& exams, double& project) const override;
-    string showInformation(const std::vector<double>& exams, double& project) const override;
+    static bool addExam(std::vector<double>& exams, double& gradeExam);
+    static bool editExam(std::vector<double> &exams, double &gradeExam, int &numberExam);
+    static double calculateAverage(const std::vector<double>& exams, double& project);
+    static string showInformation(const std::vector<double>& exams, double& project);
 };
 
 

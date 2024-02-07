@@ -1,7 +1,7 @@
 //
 // Created by didie on 25/1/2024.
 //
-
+/*
 #ifndef MAIN_IGRADEMANAGER_H
 #define MAIN_IGRADEMANAGER_H
 
@@ -18,3 +18,4 @@ public:
     virtual string showInformation(const std::vector<double>& ,double&)const=0;
 };
 #endif //MAIN_IGRADEMANAGER_H
+*/

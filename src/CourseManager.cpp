@@ -19,8 +19,7 @@ Student *CourseManager::searchStudentInCourse(Course& course , string &id) const
 }
 
 bool CourseManager::addExam(Course& course , string &id, double &newExam) const {
-
-
+    
 }
 
 bool CourseManager::editGradeProject(Course& course , string &id, double &NewGradeProyect) const {
