@@ -17,21 +17,6 @@ private:
     map<string, Course *> courses;
 public:
     //Methods
-    void addUser(string code, Person *user);
-
-    void showAllUsers();
-
-    void showAllProfessors();
-
-    void showAllStudents();
-
-    void addCourse(string code, Course *course);
-
-    Person *findUser(string code);
-
-    Course *findCourse(string code);
-
-    void showAllCourses();
 
     map <string, Person *> getUsers() const;
 
