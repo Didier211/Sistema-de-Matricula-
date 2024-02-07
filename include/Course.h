@@ -42,7 +42,6 @@ public:
     Professor* getAssignedProfessor() const;
 
     //Methods
-
     vector<Student*> getStudents() const;
 
     string toString() const;

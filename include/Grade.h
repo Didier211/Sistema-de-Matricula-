@@ -14,23 +14,14 @@ class Grade {
 private:
     double project;
     vector<double>exams;
-    GradeManager& gradeManager; //Dependencia
 public:
-    Grade(double& project, GradeManager& gradeManager);
+    Grade(double& project);
 
     ~Grade();
 
     double getProject();
 
     void setProject(double& newProject);
-
-    void addExam(double& gradeExam);
-
-    void editExam(double &gradeExam, int &numberExam);
-
-    double calculateAverage();
-
-    string showInformation();
 
 
 };
