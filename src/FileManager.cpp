@@ -3,10 +3,12 @@
 //
 
 #include "FileManager.h"
-void FileManager::saveUsers(College &college, const string &filename) {
+void FileManager::saveUsers(map<string,Person*>&persons,College &college, const string &filename) {
     ofstream file(filename,ios::app);
     file<< "name,id,status" << endl;
-    file << college.toString()<<endl; //aqui hay que cambiarlo por el metodo de los usuarios
+    for (const auto &per: persons) {
+        file << per.second->getName()<<","<<per.second->getId()<<","<<per.second->getStatus()<<endl;
+    }
     file.close();
 }
 

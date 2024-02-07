@@ -11,7 +11,7 @@
 
 using namespace std;
 class FileManager {
-    static void saveUsers(College &college,const string &filename);
+    static void saveUsers(map <string,Person* >&persons,College &college,const string &filename);
     static string readbyLine( const string &filename);
     static void readByContent( const string &filename);
     static string writeByLine(const string &filename);
