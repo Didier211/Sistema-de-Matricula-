@@ -79,14 +79,15 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cin >> id;
         collegeManager.findUser(college,id);
         if ( collegeManager.findUser(college,id)->getStatus() == 2) {
+            double inicialGrade=0.0;
+            Grade auxGrade(inicialGrade);
             cout <<"Hi "<<collegeManager.findUser(college,id)->getName()<<endl;
             cout << "Enter the code of the course" << endl;
             string code;
             cin >> code;
-            courseManager.findCourse(college,code);
-
-            Student* ptrStudent=dynamic_cast<Student*>(college.findUser(id));
-            ptrStudent->addCourse(college.findCourse(code));
+            Student* ptrStudent=dynamic_cast<Student*>(collegeManager.findUser(college,id));
+            courseManager.addStudent(collegeManager.findCourse(college,code),auxGrade,ptrStudent);
+            ptrStudent->addCourse(collegeManager.findCourse(college,code));
             cout << "You have been enrolled in the course" << endl;
         } else {
             cout << "You are not a student" << endl;

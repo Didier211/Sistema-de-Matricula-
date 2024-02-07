@@ -9,7 +9,7 @@
 
 class CourseManager:public ICourseManager {
 public:
-    void addStudent(College& college,Course& course,Grade& grade, Student& student)const override;
+    void addStudent(Course& course,Grade& grade, Student& student)const override;
     Student* searchStudentInCourse(Course& course ,string& id)const override;
     bool addExam(Course& course ,string& id,double& newExam)const override;
     bool editGradeProject(Course& course ,string&id,double&NewGradeProyect)const override;

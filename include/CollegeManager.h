@@ -14,7 +14,6 @@ public:
     void showAllUsers(College& college) const override;
     void showAllProfessors(College& college) const override;
     void showAllStudents(College& college) const override;
-    void addCourse(College& college, string& code, Course &course) const override;
     Person* findUser(College& college, string& code) const override;
     Course* findCourse(College& college, string& code) const override;
     void showAllCourses(College& college) const override;

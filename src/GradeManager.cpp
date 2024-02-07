@@ -4,13 +4,13 @@
 
 #include "GradeManager.h"
 
-bool GradeManager::addExam(std::vector<double>& exams, double& gradeExam) const {
+bool GradeManager::addExam(std::vector<double>& exams, double& gradeExam)  {
     exams.push_back(gradeExam);
     return true;
 }
 
 //Preguntar sobre este metodo
-double GradeManager::calculateAverage(const std::vector<double>& exams, double& project) const {
+double GradeManager::calculateAverage(const std::vector<double>& exams, double& project)  {
     double sum = project;
     for (double exam : exams) {
         sum += exam;
@@ -18,7 +18,7 @@ double GradeManager::calculateAverage(const std::vector<double>& exams, double& 
     return sum / (exams.size() + 1);
 }
 
-string GradeManager::showInformation(const std::vector<double>& exams, double& project) const {
+string GradeManager::showInformation(const std::vector<double>& exams, double& project)  {
     stringstream s;
     s<<"Informacion de las Calificaciones"<<endl;
     for(int i=0; i<exams.size(); i++){
@@ -28,7 +28,9 @@ string GradeManager::showInformation(const std::vector<double>& exams, double& p
     return s.str();
 }
 
-bool GradeManager::editExam(vector<double> &exams, double &gradeExam, int &numberExam) const {
+bool GradeManager::editExam(vector<double> &exams, double &gradeExam, int &numberExam)  {
     exams[numberExam-1]= gradeExam;
     return true;
 }
+
+
