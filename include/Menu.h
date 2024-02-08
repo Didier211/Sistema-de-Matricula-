@@ -45,7 +45,7 @@ public:
     };
 
     explicit Menu(const std::string &title, const std::vector<Option> &options);
-
+    
     ~Menu();
 
     void displayMenu() const;

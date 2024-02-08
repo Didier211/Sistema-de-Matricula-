@@ -14,6 +14,7 @@ using namespace std;
 
 class FileManager {
 public:
+    //methods
     static void saveUsers(College &college, const string &filename);
 
     static string readbyLine(const string &filename);

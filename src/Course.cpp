@@ -13,7 +13,13 @@ Course::Course(const string &name, const string &code, Professor *prof) : name(n
 
 //Destructor
 Course::~Course() {
-
+    delete assignedProfessor;
+    for (int i = 0; i < students.size(); i++) {
+        delete students[i];
+    }
+    for (const auto &gra: grades) {
+        delete gra.second;
+    }
 }
 
 //Getters and Setters

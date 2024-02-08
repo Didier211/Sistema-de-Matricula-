@@ -9,6 +9,7 @@
 
 class CourseManager : public ICourseManager {
 public:
+    //methods
     void addStudent(Course &course, Grade &grade, Student &student) const override;
 
     Student *searchStudentInCourse(Course &course, string &id) const override;

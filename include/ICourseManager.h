@@ -16,7 +16,7 @@ using namespace std;
 
 class ICourseManager {
 public:
-
+    //methods
     virtual void addStudent(Course &course, Grade &grade, Student &) const = 0;
 
     virtual Student *searchStudentInCourse(Course &course, string &) const = 0;

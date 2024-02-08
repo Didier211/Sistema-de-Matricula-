@@ -9,6 +9,7 @@
 
 class CollegeManager : public ICollegeManager {
 public:
+    //methods
     void addUser(College &college, string &code, Person &user) const override;
 
     void addCourse(College &college, string &code, Course &course) const override;

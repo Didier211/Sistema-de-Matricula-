@@ -12,6 +12,7 @@ using namespace std;
 
 class GradeManager {
 public:
+    //methods
     static bool addExam(std::vector<double> &exams, double &gradeExam);
 
     static bool editExam(std::vector<double> &exams, double &gradeExam, int &numberExam);

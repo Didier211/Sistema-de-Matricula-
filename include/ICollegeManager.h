@@ -14,6 +14,7 @@ using namespace std;
 
 class ICollegeManager {
 public:
+    //methods
     virtual void addUser(College &college, string &code, Person &user) const = 0;
 
     virtual void showAllUsers(College &college) const = 0;
