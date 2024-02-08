@@ -6,48 +6,36 @@
 
 
 void CollegeManager::addUser(College& college, string &code, Person &user) const {
-    college.getUsers()[code] = &user;
+    college.addUser(code, &user);
 }
 
 void CollegeManager::showAllUsers(College& college) const {
-    for (auto &user : college.getUsers()) {
-        cout << user.second->toString() << endl;
-    }
+    college.showAllUsers();
 }
 
 void CollegeManager::showAllProfessors(College& college) const {
-    for (auto &user : college.getUsers()) {
-        if (user.second->getStatus() == 1) {
-            cout << user.second->toString() << endl;
-        }
-    }
+    college.showAllProfessors();
 }
 
 void CollegeManager::showAllStudents(College& college) const {
-    for (auto &user : college.getUsers()) {
-        if (user.second->getStatus() == 2) {
-            cout << user.second->toString() << endl;
-        }
-    }
+    college.showAllStudents();
 }
 
 void CollegeManager::addCourse(College& college, string &code, Course &course) const {
-    college.getCourses()[code] = &course;
+    college.addCourse(code, &course);
 }
 
 Person *CollegeManager::findUser(College &college, string &code) const {
 
-    return  college.getUsers()[code];
+    return  college.findUser(code);
 }
 
 Course *CollegeManager::findCourse(College& college, string &code) const {
-    return college.getCourses()[code];
+    return college.findCourse(code);
 }
 
 void CollegeManager::showAllCourses(College& college) const {
-    for (auto &course : college.getCourses()) {
-        cout << course.second->toString() << endl;
-    }
+    college.showAllCourses();
 }
 
 

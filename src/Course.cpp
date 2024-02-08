@@ -54,5 +54,62 @@ map<string, Grade *> Course::getGrades() const {
     return grades;
 }
 
+void Course::addStudent(Student &student, Grade &grade) {
+    students.push_back(&student);
+    grades[student.getId()] = &grade;
+}
+
+void Course::addGrade(Student &student, double grade) {
+    grades[student.getId()]->addExam(grade);
+}
+
+Student *Course::searchStudentInCourse(string &id) {
+    for(int i=0; i<students.size(); i++){
+        if(students[i]->getId() == id){
+            return students[i];
+        }
+    }
+    return nullptr;
+}
+
+bool Course::addExam(string &id, double newExam) {
+    for (const auto &gra: grades) {
+        if (gra.first == id) {
+            gra.second->addExam(newExam);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Course::editGradeProject(string &id, double NewGradeProyect) {
+    for(const auto &gra:grades){
+        if(gra.first==id){
+            gra.second->setProject(NewGradeProyect);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Course::editGradeExam(string &id, double grade, int numExam) {
+    for(const auto &gra:grades){
+        if(gra.first==id){
+            gra.second->editExam(grade,numExam);
+            return true;
+        }
+    }
+    return false;
+}
+
+double Course::finalGrade(string &id) {
+    for (const auto &gra: grades) {
+        if (gra.first == id) {
+            return gra.second->calculateAverage();
+        }
+    }
+    return 0;
+}
+
 
 

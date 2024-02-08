@@ -68,8 +68,10 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         string id;
         cin >> id;
         collegeManager.findUser(college,id);
-        if (collegeManager.findUser(college,id)->getStatus() == 2) {
-            cout<<collegeManager.findUser(college,id)->toString();
+        Person* person=collegeManager.findUser(college,id);
+
+        if (person->getStatus() == 2) {
+            cout<<person->toString();
         } else {
             cout << "You are not a student" << endl;
         }
@@ -77,7 +79,6 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        collegeManager.findUser(college,id);
         if ( collegeManager.findUser(college,id)->getStatus() == 2) {
             double inicialGrade=0.0;
             Grade auxGrade(inicialGrade);
@@ -105,7 +106,8 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter the password of the student" << endl;
         string password;
         cin >> password;
-        college.addUser(id, new Student(id, name, password, 2));
+        Person *person = new Student(id, name, password, 2);
+        collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
     } else if (opt == "Eliminate-student") {
@@ -119,16 +121,17 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter the password of the professor" << endl;
         string password;
         cin >> password;
-        college.addUser(id, new Professor(id, name, password, 1));
+        Person* person = new Professor(id, name, password, 1);
+        collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
     } else if (opt == "Eliminate-student") {
     } else if (opt == "Show-All-Users-In-College") {
-        college.showAllUsers();
+        collegeManager.showAllUsers(college);
     } else if (opt == "Show-All-Professors-In-College") {
-        college.showAllProfessors();
+        collegeManager.showAllProfessors(college);
     } else if (opt == "Show-All-Students-In-College") {
-        college.showAllStudents();
+        collegeManager.showAllStudents(college);
     } else if (opt == "Enter-course") {
         cout << "Enter the name of the course" << endl;
         string name;
@@ -139,14 +142,16 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter the id of the professor" << endl;
         string id;
         cin >> id;
-        if (college.findUser(id)->getStatus() == 1) {
-            college.addCourse(code, new Course(name, code, (Professor *) college.findUser(id)));
+        Person* person=collegeManager.findUser(college,id);
+        if (person->getStatus() == 1) {
+            Professor* ptrProfessor=dynamic_cast<Professor*>(person);
+            collegeManager.addCourse(college, code, *(new Course(name, code,ptrProfessor) ));
             cout << "You have been registered" << endl;
         } else {
             cout << "You are not a professor" << endl;
         }
     } else if (opt == "Show-All-Courses-with-all-information") {
-        college.showAllCourses();
+       collegeManager.showAllCourses(college);
 
     } else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {

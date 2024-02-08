@@ -5,51 +5,24 @@
 #include "CourseManager.h"
 
 void CourseManager::addStudent(Course& course,Grade& grade, Student& student) const {
-    course.getStudents().push_back(&student);
-    course.getGrades()[student.getId()] = &grade;
+    course.addStudent(student,grade);
 }
 
 Student *CourseManager::searchStudentInCourse(Course& course , string &id) const {
-    for (const auto &stu: course.getStudents()) {
-        if (stu->getId() == id) {
-            return stu;
-        }
-    }
-    return nullptr;
+    return course.searchStudentInCourse(id);
 }
 
 bool CourseManager::addExam(Course& course , string &id, double &newExam) const {
-    for (const auto &gra: course.getGrades()) {
-        if (gra.first == id) {
-            gra.second->addExam(newExam);
-            return true;
-        }
-    }
-    return false;
+    return course.addExam(id,newExam);
 }
 bool CourseManager::editGradeProject(Course& course , string &id, double &NewGradeProyect) const {
- for(const auto &gra:course.getGrades()){
-        if(gra.first==id){
-            gra.second->setProject(NewGradeProyect);
-            return true;
-        }
- }return false;
+ return course.editGradeProject(id,NewGradeProyect);
 }
 
 bool CourseManager::editGradeExam(Course& course , string &id, double &grade, int &numExam) const {
-    for(const auto &gra:course.getGrades()){
-        if(gra.first==id){
-            gra.second->editExam(grade,numExam);
-            return true;
-        }
-    }return false;
+    return course.editGradeExam(id,grade,numExam);
 }
 
 double CourseManager::finalGrade(Course& course , string& id) const {
-    for (const auto &gra: course.getGrades()) {
-        if (gra.first == id) {
-            return gra.second->calculateAverage();
-        }
-    }   
-    return 0;
+    return course.finalGrade(id);
 }

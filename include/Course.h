@@ -45,7 +45,28 @@ public:
 
     map<string, Grade*> getGrades() const;
 
+
+
     string toString() const;
+
+    //methods
+    void addStudent(Student& student,Grade& grade);
+
+    void addGrade(Student& student, double grade);
+
+    Student* searchStudentInCourse(string& id);
+
+    bool addExam(string& id, double newExam);
+
+    bool editGradeProject(string&id, double NewGradeProyect);
+
+    bool editGradeExam(string&id, double grade, int numExam);
+
+    double finalGrade(string& id);
+
+
+
+
 
 
 
