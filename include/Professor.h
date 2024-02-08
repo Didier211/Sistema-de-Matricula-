@@ -13,6 +13,7 @@ class Professor : public Person {
 private:
 public:
     Professor();
+
     Professor(const string &I, const string &N, const string &pass, int stat);
 
     //Destructor

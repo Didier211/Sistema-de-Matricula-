@@ -6,7 +6,8 @@
 
 
 //Constructor
-Course::Course(const string &name, const string &code,Professor* prof) : name(name), code(code) , assignedProfessor(prof){
+Course::Course(const string &name, const string &code, Professor *prof) : name(name), code(code),
+                                                                          assignedProfessor(prof) {
 
 }
 
@@ -28,7 +29,7 @@ void Course::setAssignedProfessor(Professor *professor) {
     assignedProfessor = professor;
 }
 
-Professor* Course::getAssignedProfessor() const {
+Professor *Course::getAssignedProfessor() const {
     return assignedProfessor;
 }
 
@@ -43,8 +44,8 @@ string Course::toString() const {
     s << "Code: " << getCode() << endl;
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
-    for(int i=0; i<students.size(); i++){
-        s<<students[i]->getName()<<endl;
+    for (int i = 0; i < students.size(); i++) {
+        s << students[i]->getName() << endl;
     }
 
     return s.str();
@@ -64,8 +65,8 @@ void Course::addGrade(Student &student, double grade) {
 }
 
 Student *Course::searchStudentInCourse(string &id) {
-    for(int i=0; i<students.size(); i++){
-        if(students[i]->getId() == id){
+    for (int i = 0; i < students.size(); i++) {
+        if (students[i]->getId() == id) {
             return students[i];
         }
     }
@@ -83,8 +84,8 @@ bool Course::addExam(string &id, double newExam) {
 }
 
 bool Course::editGradeProject(string &id, double NewGradeProyect) {
-    for(const auto &gra:grades){
-        if(gra.first==id){
+    for (const auto &gra: grades) {
+        if (gra.first == id) {
             gra.second->setProject(NewGradeProyect);
             return true;
         }
@@ -93,9 +94,9 @@ bool Course::editGradeProject(string &id, double NewGradeProyect) {
 }
 
 bool Course::editGradeExam(string &id, double grade, int numExam) {
-    for(const auto &gra:grades){
-        if(gra.first==id){
-            gra.second->editExam(grade,numExam);
+    for (const auto &gra: grades) {
+        if (gra.first == id) {
+            gra.second->editExam(grade, numExam);
             return true;
         }
     }

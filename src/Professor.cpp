@@ -3,6 +3,7 @@
 //
 
 #include "Professor.h"
+
 Professor::Professor() {
     name = "default";
     id = "default";
@@ -11,14 +12,14 @@ Professor::Professor() {
 }
 
 
-Professor::Professor(const string &I, const string &N, const string &pass, int stat ): Person(I, N, pass, stat) {
+Professor::Professor(const string &I, const string &N, const string &pass, int stat) : Person(I, N, pass, stat) {
 }
 
-string Professor::toString()  {
+string Professor::toString() {
     stringstream s;
-    s<<"Name: "<<getName()<<endl;
-    s<<"Id: "<<getId()<<endl;
-    s<<"Status: "<<getStatus()<<endl;
+    s << "Name: " << getName() << endl;
+    s << "Id: " << getId() << endl;
+    s << "Status: " << getStatus() << endl;
     return s.str();
 }
 

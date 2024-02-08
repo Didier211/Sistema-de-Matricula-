@@ -10,24 +10,36 @@
 #include "Course.h"
 
 
-
-class College  {
+class College {
 private:
     map<string, Person *> users;
     map<string, Course *> courses;
 public:
 //methods
-    void addUser(const string& code, Person *user);
-    void addCourse(const string& code, Course *course);
+    void addUser(const string &code, Person *user);
+
+    void addCourse(const string &code, Course *course);
+
     void showAllUsers() const;
+
     void showAllProfessors() const;
+
     void showAllStudents() const;
+
     void showAllCourses() const;
-    Person* findUser(const string& code) const;
-    Course* findCourse(const string& code) const;
+
+    Person *findUser(const string &code) const;
+
+    Course *findCourse(const string &code) const;
+
 //getters and setters
-    map <string, Person *> getUsers() const;
-    map <string, Course *> getCourses() const;
+    map<string, Person *> getUsers() const;
+
+    map<string, Course *> getCourses() const;
+
+    //files
+    friend ostream &saveUsers(ostream &os, College college);
+
 };
 
 

@@ -7,14 +7,18 @@
 
 #include<sstream>
 #include<vector>
+
 using namespace std;
 
 class GradeManager {
 public:
-    static bool addExam(std::vector<double>& exams, double& gradeExam);
+    static bool addExam(std::vector<double> &exams, double &gradeExam);
+
     static bool editExam(std::vector<double> &exams, double &gradeExam, int &numberExam);
-    static double calculateAverage(const std::vector<double>& exams, double& project);
-    static string showInformation(const std::vector<double>& exams, double& project);
+
+    static double calculateAverage(const std::vector<double> &exams, double &project);
+
+    static string showInformation(const std::vector<double> &exams, double &project);
 };
 
 

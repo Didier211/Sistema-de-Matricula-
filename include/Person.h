@@ -41,7 +41,7 @@ public:
 
     virtual ~Person();
 
-    virtual string toString()=0;
+    virtual string toString() = 0;
 };
 
 #endif //USER_H

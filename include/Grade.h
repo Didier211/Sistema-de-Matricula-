@@ -4,6 +4,7 @@
 
 #ifndef MAIN_GRADE_H
 #define MAIN_GRADE_H
+
 #include <vector>
 #include <sstream>
 #include "GradeManager.h"//**
@@ -13,21 +14,24 @@ using namespace std;
 class Grade {
 private:
     double project;
-    vector<double>exams;
+    vector<double> exams;
 public:
-    Grade(double& project);
+    Grade(double &project);
 
     ~Grade();
 
     double getProject();
 
-    void setProject(double& newProject);
+    void setProject(double &newProject);
 
     vector<double> getExams();
 
-    bool addExam(double&);
-    bool editExam(double&, int&);
+    bool addExam(double &);
+
+    bool editExam(double &, int &);
+
     double calculateAverage();
+
     string showInformation();
 
 

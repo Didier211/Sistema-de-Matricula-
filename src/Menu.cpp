@@ -28,7 +28,7 @@ void Menu::displayMenu() const {
 }
 
 void Menu::handleUserInput(College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
-                           CourseManager &courseManager) {
+                           CourseManager &courseManager, FileManager &fileManager) {
     std::string userChoice;
 
     do {
@@ -37,11 +37,11 @@ void Menu::handleUserInput(College &college, CollegeManager &collegeManager, Gra
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        handleOption(userChoice, college, collegeManager, gradesManager, courseManager);
+        handleOption(userChoice, college, collegeManager, gradesManager, courseManager, fileManager);
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
-                current->subMenu->handleUserInput(college ,collegeManager,gradesManager,courseManager);
+                current->subMenu->handleUserInput(college, collegeManager, gradesManager, courseManager, fileManager);
 
                 break;
             }
@@ -61,17 +61,18 @@ void Menu::clear() {
     head = nullptr;
 }
 
-void Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
-                        CourseManager &courseManager) {
+void
+Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+                   CourseManager &courseManager, FileManager &fileManager) {
     if (opt == "View-courses") {
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        collegeManager.findUser(college,id);
-        Person* person=collegeManager.findUser(college,id);
+        collegeManager.findUser(college, id);
+        Person *person = collegeManager.findUser(college, id);
 
         if (person->getStatus() == 2) {
-            cout<<person->toString();
+            cout << person->toString();
         } else {
             cout << "You are not a student" << endl;
         }
@@ -79,16 +80,16 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter your id" << endl;
         string id;
         cin >> id;
-        if ( collegeManager.findUser(college,id)->getStatus() == 2) {
-            double inicialGrade=0.0;
+        if (collegeManager.findUser(college, id)->getStatus() == 2) {
+            double inicialGrade = 0.0;
             Grade auxGrade(inicialGrade);
-            cout <<"Hi "<<collegeManager.findUser(college,id)->getName()<<endl;
+            cout << "Hi " << collegeManager.findUser(college, id)->getName() << endl;
             cout << "Enter the code of the course" << endl;
             string code;
             cin >> code;
-            Student* ptrStudent=dynamic_cast<Student*>(collegeManager.findUser(college,id));
-            courseManager.addStudent(*collegeManager.findCourse(college,code),auxGrade,*ptrStudent);
-            ptrStudent->addCourse(collegeManager.findCourse(college,code));
+            Student *ptrStudent = dynamic_cast<Student *>(collegeManager.findUser(college, id));
+            courseManager.addStudent(*collegeManager.findCourse(college, code), auxGrade, *ptrStudent);
+            ptrStudent->addCourse(collegeManager.findCourse(college, code));
             cout << "You have been enrolled in the course" << endl;
         } else {
             cout << "You are not a student" << endl;
@@ -96,7 +97,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
 
     } else if (opt == "View-grades") {
 
-    }  else if (opt == "Enter-student") {
+    } else if (opt == "Enter-student") {
         cout << "Enter the name of the student" << endl;
         string name;
         cin >> name;
@@ -121,7 +122,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter the password of the professor" << endl;
         string password;
         cin >> password;
-        Person* person = new Professor(id, name, password, 1);
+        Person *person = new Professor(id, name, password, 1);
         collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
@@ -142,16 +143,21 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         cout << "Enter the id of the professor" << endl;
         string id;
         cin >> id;
-        Person* person=collegeManager.findUser(college,id);
+        Person *person = collegeManager.findUser(college, id);
         if (person->getStatus() == 1) {
-            Professor* ptrProfessor=dynamic_cast<Professor*>(person);
-            collegeManager.addCourse(college, code, *(new Course(name, code,ptrProfessor) ));
+            Professor *ptrProfessor = dynamic_cast<Professor *>(person);
+            collegeManager.addCourse(college, code, *(new Course(name, code, ptrProfessor)));
             cout << "You have been registered" << endl;
         } else {
             cout << "You are not a professor" << endl;
         }
     } else if (opt == "Show-All-Courses-with-all-information") {
-       collegeManager.showAllCourses(college);
+        collegeManager.showAllCourses(college);
+
+    } else if (opt == "Save-Users") {
+        fileManager.saveUsers(college, "users.csv");
+        string line = fileManager.readbyLine("users.csv");
+        cout << line << endl;
 
     } else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {

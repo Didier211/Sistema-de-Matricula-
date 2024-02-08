@@ -7,14 +7,19 @@
 
 #include "ICourseManager.h"
 
-class CourseManager:public ICourseManager {
+class CourseManager : public ICourseManager {
 public:
-    void addStudent(Course& course,Grade& grade, Student& student)const override;
-    Student* searchStudentInCourse(Course& course ,string& id)const override;
-    bool addExam(Course& course ,string& id,double& newExam)const override;
-    bool editGradeProject(Course& course ,string&id,double&NewGradeProyect)const override;
-    bool editGradeExam(Course& course ,string&id,double&grade,int& numExam)const override;
-    double finalGrade(Course& course ,string& id)const override;
+    void addStudent(Course &course, Grade &grade, Student &student) const override;
+
+    Student *searchStudentInCourse(Course &course, string &id) const override;
+
+    bool addExam(Course &course, string &id, double &newExam) const override;
+
+    bool editGradeProject(Course &course, string &id, double &NewGradeProyect) const override;
+
+    bool editGradeExam(Course &course, string &id, double &grade, int &numExam) const override;
+
+    double finalGrade(Course &course, string &id) const override;
 };
 
 

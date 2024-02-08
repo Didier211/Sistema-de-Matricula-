@@ -11,9 +11,10 @@
 #include <vector>
 
 class Course;
+
 class Student : public Person {
 private:
-vector<Course*> courses;
+    vector<Course *> courses;
 public:
     Student();
 
@@ -23,9 +24,9 @@ public:
 
     string toString() override;
 
-    void addCourse(Course* course);
+    void addCourse(Course *course);
 
-    vector<Course*> getCourses();
+    vector<Course *> getCourses();
 };
 
 

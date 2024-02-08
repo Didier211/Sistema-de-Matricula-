@@ -17,6 +17,7 @@
 #include "CollegeManager.h"
 #include "GradeManager.h"
 #include "CourseManager.h"
+#include "FileManager.h"
 
 // \class Menu
 // \brief The menu class represent a Menu
@@ -49,9 +50,12 @@ public:
 
     void displayMenu() const;
 
-    void handleUserInput(College &college,CollegeManager &collegeManager,GradeManager &gradesManager,CourseManager &courseManager);
+    void handleUserInput(College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+                         CourseManager &courseManager, FileManager &fileManager);
 
-    void handleOption(const std::string &opt, College &college ,CollegeManager &collegeManager,GradeManager &gradesManager,CourseManager &courseManager);
+    void
+    handleOption(const std::string &opt, College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+                 CourseManager &courseManager, FileManager &fileManager);
 
     bool isDynamicallyAllocated() const;
 

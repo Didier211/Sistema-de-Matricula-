@@ -7,16 +7,23 @@
 
 #include "ICollegeManager.h"
 
-class CollegeManager : public ICollegeManager{
+class CollegeManager : public ICollegeManager {
 public:
-    void addUser(College& college, string& code, Person &user) const override;
-    void addCourse(College& college, string& code, Course &course) const override;
-    void showAllUsers(College& college) const override;
-    void showAllProfessors(College& college) const override;
-    void showAllStudents(College& college) const override;
-    Person* findUser(College& college, string& code) const override;
-    Course* findCourse(College& college, string& code) const override;
-    void showAllCourses(College& college) const override;
+    void addUser(College &college, string &code, Person &user) const override;
+
+    void addCourse(College &college, string &code, Course &course) const override;
+
+    void showAllUsers(College &college) const override;
+
+    void showAllProfessors(College &college) const override;
+
+    void showAllStudents(College &college) const override;
+
+    Person *findUser(College &college, string &code) const override;
+
+    Course *findCourse(College &college, string &code) const override;
+
+    void showAllCourses(College &college) const override;
 
 };
 
