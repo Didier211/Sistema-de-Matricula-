@@ -166,16 +166,16 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
     else if (opt == "Save-Grades") {
 
         map<string, double> grades1 = college.getCourses().begin()->second->getGrades();
-        FileManager::saveGradesB(grades1, "grades.dat");
-        Course course1 = FileManager::readDataCourseB("grades.dat");
+        fileManager.saveGradesB(grades1, "grades.dat");
+        Course course1 = fileManager.readDataCourseB("grades.dat");
         cout << "[FILE BINARY READ]" << endl;
         for (const auto &grade: grades1) {
             std::cout << grade.first << " " << grade.second << std::endl;
         }
         map<string, double> grades2 = course1.getGrades();
-        FileManager::saveGradesMap(grades2, "gradesMap.dat");
+        fileManager.saveGradesMap(grades2, "gradesMap.dat");
         cout << "[FILE BINARY READ WITH Map]" << endl;
-        map<string, double> grades = FileManager::readDataCourseMap("gradesMap.dat");
+        map<string, double> grades = fileManager.readDataCourseMap("gradesMap.dat");
         for (const auto &grade: grades2) {
             std::cout << grade.first << " " << grade.second << std::endl;
         }
