@@ -162,7 +162,5 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
     } else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {
     } else if (opt == "Exit") {
-    } else {
-        cout << "Invalid option" << endl;
     }
 }

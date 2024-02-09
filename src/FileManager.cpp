@@ -25,6 +25,3 @@ string FileManager::readbyLine(const string &filename) {
     return line;
 }
 
-string FileManager::writeByLine(const string &filename) {
-
-}
