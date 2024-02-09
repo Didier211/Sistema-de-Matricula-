@@ -141,13 +141,18 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
         cout << "Enter the id of the professor" << endl;
         string id;
         cin >> id;
-        Person *person = collegeManager.findUser(college, id);
-        if (person->getStatus() == 1) {
-            Professor *ptrProfessor = dynamic_cast<Professor *>(person);
-            collegeManager.addCourse(college, code, *(new Course(name, code, ptrProfessor)));
-            cout << "You have been registered" << endl;
-        } else {
-            cout << "You are not a professor" << endl;
+        if( collegeManager.findUser(college, id) == nullptr){
+            cout<<"The professor does not exist"<<endl;
+
+        }else {
+            Person *person = collegeManager.findUser(college, id);
+            if (person->getStatus() == 1) {
+                Professor *ptrProfessor = dynamic_cast<Professor *>(person);
+                collegeManager.addCourse(college, code, *(new Course(name, code, ptrProfessor)));
+                cout << "You have been registered" << endl;
+            } else {
+                cout << "You are not a professor" << endl;
+            }
         }
     } else if (opt == "Show-All-Courses-with-all-information") {
         collegeManager.showAllCourses(college);
@@ -180,14 +185,25 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
         cin>>id;
         Person *person = collegeManager.findUser(college, id);
         if (person->getStatus() == 1) {
-            cout<<"Enter the id of the student"<<endl;
-            string idStudent;
-            cin>>idStudent;
-            cout<<"Enter the grade"<<endl;
-            double grade;
-            cin>>grade;
-            college.getCourses().begin()->second->addGrade(idStudent,grade);
-            cout<<"The grade has been added"<<endl;
+            cout<<"Enter the code of the course"<<endl;
+            string code;
+            cin>>code;
+            if ( collegeManager.findCourse(college, code)->getAssignedProfessor()->getId()==id){
+                cout<<"Enter the id of the student"<<endl;
+                string idStudent;
+                cin>>idStudent;
+                if( collegeManager.findCourse(college, code)->searchStudentInCourse(idStudent) == nullptr){
+                    cout<<"The student is not in the course"<<endl;
+                }else {
+                    cout << "Enter the grade" << endl;
+                    double grade;
+                    cin >> grade;
+                    college.getCourses().begin()->second->addGrade(idStudent, grade);
+                    cout << "The grade has been added" << endl;
+                }
+            } else {
+                cout << "You are not a professor" << endl;
+            }
         } else {
             cout << "You are not a professor" << endl;
         }
