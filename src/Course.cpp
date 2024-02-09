@@ -57,9 +57,8 @@ string Course::toString() const {
     return s.str();
 }
 
-map<string, Grade *> Course::getGrades() const {
-    return grades;
-}
+
+
 
 void Course::addStudent(Student &student, Grade &grade) {
     students.push_back(&student);
@@ -79,51 +78,10 @@ Student *Course::searchStudentInCourse(string &id) {
     return nullptr;
 }
 
-bool Course::addExam(string &id, double newExam) {
-    for (const auto &gra: grades) {
-        if (gra.first == id) {
-            gra.second->addExam(newExam);
-            return true;
-        }
-    }
-    return false;
+Course::Course() {
+
 }
 
-bool Course::editGradeProject(string &id, double NewGradeProyect) {
-    for (const auto &gra: grades) {
-        if (gra.first == id) {
-            gra.second->setProject(NewGradeProyect);
-            return true;
-        }
-    }
-    return false;
-}
-
-bool Course::editGradeExam(string &id, double grade, int numExam) {
-    for (const auto &gra: grades) {
-        if (gra.first == id) {
-            gra.second->editExam(grade, numExam);
-            return true;
-        }
-    }
-    return false;
-}
-
-double Course::finalGrade(string &id) {
-    for (const auto &gra: grades) {
-        if (gra.first == id) {
-            return gra.second->calculateAverage();
-        }
-    }
-    return 0;
-}
-
-ostream &saveGrades(ostream &os, const Course &course) {
-    for (const auto &gra: course.grades) {
-        os << gra.first << " " << gra.second->calculateAverage() << endl;
-    }
-    return os;
-}
 
 
 

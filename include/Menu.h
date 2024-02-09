@@ -13,9 +13,7 @@
 #include "Professor.h"
 #include "Course.h"
 #include "Person.h"
-#include "Grade.h"
 #include "CollegeManager.h"
-#include "GradeManager.h"
 #include "CourseManager.h"
 #include "FileManager.h"
 

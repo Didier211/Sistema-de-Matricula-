@@ -100,9 +100,10 @@ map<string, Grade* > FileManager::readDataCourseMap(const string &filename) {
             string code;
             code.resize(len);
             myFile.read(&code[0], len);
-            double grade;
-            myFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
-            grades[code] = *grade;
+            double gradeValue;
+            myFile.read(reinterpret_cast<char *>(&gradeValue), sizeof(gradeValue));
+            auto* grade = new Grade(gradeValue);
+            grades[code] = grade;
         }
     }
     myFile.close();
@@ -112,7 +113,7 @@ map<string, Grade* > FileManager::readDataCourseMap(const string &filename) {
 ostream &FileManager::write(ostream &out, Course &course) {
     out<<"code grade"<<"\n";
     for (const auto &gra: course.getGrades()){
-        out << gra.first << " "<<  gra.second << endl;
+        out << gra.first << " "<<  gra.second->calculateAverage() << endl;
     }
     return out;
 }

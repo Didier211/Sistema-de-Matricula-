@@ -9,7 +9,6 @@
 #include "Person.h"
 #include "College.h"
 #include "CollegeManager.h"
-#include "GradeManager.h"
 #include "CourseManager.h"
 
 
@@ -22,7 +21,6 @@ int main() {
     cout << "Welcome to the College management system" << endl;
     College college;
     CollegeManager collegeManager;
-    GradeManager gradeManager;
     CourseManager courseManager;
     FileManager fileManager;
 

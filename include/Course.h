@@ -10,7 +10,6 @@
 #include <map>
 #include "Professor.h"
 #include "Student.h"
-#include "Grade.h"
 
 using namespace std;
 
@@ -24,7 +23,7 @@ private:
     std::string code;
     Professor *assignedProfessor;//aggregation
     vector<Student *> students;
-    map<string, Grade *> grades;
+    map<string, double > grades;
 public:
     //Constructor
     Course();
@@ -44,25 +43,16 @@ public:
 
     vector<Student *> getStudents() const;
 
-    map<string, Grade *> getGrades() const;
-
+    map<std::string, double> &getGrades() const;
 
     string toString() const;
 
     //methods
-    void addStudent(Student &student, Grade &grade);
+    void addStudent(Student &student, double grade);
 
     void addGrade(Student &student, double grade);
 
     Student *searchStudentInCourse(string &id);
-
-    bool addExam(string &id, double newExam);
-
-    bool editGradeProject(string &id, double NewGradeProyect);
-
-    bool editGradeExam(string &id, double grade, int numExam);
-
-    double finalGrade(string &id);
 
     friend ostream &saveGrades(ostream &os, const Course &course);
 

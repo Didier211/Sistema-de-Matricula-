@@ -9,7 +9,7 @@
 #include <fstream>
 #include <string>
 #include "College.h"
-
+/*
 using namespace std;
 
 class FileManager {
@@ -39,6 +39,6 @@ public:
     static istream &read(istream &in, Course &course);
 
 };
-
+*/
 
 #endif //MAIN_FILEMANAGER_H
