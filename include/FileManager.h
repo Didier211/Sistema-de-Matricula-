@@ -17,6 +17,8 @@ public:
     //methods
     static void saveUsers(College &college, const string &filename);
 
+    static void checkAndCreateHeader(const std::string& filename, const std::string& header);
+
     static string readbyLine(const string &filename);
 
     static void readByContent(const string &filename);
