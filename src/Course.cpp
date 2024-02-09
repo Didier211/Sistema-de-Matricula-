@@ -17,9 +17,7 @@ Course::~Course() {
     for (int i = 0; i < students.size(); i++) {
         delete students[i];
     }
-    for (const auto &gra: grades) {
-        delete gra.second;
-    }
+
 }
 
 //Getters and Setters
@@ -53,20 +51,23 @@ string Course::toString() const {
     for (int i = 0; i < students.size(); i++) {
         s << students[i]->getName() << endl;
     }
-
+    cout << "Grades by id: " << endl;
+    for(const auto &gra: grades){
+        s << gra.first << " " << gra.second << endl;
+    }
     return s.str();
 }
 
 
 
 
-void Course::addStudent(Student &student, Grade &grade) {
+void Course::addStudent(Student &student) {
     students.push_back(&student);
-    grades[student.getId()] = &grade;
+
 }
 
-void Course::addGrade(Student &student, double grade) {
-    grades[student.getId()]->addExam(grade);
+void Course::addGrade(const string& id, double grade) {
+    grades[id]=grade;
 }
 
 Student *Course::searchStudentInCourse(string &id) {
@@ -78,9 +79,15 @@ Student *Course::searchStudentInCourse(string &id) {
     return nullptr;
 }
 
+map<string, double> &Course::getGrades() {
+    return grades;
+}
+
 Course::Course() {
 
 }
+
+
 
 
 

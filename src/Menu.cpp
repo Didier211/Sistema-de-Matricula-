@@ -27,7 +27,7 @@ void Menu::displayMenu() const {
     }
 }
 
-void Menu::handleUserInput(College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+void Menu::handleUserInput(College &college, CollegeManager &collegeManager,
                            CourseManager &courseManager, FileManager &fileManager) {
     std::string userChoice;
 
@@ -37,11 +37,11 @@ void Menu::handleUserInput(College &college, CollegeManager &collegeManager, Gra
 
         std::cout << "\nEnter your choice: ";
         std::cin >> userChoice;
-        handleOption(userChoice, college, collegeManager, gradesManager, courseManager, fileManager);
+        handleOption(userChoice, college, collegeManager,  courseManager, fileManager);
         Node *current = head;
         while (current != nullptr) {
             if (current->option == userChoice && current->subMenu != nullptr) {
-                current->subMenu->handleUserInput(college, collegeManager, gradesManager, courseManager, fileManager);
+                current->subMenu->handleUserInput(college, collegeManager,  courseManager, fileManager);
 
                 break;
             }
@@ -62,7 +62,7 @@ void Menu::clear() {
 }
 
 void
-Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager, GradeManager &gradesManager,
+Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager,
                    CourseManager &courseManager, FileManager &fileManager) {
     if (opt == "View-courses") {
         cout << "Enter your id" << endl;
@@ -81,14 +81,12 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
         string id;
         cin >> id;
         if (collegeManager.findUser(college, id)->getStatus() == 2) {
-            double inicialGrade = 0.0;
-            Grade auxGrade(inicialGrade);
             cout << "Hi " << collegeManager.findUser(college, id)->getName() << endl;
             cout << "Enter the code of the course" << endl;
             string code;
             cin >> code;
             Student *ptrStudent = dynamic_cast<Student *>(collegeManager.findUser(college, id));
-            courseManager.addStudent(*collegeManager.findCourse(college, code), auxGrade, *ptrStudent);
+            courseManager.addStudent(*collegeManager.findCourse(college, code),  *ptrStudent);
             ptrStudent->addCourse(collegeManager.findCourse(college, code));
             cout << "You have been enrolled in the course" << endl;
         } else {
@@ -162,23 +160,38 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
     }
     else if (opt == "Save-Grades") {
 
-        map<string, Grade*> grades1 = college.getCourses().begin()->second->getGrades();
-        FileManager::saveGradesBinary(grades1, "grades.dat");
-        Course Course1 = FileManager::readDataCourseBinary("grades.dat");
+        map<string, double> grades1 = college.getCourses().begin()->second->getGrades();
+        FileManager::saveGradesB(grades1, "grades.dat");
+        Course course1 = FileManager::readDataCourseB("grades.dat");
         cout << "[FILE BINARY READ]" << endl;
         for (const auto &grade: grades1) {
             std::cout << grade.first << " " << grade.second << std::endl;
         }
-        map<string, Grade*> grades2 = Course1.getGrades();
+        map<string, double> grades2 = course1.getGrades();
         FileManager::saveGradesMap(grades2, "gradesMap.dat");
         cout << "[FILE BINARY READ WITH Map]" << endl;
-        map<string, Grade*> grades = FileManager::readDataCourseMap("gradesMap.dat");
+        map<string, double> grades = FileManager::readDataCourseMap("gradesMap.dat");
         for (const auto &grade: grades2) {
             std::cout << grade.first << " " << grade.second << std::endl;
         }
-    }
-
-    else if (opt == "Eliminate-course") {
+    }else if(opt== "add-grade-to-Student"){
+        cout<<"Enter the id of the professor"<<endl;
+        string id;
+        cin>>id;
+        Person *person = collegeManager.findUser(college, id);
+        if (person->getStatus() == 1) {
+            cout<<"Enter the id of the student"<<endl;
+            string idStudent;
+            cin>>idStudent;
+            cout<<"Enter the grade"<<endl;
+            double grade;
+            cin>>grade;
+            college.getCourses().begin()->second->addGrade(idStudent,grade);
+            cout<<"The grade has been added"<<endl;
+        } else {
+            cout << "You are not a professor" << endl;
+        }
+    }else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {
     } else if (opt == "Exit") {
     }

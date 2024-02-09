@@ -14,6 +14,7 @@ public:
 
     Student *searchStudentInCourse(Course &course, string &id) const override;
 
+    void addGrade(Course &course, string &id, double grade) const override;
 };
 
 

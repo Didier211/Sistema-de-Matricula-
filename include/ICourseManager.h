@@ -20,8 +20,7 @@ public:
 
     virtual Student *searchStudentInCourse(Course &course, string &) const = 0;
 
-    virtual double finalGrade(Course &course, string &) const = 0;
-
+    virtual void addGrade(Course &course, string &id, double grade) const = 0;
 
 };
 

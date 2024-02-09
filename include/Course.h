@@ -23,11 +23,11 @@ private:
     std::string code;
     Professor *assignedProfessor;//aggregation
     vector<Student *> students;
-    map<string, double > grades;
+    map<string, double> grades;
 public:
     //Constructor
-    Course();
     Course(const std::string &name, const std::string &code, Professor *prof);
+    Course ();
     //Destructor
 
     virtual ~Course();
@@ -43,16 +43,18 @@ public:
 
     vector<Student *> getStudents() const;
 
-    map<std::string, double> &getGrades() const;
+    map<string, double> &getGrades();
 
     string toString() const;
 
     //methods
-    void addStudent(Student &student, double grade);
+    void addStudent(Student &student);
 
-    void addGrade(Student &student, double grade);
+    void addGrade(const string& id, double grade);
 
     Student *searchStudentInCourse(string &id);
+
+    //files
 
     friend ostream &saveGrades(ostream &os, const Course &course);
 

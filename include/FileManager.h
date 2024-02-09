@@ -9,7 +9,7 @@
 #include <fstream>
 #include <string>
 #include "College.h"
-/*
+
 using namespace std;
 
 class FileManager {
@@ -26,19 +26,19 @@ public:
     static string writeByLine(const string &filename);
 
     //methods to save and read files binary
-    static void saveGradesBinary (map<string, Grade*> &grades, const string &filename);
+    static void saveGradesB(map<string,double>&grades, const string &filename);
 
-    static Course readDataCourseBinary(const string &filename);
+    static Course readDataCourseB(const string &filename);
 
-    static void saveGradesMap(map<string,Grade*> &grades, const string &filename);
+    static void saveGradesMap(map<string,double>&grades, const string &filename);
 
-    static map<string, Grade*> readDataCourseMap(const string &filename);
+    static map<string, double> readDataCourseMap(const string &filename);
 
     static ostream &write(ostream &out, Course& course);
 
     static istream &read(istream &in, Course &course);
 
 };
-*/
+
 
 #endif //MAIN_FILEMANAGER_H
