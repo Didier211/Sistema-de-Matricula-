@@ -159,7 +159,27 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
         string line = fileManager.readbyLine("users.csv");
         cout << line << endl;
 
-    } else if (opt == "Eliminate-course") {
+    }
+    else if (opt == "Save-Grades") {
+
+        map<string, Grade*> grades1 = college.getGrades();
+        FileManager::saveGradesB(grades1, "grades.dat");
+        College college1 = FileManager::readDataCollegeB("grades.dat");
+        cout << "[FILE BINARY READ]" << endl;
+        for (const auto &grade: grades1) {
+            std::cout << grade.first << " " << grade.second << std::endl;
+        }
+        map<string, double> grades2 = college1.getGrades();
+        FileManager::saveGradesMap(grades2, "gradesMap.dat");
+        cout << "[FILE BINARY READ WITH Map]" << endl;
+        map<string, double> grades = FileManager::readDataCollegeMap("gradesMap.dat");
+        for (const auto &grade: grades2) {
+            std::cout << grade.first << " " << grade.second << std::endl;
+        }
+
+    }
+
+    else if (opt == "Eliminate-course") {
     } else if (opt == "Back") {
     } else if (opt == "Exit") {
     }

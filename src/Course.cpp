@@ -118,5 +118,12 @@ double Course::finalGrade(string &id) {
     return 0;
 }
 
+ostream &saveGrades(ostream &os, const Course &course) {
+    for (const auto &gra: course.grades) {
+        os << gra.first << " " << gra.second->calculateAverage() << endl;
+    }
+    return os;
+}
+
 
 

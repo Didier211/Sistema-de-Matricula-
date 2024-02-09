@@ -10,7 +10,7 @@
 #include <map>
 #include "Professor.h"
 #include "Student.h"
-#include "Grade.h"//**
+#include "Grade.h"
 
 using namespace std;
 
@@ -19,7 +19,6 @@ class Professor;
 class Student;
 
 class Course {
-
 private:
     std::string name;
     std::string code;
@@ -28,7 +27,7 @@ private:
     map<string, Grade *> grades;
 public:
     //Constructor
-
+    Course();
     Course(const std::string &name, const std::string &code, Professor *prof);
     //Destructor
 
@@ -64,6 +63,8 @@ public:
     bool editGradeExam(string &id, double grade, int numExam);
 
     double finalGrade(string &id);
+
+    friend ostream &saveGrades(ostream &os, const Course &course);
 
 };
 

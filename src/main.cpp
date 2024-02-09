@@ -45,6 +45,7 @@ int main() {
     });
     Menu subMenuFiles("Files", {
             {"Save-Users",   nullptr},
+            {"Save-Grades",  nullptr},
             {"Back",         nullptr}
     });
     Menu subMenuProfessor("Professor-view", {
