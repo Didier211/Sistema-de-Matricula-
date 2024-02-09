@@ -49,7 +49,7 @@ string Course::toString() const {
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
     for (int i = 0; i < students.size(); i++) {
-        s << students[i]->getName() <<"Grade:"<< endl;
+        s <<"Student Name: "<< students[i]->getName() <<"Grade:"<< endl;
     }
     return s.str();
 }
