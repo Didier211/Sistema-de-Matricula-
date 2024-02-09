@@ -42,14 +42,14 @@ vector<Student *> Course::getStudents() const {
     return students;
 }
 
-string Course::toString() const {
+string Course::toString() {
     stringstream s;
     s << "Name: " << getName() << endl;
     s << "Code: " << getCode() << endl;
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
     for (int i = 0; i < students.size(); i++) {
-        s <<"Student Name: "<< students[i]->getName() <<"Grade:"<<grades[students[i]->getId()] endl;
+        s <<"Student Name: "<< students[i]->getName() <<"Grade:"<<grades[students[i]->getId()]<<endl;
     }
     return s.str();
 }

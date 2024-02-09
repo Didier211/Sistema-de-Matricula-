@@ -6,6 +6,7 @@
 #define COURSE_H
 
 #include <iostream>
+#include <sstream>
 #include <vector>
 #include <map>
 #include "Professor.h"
@@ -45,7 +46,7 @@ public:
 
     map<string, double> &getGrades();
 
-    string toString() const;
+    string toString();
 
     //methods
     void addStudent(Student &student);
