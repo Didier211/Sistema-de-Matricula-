@@ -31,8 +31,7 @@ int main() {
     });
 
     Menu subSubMenuAdminProfessor("Manage-professors", {
-            {"Enter-professor",     nullptr},
-            {"add-grade-to-Student", nullptr},//{"add-grade-toStudent", nullptr},
+            {"Enter-professor",     nullptr},//{"add-grade-toStudent", nullptr},
             {"Eliminate-professor", nullptr},
             {"Back",                nullptr}
     });
@@ -49,6 +48,7 @@ int main() {
     });
     Menu subMenuProfessor("Professor-view", {
             {"View-CourseProfessor", nullptr},
+            {"add-grade-to-Student", nullptr},
             {"Back",                 nullptr}
     });
 
