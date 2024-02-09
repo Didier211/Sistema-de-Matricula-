@@ -49,11 +49,7 @@ string Course::toString() const {
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
     for (int i = 0; i < students.size(); i++) {
-        s << students[i]->getName() << endl;
-    }
-    cout << "Grades by id: " << endl;
-    for(const auto &gra: grades){
-        s << gra.first << " " << gra.second << endl;
+        s << students[i]->getName() <<"Grade:"<< endl;
     }
     return s.str();
 }
