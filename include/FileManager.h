@@ -38,6 +38,7 @@ public:
 
     static istream &read(istream &in, Course &course);
 
+    static void encodeToUTF8(const string &filename);
 };
 
 

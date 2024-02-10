@@ -75,6 +75,15 @@ ostream &saveUsers(ostream &os, College college) {
     return os;
 }
 
+College::~College() {
+    for (const auto &user: users) {
+        delete user.second;
+    }
+    for (const auto &course: courses) {
+        delete course.second;
+    }
+}
+
 
 
 

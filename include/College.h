@@ -31,7 +31,8 @@ public:
     Person *findUser(const string &code) const;
 
     Course *findCourse(const string &code) const;
-
+//Destructor
+    virtual ~College();
 //getters and setters
     map<string, Person *> getUsers() const;
 

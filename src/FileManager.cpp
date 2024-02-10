@@ -1,4 +1,4 @@
-//
+﻿//
 // Created by sebas on 6/2/2024.
 //
 
@@ -125,4 +125,17 @@ istream &FileManager::read(istream &in, Course &course) {
     }
     return in;
 }
+
+void FileManager::encodeToUTF8(const string &filename) {
+    std::ifstream file(filename);
+    std::string content;
+    std::getline(file, content, '\0');
+    file.close();
+
+    std::ofstream utf8file(filename, std::ios::binary);
+    utf8file << "\xEF\xBB\xBF"; // Write the UTF-8 BOM
+    utf8file << content;
+    utf8file.close();
+}
+//encode
 

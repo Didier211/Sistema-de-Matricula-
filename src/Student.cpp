@@ -20,7 +20,10 @@ Student::Student(const string &I, const string &N, const string &pass, int stat)
 //Destructor
 
 Student::~Student() {
-
+    for (int i = 0; i < courses.size(); i++) {
+        delete courses[i];
+    }
+    courses.clear();
 }
 //Getters and Setters
 
