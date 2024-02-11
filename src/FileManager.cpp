@@ -38,55 +38,76 @@ string FileManager::readbyLine(const string &filename) {
 }
 //methods to save and read files binary
 
-void FileManager::saveGradesB(map<string, double> &grades, const string &filename) {
+void FileManager::saveGradesB(College &college,map<string, double> &grades, const string &filename) {
     ofstream myfile(filename, ios::binary);
-    for (const auto &grade: grades) {
-        size_t len = grade.first.size();
-        myfile.write(reinterpret_cast<const char *>(&len), sizeof(len));
-        myfile.write(grade.first.c_str(), len);
-        myfile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
+    map<string, Course* > courses = college.getCourses();
+    for (const auto &course: courses) {
+        Course *course1 = course.second;
+        map<string, double> grades = course1->getGrades();
+        for (const auto &grade: grades) {
+            size_t len = grade.first.size();
+            myfile.write(reinterpret_cast<const char *>(&len), sizeof(len));
+            myfile.write(grade.first.c_str(), len);
+            myfile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
+        }
     }
     myfile.close();
 }
 
-Course FileManager::readDataCourseB(const string &filename) {
+Course FileManager::readDataCourseB(College &college,const string &filename) {
+    map<string, Course*> courses = college.getCourses();
     Course course;
     ifstream myReadFile(filename, ios::binary);
     if (!myReadFile.is_open()) {
         throw invalid_argument("No se pudo abrir el archivo");
     }
     while (!myReadFile.eof()) {
-        size_t len;
-        myReadFile.read(reinterpret_cast<char *>(&len), sizeof(len));
-        if (myReadFile.gcount() > 0) {
-            string code;
-            code.resize(len);
-            myReadFile.read(&code[0], len);
-            double grade;
-            myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
-            course.addGrade(code, grade);
+        for (const auto &cour: courses) {
+            Course *course1 = cour.second;
+            map<string, double> grades = course1->getGrades();
+            size_t len;
+            myReadFile.read(reinterpret_cast<char *>(&len), sizeof(len));
+            if (myReadFile.gcount() > 0) {
+                string code;
+                code.resize(len);
+                myReadFile.read(&code[0], len);
+                double grade;
+                myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
+                course.addGrade(code, grade);
+            }
         }
+
     }
     myReadFile.close();
     return course;
 }
 
-void FileManager::saveGradesMap(map<string, double> &grades, const string &filename) {
+void FileManager::saveGradesMap(College&college,map<string, double> &grades, const string &filename) {
     ofstream myFile(filename, ios::binary);
+    map<string, Course* > courses = college.getCourses();
     string header = "code,grade\n";
+
     myFile.write(header.c_str(), header.size());
-    for (const auto &grade: grades) {
-        size_t len = grade.first.size();
-        myFile.write(reinterpret_cast<const char *>(&len), sizeof(len));
-        myFile.write(grade.first.c_str(), len);
-        myFile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
+    for ( const auto &course: courses) {
+        Course *course1 = course.second;
+        map<string, double> grades = course1->getGrades();
+        for (const auto &grade: grades) {
+            size_t len = grade.first.size();
+            myFile.write(reinterpret_cast<const char *>(&len), sizeof(len));
+            myFile.write(grade.first.c_str(), len);
+            myFile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
+        }
     }
     myFile.close();
 }
 
-map<string, double> FileManager::readDataCourseMap(const string &filename) {
+map<string, double> FileManager::readDataCourseMap(College &college,const string &filename) {
     ifstream myFile(filename, ios::binary);
     map<string, double> grades;
+    for (const auto &course: college.getCourses()) {
+        Course *course1 = course.second;
+        grades = course1->getGrades();
+    }
     string line;
     getline(myFile, line); // Skip header
     while (!myFile.eof()) {
