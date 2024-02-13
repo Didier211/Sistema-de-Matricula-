@@ -165,11 +165,11 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
 
         for (auto &coursePair : college.getCourses()) {
             Course &course = *(coursePair.second);
-            // Guardar las calificaciones en un archivo binario //
-            fileManager.saveGradesB(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
+            // Guardar las calificaciones en un archivo binario //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat"
+            fileManager.saveGradesB(college,"grades.dat" );
 
             // Leer las calificaciones desde el archivo binario
-            Course courseFromFile = fileManager.readDataCourseB("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
+            Course courseFromFile = fileManager.readDataCourseB("grades.dat");
 
             cout << "[FILE BINARY READ]" << endl;
             // Imprimir las calificaciones le�das
@@ -177,18 +177,20 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
             for (const auto &grade : gradesFromFile) {
                 cout << grade.first << " " << grade.second << endl;
             }
-
-            // Guardar las calificaciones en un archivo usando un map
+/*
+            // Guardar las calificaciones en un archivo usando un map //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat"
             fileManager.saveGradesMap(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
-
+*/
             cout << "[FILE BINARY READ WITH Map]" << endl;
             // Leer las calificaciones desde el archivo usando un map
-            map<string, double> gradesFromMapFile = fileManager.readDataCourseMap("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
+            map<string, double> gradesFromMapFile = fileManager.readDataCourseMap("grades.dat");
+            /*
 
             // Imprimir las calificaciones le�das desde el archivo usando un map
             for (const auto &grade : gradesFromMapFile) {
                 cout << grade.first << " " << grade.second << endl;
             }
+             */
         }
         }
      else if (opt == "add-grade-to-Student") {
