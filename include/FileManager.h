@@ -26,13 +26,13 @@ public:
     static string writeByLine(const string &filename);
 
     //methods to save and read files binary
-    static void saveGradesB(College &college,map<string,double>&grades, const string &filename);
+    static void saveGradesB(College &college, const string &filename);
 
-    static Course readDataCourseB(College &college,const string &filename);
+    static Course readDataCourseB(const string &filename);
 
-    static void saveGradesMap( College &college,map<string,double>&grades, const string &filename);
+    static void saveGradesMap( College &college, const string &filename);
 
-    static map<string, double> readDataCourseMap(College &college,const string &filename);
+    static map<string, double> readDataCourseMap(const string &filename);
 
     static ostream &write(ostream &out, Course& course);
 

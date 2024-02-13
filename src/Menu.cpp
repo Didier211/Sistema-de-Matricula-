@@ -166,19 +166,19 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         for (auto &coursePair: college.getCourses()) {
             Course &course = *(coursePair.second);
             map<string, double> grades = course.getGrades();
-            fileManager.saveGradesB(college,grades, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat" );
-            Course course1 = fileManager.readDataCourseB(college,"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
+            fileManager.saveGradesB(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat" );
+            Course course1 = fileManager.readDataCourseB("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
             cout << "[FILE BINARY READ]" << endl;
             for (const auto &grade: grades) {
                 std::cout << grade.first << " " << grade.second << std::endl;
             }
-            map<string, double> grades2 = course1.getGrades();
-            fileManager.saveGradesMap(college,grades2, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
+      /*      map<string, double> grades2 = course1.getGrades();
+            fileManager.saveGradesMap(college,"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
             cout << "[FILE BINARY READ WITH Map]" << endl;
-           map<string, double> grades3 = fileManager.readDataCourseMap(college,"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
+           map<string, double> grades3 = fileManager.readDataCourseMap("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
             for (const auto &grade: grades3) {
                 std::cout << grade.first << " " << grade.second << std::endl;
-            }
+            }*/
         }
     }else if (opt == "add-grade-to-Student") {
         cout << "Enter the id of the professor" << endl;
