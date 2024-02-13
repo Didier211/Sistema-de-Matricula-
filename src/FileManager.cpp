@@ -1,8 +1,9 @@
-﻿//
+//
 // Created by sebas on 6/2/2024.
 //
 
 #include "FileManager.h"
+
 //methods to save and read files csv
 void FileManager::checkAndCreateHeader(const std::string &filename, const std::string &header) {
     ifstream file(filename);
@@ -16,10 +17,10 @@ void FileManager::checkAndCreateHeader(const std::string &filename, const std::s
 }
 
 void FileManager::saveUsers(College &college, const string &filename) {
-    ofstream file(filename,ios::app);
+    ofstream file(filename, ios::app);
     checkAndCreateHeader(filename, "name,id,status");
     for (const auto &per: college.getUsers()) {
-        file << per.second->getName()<<","<<per.second->getId()<<","<<per.second->getStatus()<<endl;
+        file << per.second->getName() << "," << per.second->getId() << "," << per.second->getStatus() << endl;
     }
     file.close();
 }
@@ -30,7 +31,7 @@ string FileManager::readbyLine(const string &filename) {
     string line;
     string lineText;
     while (getline(file, lineText)) {
-        line=line+lineText +"\n";
+        line = line + lineText + "\n";
     }
     file.close();
     return line;
@@ -43,7 +44,7 @@ void FileManager::saveGradesB(College &college, const string &filename) {
         throw runtime_error("Error: could not open the file " + filename);
     }
 
-    map<string, Course*> courses = college.getCourses();
+    map<string, Course *> courses = college.getCourses();
     if (courses.empty()) {
         throw runtime_error("Error: no courses available");
     }
@@ -52,7 +53,7 @@ void FileManager::saveGradesB(College &college, const string &filename) {
     auto coursePair = courses.begin();
     Course *course = coursePair->second;
     map<string, double> courseGrades = course->getGrades();
-    for (const auto &gradePair : courseGrades) {
+    for (const auto &gradePair: courseGrades) {
         const string &code = gradePair.first;
         double grade = gradePair.second;
 
@@ -84,15 +85,15 @@ Course FileManager::readDataCourseB(const string &filename) {
     return course;
 }
 
-void FileManager::saveGradesMap(College &college,  const string &filename) {
+void FileManager::saveGradesMap(College &college, const string &filename) {
     ofstream myFile(filename, ios::binary);
-    map<string, Course*> courses = college.getCourses();
+    map<string, Course *> courses = college.getCourses();
     string header = "code,grade\n";
     myFile.write(header.c_str(), header.size());
-    for (const auto &course : courses) {
+    for (const auto &course: courses) {
         Course *course1 = course.second;
         map<string, double> courseGrades = course1->getGrades();
-        for (const auto &grade : courseGrades) {
+        for (const auto &grade: courseGrades) {
             size_t len = grade.first.size();
             myFile.write(reinterpret_cast<const char *>(&len), sizeof(len));
             myFile.write(grade.first.c_str(), len);
@@ -102,7 +103,7 @@ void FileManager::saveGradesMap(College &college,  const string &filename) {
     myFile.close();
 }
 
-map<string, double> FileManager::readDataCourseMap( const string &filename) {
+map<string, double> FileManager::readDataCourseMap(const string &filename) {
     ifstream myFile(filename, ios::binary);
 
     map<string, double> grades;
