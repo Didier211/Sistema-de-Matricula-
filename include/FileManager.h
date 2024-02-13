@@ -34,11 +34,7 @@ public:
 
     static map<string, double> readDataCourseMap(const string &filename);
 
-    static ostream &write(ostream &out, Course& course);
 
-    static istream &read(istream &in, Course &course);
-
-    static void encodeToUTF8(const string &filename);
 };
 
 

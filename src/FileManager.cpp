@@ -37,43 +37,48 @@ string FileManager::readbyLine(const string &filename) {
 }
 //methods to save and read files binary
 
-void FileManager::saveGradesB(College &college,  const string &filename) {
+void FileManager::saveGradesB(College &college, const string &filename) {
     ofstream myfile(filename, ios::binary);
+    if (!myfile) {
+        throw runtime_error("Error: could not open the file " + filename);
+    }
+
     map<string, Course*> courses = college.getCourses();
-    for (const auto &course : courses) {
-        Course *course1 = course.second;
-        map<string, double> courseGrades = course1->getGrades();
-        for (const auto &grade : courseGrades) {
-            size_t len = grade.first.size();
-            myfile.write(reinterpret_cast<const char *>(&len), sizeof(len));
-            myfile.write(grade.first.c_str(), len);
-            myfile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
-        }
+    if (courses.empty()) {
+        throw runtime_error("Error: no courses available");
+    }
+
+    // Get the first course
+    auto coursePair = courses.begin();
+    Course *course = coursePair->second;
+    map<string, double> courseGrades = course->getGrades();
+    for (const auto &gradePair : courseGrades) {
+        const string &code = gradePair.first;
+        double grade = gradePair.second;
+
+        size_t codeLength = code.size();
+        myfile.write(reinterpret_cast<const char *>(&codeLength), sizeof(codeLength));
+        myfile.write(code.c_str(), codeLength);
+        myfile.write(reinterpret_cast<const char *>(&grade), sizeof(grade));
     }
     myfile.close();
 }
 
-Course FileManager::readDataCourseB( const string &filename) {
-    Course course;
+Course FileManager::readDataCourseB(const string &filename) {
     ifstream myReadFile(filename, ios::binary);
-    if (!myReadFile.is_open()) {
-        throw invalid_argument("Could not open the file: " + filename);
+    if (!myReadFile) {
+        throw runtime_error("Error: could not open the file " + filename);
     }
-    while (true) {
-        size_t len;
-        myReadFile.read(reinterpret_cast<char *>(&len), sizeof(len));
-        if (myReadFile.gcount() > 0) {
-          string code;
-            code=  course.getCode();
-            code.resize(len);
-            myReadFile.read(&code[0], len);
-            double grade;
-            grade= course.getGrades()[code];
-            myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
-            course.addGrade(code, grade);
-        } else {
-            break;
-        }
+
+    Course course;
+    size_t codeLength;
+    myReadFile.read(reinterpret_cast<char *>(&codeLength), sizeof(codeLength));
+    if (myReadFile.gcount() > 0) {  // Check if there is data to read
+        string code(codeLength, '\0');
+        myReadFile.read(&code[0], codeLength);
+        double grade;
+        myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
+        course.addGrade(code, grade);
     }
     myReadFile.close();
     return course;
@@ -121,37 +126,5 @@ map<string, double> FileManager::readDataCourseMap( const string &filename) {
     return grades;
 }
 
-
-ostream &FileManager::write(ostream &out, Course &course) {
-    out<<"code grade"<<"\n";
-    for (const auto &gra: course.getGrades()){
-        out << gra.first << " "<<  gra.second<< endl;
-    }
-    return out;
-}
-
-istream &FileManager::read(istream &in, Course &course) {
-    string line;
-    while (getline(in, line)) {
-        stringstream ss(line);
-        string code;
-        double grade;
-        ss >> code >> grade;
-        course.addGrade(code, grade);
-    }
-    return in;
-}
-
-void FileManager::encodeToUTF8(const string &filename) {
-    std::ifstream file(filename);
-    std::string content;
-    std::getline(file, content, '\0');
-    file.close();
-
-    std::ofstream utf8file(filename, std::ios::binary);
-    utf8file << "\xEF\xBB\xBF"; // Write the UTF-8 BOM
-    utf8file << content;
-    utf8file.close();
-}
 //encode
 
