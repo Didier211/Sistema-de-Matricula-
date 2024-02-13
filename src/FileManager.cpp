@@ -29,7 +29,6 @@ string FileManager::readbyLine(const string &filename) {
     ifstream file(filename);
     string line;
     string lineText;
-
     while (getline(file, lineText)) {
         line=line+lineText +"\n";
     }
@@ -58,16 +57,18 @@ Course FileManager::readDataCourseB( const string &filename) {
     Course course;
     ifstream myReadFile(filename, ios::binary);
     if (!myReadFile.is_open()) {
-        throw invalid_argument("No se pudo abrir el archivo: " + filename);
+        throw invalid_argument("Could not open the file: " + filename);
     }
     while (true) {
         size_t len;
         myReadFile.read(reinterpret_cast<char *>(&len), sizeof(len));
         if (myReadFile.gcount() > 0) {
-            string code;
+          string code;
+            code=  course.getCode();
             code.resize(len);
             myReadFile.read(&code[0], len);
             double grade;
+            grade= course.getGrades()[code];
             myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
             course.addGrade(code, grade);
         } else {
@@ -98,6 +99,7 @@ void FileManager::saveGradesMap(College &college,  const string &filename) {
 
 map<string, double> FileManager::readDataCourseMap( const string &filename) {
     ifstream myFile(filename, ios::binary);
+
     map<string, double> grades;
     string line;
     getline(myFile, line); // Skip header
