@@ -103,7 +103,25 @@ void FileManager::saveGradesMap(College &college, const string &filename) {
     }
     myFile.close();
 }
- 
+/*
+void FileManager::saveGradesMap(College &college, const string &filename) {
+    ofstream myFile(filename, ios::binary);
+    map<string, Course *> courses = college.getCourses();
+    string header = "code,grade\n";
+    myFile.write(header.c_str(), header.size());
+    for (const auto &course: courses) {
+        Course *course1 = course.second;
+        map<string, double> courseGrades = course1->getGrades();
+        for (const auto &grade: courseGrades) {
+            size_t len = grade.first.size();
+            myFile.write(reinterpret_cast<const char *>(&len), sizeof(len));
+            myFile.write(grade.first.c_str(), len);
+            myFile.write(reinterpret_cast<const char *>(&grade.second), sizeof(grade.second));
+        }
+    }
+    myFile.close();
+}
+ */
 
 map<string, double> FileManager::readDataCourseMap(const string &filename) {
     ifstream myFile(filename, ios::binary);
