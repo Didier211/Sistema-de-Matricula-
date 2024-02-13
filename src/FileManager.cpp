@@ -39,14 +39,16 @@ string FileManager::readbyLine(const string &filename) {
 //methods to save and read files binary
 
 void FileManager::saveGradesB(College &college, const string &filename) {
-    ofstream myfile(filename, ios::binary);
+    ofstream myfile(filename, ios_base::binary);
     if (!myfile) {
-        throw runtime_error("Error: could not open the file " + filename);
+       // throw runtime_error("Error: could not open the file " + filename);
+        cerr << "Error opening file: " << filename << endl;
     }
 
     map<string, Course *> courses = college.getCourses();
     if (courses.empty()) {
-        throw runtime_error("Error: no courses available");
+        //throw runtime_error("Error: no courses available");
+        cerr << "Error opening file: " << filename << endl;
     }
 
     // Get the first course
@@ -66,9 +68,10 @@ void FileManager::saveGradesB(College &college, const string &filename) {
 }
 
 Course FileManager::readDataCourseB(const string &filename) {
-    ifstream myReadFile(filename, ios::binary);
+    ifstream myReadFile(filename, ios_base::binary);
     if (!myReadFile) {
-        throw runtime_error("Error: could not open the file " + filename);
+        //throw runtime_error("Error: could not open the file " + filename);
+        cerr << "Error opening file: " << filename << endl;
     }
 
     Course course;
@@ -86,7 +89,7 @@ Course FileManager::readDataCourseB(const string &filename) {
 }
 
 
-void FileManager::saveGradesMap(College &college, const string &filename) {
+void FileManager::saveGradesMap(College &college,  const string &filename) {
     ofstream myFile(filename, ios_base::binary);
     if (!myFile.is_open()) {
         cerr << "Error opening file: " << filename << endl;
@@ -130,7 +133,7 @@ void FileManager::saveGradesMap(College &college, const string &filename) {
  */
 
 map<string, double> FileManager::readDataCourseMap(const string &filename) {
-    ifstream myFile(filename, ios::binary);
+    ifstream myFile(filename, ios_base::binary);
 
     map<string, double> grades;
     string line;
