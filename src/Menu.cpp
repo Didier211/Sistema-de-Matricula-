@@ -165,14 +165,14 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
 
         for (auto &coursePair : college.getCourses()) {
             Course &course = *(coursePair.second);
-            // Guardar las calificaciones en un archivo binario
+            // Guardar las calificaciones en un archivo binario //
             fileManager.saveGradesB(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
 
             // Leer las calificaciones desde el archivo binario
             Course courseFromFile = fileManager.readDataCourseB("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat");
 
             cout << "[FILE BINARY READ]" << endl;
-            // Imprimir las calificaciones leídas
+            // Imprimir las calificaciones leï¿½das
             map<string, double> gradesFromFile = courseFromFile.getGrades();
             for (const auto &grade : gradesFromFile) {
                 cout << grade.first << " " << grade.second << endl;
@@ -185,7 +185,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
             // Leer las calificaciones desde el archivo usando un map
             map<string, double> gradesFromMapFile = fileManager.readDataCourseMap("C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
 
-            // Imprimir las calificaciones leídas desde el archivo usando un map
+            // Imprimir las calificaciones leï¿½das desde el archivo usando un map
             for (const auto &grade : gradesFromMapFile) {
                 cout << grade.first << " " << grade.second << endl;
             }
