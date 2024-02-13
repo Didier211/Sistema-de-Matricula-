@@ -86,7 +86,7 @@ Course FileManager::readDataCourseB(const string &filename) {
 }
 
 
-/*void FileManager::saveGradesMap(College &college, const string &filename) {
+void FileManager::saveGradesMap(College &college, const string &filename) {
     ofstream myFile(filename, ios::binary);
     map<string, Course *> courses = college.getCourses();
     string header = "code,grade\n";
@@ -103,7 +103,7 @@ Course FileManager::readDataCourseB(const string &filename) {
     }
     myFile.close();
 }
- */
+ 
 
 map<string, double> FileManager::readDataCourseMap(const string &filename) {
     ifstream myFile(filename, ios::binary);
