@@ -180,11 +180,11 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
 /*
             // Guardar las calificaciones en un archivo usando un map //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat"
             fileManager.saveGradesMap(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
-*/
+
             cout << "[FILE BINARY READ WITH Map]" << endl;
             // Leer las calificaciones desde el archivo usando un map
             map<string, double> gradesFromMapFile = fileManager.readDataCourseMap("grades.dat");
-            /*
+
 
             // Imprimir las calificaciones le�das desde el archivo usando un map
             for (const auto &grade : gradesFromMapFile) {
