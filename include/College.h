@@ -13,7 +13,7 @@
 class College {
 private:
     map<string, Person *> users;
-    map<string, Course *> courses;
+    map<string, Course *> courses; //Composition
 public:
 //methods
     void addUser(const string &code, Person *user);
