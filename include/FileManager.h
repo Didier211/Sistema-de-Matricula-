@@ -31,8 +31,6 @@ public:
 
     static std::map<std::string, double>readDataCoursesB(const std::string &filename);
 
-    //static Course readDataCourseB(const string &filename);
-
     static void saveGradesMap( College &college, const string &filename);
 
     static map<string, double> readDataCourseMap(const string &filename);
