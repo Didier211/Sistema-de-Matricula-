@@ -40,7 +40,7 @@ string FileManager::readbyLine(const string &filename) {
 
 
 void FileManager::saveGradesB(const std::string &filename, const std::map<std::string, double> &courseMap) {
-    std::ofstream myWriteFile(filename, std::ios_base::binary);
+    std::ofstream myWriteFile(filename, ios::app|std::ios_base::binary);
 
     if (!myWriteFile) {
         std::cerr << "Error opening file for writing: " << filename << std::endl;
