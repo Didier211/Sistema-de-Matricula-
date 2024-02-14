@@ -182,7 +182,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
                 // Haz algo con el código y la calificación
                 cout << "Codigo: " << code << ", Calificacion: " << grade << endl;
             }
-           
+
 /*
             // Guardar las calificaciones en un archivo usando un map //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat"
             fileManager.saveGradesMap(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
