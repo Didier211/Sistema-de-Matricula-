@@ -27,7 +27,9 @@ public:
     static string writeByLine(const string &filename);
 
     //methods to save and read files binary
-    static void saveGradesB(College &college, const string &filename);
+   // static void saveGradesB(College &college, const string &filename);
+
+    static void saveGradesB(const std::string &filename, const std::map<std::string, double> &courseMap);
 
     static std::map<std::string, double>readDataCoursesB(const std::string &filename);
 

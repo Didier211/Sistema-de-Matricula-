@@ -38,6 +38,31 @@ string FileManager::readbyLine(const string &filename) {
 }
 //methods to save and read files binary
 
+
+void FileManager::saveGradesB(const std::string &filename, const std::map<std::string, double> &courseMap) {
+    std::ofstream myWriteFile(filename, std::ios_base::binary);
+
+    if (!myWriteFile) {
+        std::cerr << "Error opening file for writing: " << filename << std::endl;
+        return;
+    }
+
+    for (const auto& pair : courseMap) {
+        size_t codeLength = pair.first.length();
+
+        // Escribe la longitud del código en el archivo
+        myWriteFile.write(reinterpret_cast<char *>(&codeLength), sizeof(codeLength));
+
+        // Escribe el código en el archivo
+        myWriteFile.write(pair.first.c_str(), codeLength);
+
+        // Escribe la calificación en el archivo
+        myWriteFile.write(reinterpret_cast<const char *>(&pair.second), sizeof(pair.second));
+    }
+    myWriteFile.flush();
+    myWriteFile.close();
+}
+/*
 void FileManager::saveGradesB(College &college, const string &filename) {
     ofstream myfile(filename, ios_base::binary);
     if (!myfile) {
@@ -67,7 +92,7 @@ void FileManager::saveGradesB(College &college, const string &filename) {
     myfile.close();
 }
 
-
+*/
 std::map<std::string, double> FileManager::readDataCoursesB(const std::string &filename) {
     std::ifstream myReadFile(filename, std::ios_base::binary);
 

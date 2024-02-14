@@ -165,7 +165,9 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         for (auto &coursePair : college.getCourses()) {
             Course &course = *(coursePair.second);
             // Guardar las calificaciones en un archivo binario //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat"
-            fileManager.saveGradesB(college,"grades.dat" );
+            //fileManager.saveGradesB(college,"grades.dat" );
+            map<string, double> courseGrades = course.getGrades();
+            fileManager.saveGradesB("grades.dat", courseGrades);
 
             // Leer las calificaciones desde el archivo binario
             //Course courseFromFile = fileManager.readDataCourseB("grades.dat");
