@@ -44,10 +44,10 @@ vector<Student *> Course::getStudents() const {
 
 string Course::toString() {
     stringstream s;
-    s << "Name: " << getName() << endl;
+    s << "Name of the course: " << getName() << endl;
     s << "Code: " << getCode() << endl;
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
-    s << "Students: " << endl;
+    s << "Students List: " << endl;
     for (int i = 0; i < students.size(); i++) {
         s << "Student ID: " << students[i]->getId() << " Grade: " << grades[students[i]->getId()] << endl;
     }
