@@ -174,41 +174,19 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
 
         for (auto &coursePair: college.getCourses()) {
             Course &course = *(coursePair.second);
-            // Guardar las calificaciones en un archivo binario //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat"
-            //fileManager.saveGradesB(college,"grades.dat" );
+            // Guardar las calificaciones en un archivo binario
             map<string, double> courseGrades = course.getGrades();
             fileManager.saveGradesB("grades.dat", courseGrades);
 
             // Leer las calificaciones desde el archivo binario
-            //Course courseFromFile = fileManager.readDataCourseB("grades.dat");
-
             cout << "[FILE BINARY READ]" << endl;
             std::map<std::string, double> courseMap = FileManager::readDataCoursesB("grades.dat");
-
-// Ahora 'courseMap' contiene todos los pares código-calificación leídos desde el archivo
             for (const auto &pair: courseMap) {
                 // Accede al código y la calificación de cada par
                 const std::string &code = pair.first;
                 double grade = pair.second;
-
-
                 cout << "Codigo: " << code << ", Calificacion: " << grade << endl;
             }
-
-/*
-            // Guardar las calificaciones en un archivo usando un map //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat"
-            fileManager.saveGradesMap(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
-
-            cout << "[FILE BINARY READ WITH Map]" << endl;
-            // Leer las calificaciones desde el archivo usando un map
-            map<string, double> gradesFromMapFile = fileManager.readDataCourseMap("grades.dat");
-
-
-            // Imprimir las calificaciones le�das desde el archivo usando un map
-            for (const auto &grade : gradesFromMapFile) {
-                cout << grade.first << " " << grade.second << endl;
-            }
-             */
         }
     } else if (opt == "add-grade-to-Student") {
         cout << "Enter the id of the professor" << endl;
@@ -239,7 +217,5 @@ Menu::handleOption(const string &opt, College &college, CollegeManager &collegeM
         } else {
             cout << "You are not a professor" << endl;
         }
-    } else if (opt == "Back") {
-    } else if (opt == "Exit") {
     }
 }
