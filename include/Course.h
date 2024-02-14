@@ -28,7 +28,8 @@ private:
 public:
     //Constructor
     Course(const std::string &name, const std::string &code, Professor *prof);
-    Course ();
+
+    Course();
     //Destructor
 
     virtual ~Course();
@@ -51,7 +52,7 @@ public:
     //methods
     void addStudent(Student &student);
 
-    void addGrade(const string& id, double grade);
+    void addGrade(const string &id, double grade);
 
     Student *searchStudentInCourse(string &id);
 

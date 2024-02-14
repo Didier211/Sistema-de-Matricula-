@@ -67,7 +67,7 @@ Course *College::findCourse(const string &code) const {
     return nullptr;
 }
 
-ostream &saveUsers(ostream &os, College college) {
+ostream &operator<<(ostream &os, const College& college) {
     for (const auto &user: college.users) {
         os << user.first << "" << user.second->getName() << "" << user.second->getId() << "" << user.second->getStatus()
            << endl;

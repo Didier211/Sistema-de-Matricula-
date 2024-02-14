@@ -4,7 +4,7 @@
 
 #include "CourseManager.h"
 
-void CourseManager::addStudent(Course &course,  Student &student) const {
+void CourseManager::addStudent(Course &course, Student &student) const {
     course.addStudent(student);
 }
 

@@ -25,23 +25,23 @@ int main() {
     FileManager fileManager;
 
     Menu subSubMenuAdminCourses("Manage-courses", {
-            {"Enter-course",     nullptr},
-            {"Back",             nullptr}
+            {"Enter-course", nullptr},
+            {"Back",         nullptr}
     });
 
     Menu subSubMenuAdminProfessor("Manage-professors", {
-            {"Enter-professor",     nullptr},//{"add-grade-toStudent", nullptr},
-            {"Back",                nullptr}
+            {"Enter-professor", nullptr},//{"add-grade-toStudent", nullptr},
+            {"Back",            nullptr}
     });
 
     Menu subSubMenuAdminStudent("Manage-students", {
-            {"Enter-student",     nullptr},
-            {"Back",              nullptr}
+            {"Enter-student", nullptr},
+            {"Back",          nullptr}
     });
     Menu subMenuFiles("Files", {
-            {"Save-Users",   nullptr},
-            {"Save-Grades",  nullptr},
-            {"Back",         nullptr}
+            {"Save-Users",  nullptr},
+            {"Save-Grades", nullptr},
+            {"Back",        nullptr}
     });
     Menu subMenuProfessor("Professor-view", {
             {"add-grade-to-Student", nullptr},
@@ -73,7 +73,7 @@ int main() {
             {"Exit",           nullptr}
     });
 
-    mainMenu.handleUserInput(college, collegeManager,  courseManager, fileManager);
+    mainMenu.handleUserInput(college, collegeManager, courseManager, fileManager);
 
     return 0;
 }

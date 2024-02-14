@@ -31,15 +31,17 @@ public:
     Person *findUser(const string &code) const;
 
     Course *findCourse(const string &code) const;
+
 //Destructor
     virtual ~College();
+
 //getters and setters
     map<string, Person *> getUsers() const;
 
     map<string, Course *> getCourses() const;
 
     //files
-    friend ostream &saveUsers(ostream &os, College college);
+    friend ostream &operator<<(ostream &os, const College& college);
 
 };
 

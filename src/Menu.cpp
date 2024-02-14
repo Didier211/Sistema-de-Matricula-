@@ -61,7 +61,9 @@ void Menu::clear() {
     head = nullptr;
 }
 
-void Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager,CourseManager &courseManager, FileManager &fileManager) {
+void
+Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager, CourseManager &courseManager,
+                   FileManager &fileManager) {
     if (opt == "View-courses") {
         cout << "Enter your id" << endl;
         string id;
@@ -92,15 +94,15 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         }
 
     } else if (opt == "View-grades") {
-        cout<<" Enter your id"<<endl;
+        cout << " Enter your id" << endl;
         string id;
-        cin>>id;
-        cout<<"Enter the code of the course"<<endl;
+        cin >> id;
+        cout << "Enter the code of the course" << endl;
         string code;
-        cin>>code;
-        if(collegeManager.findUser(college, id)->getStatus() == 2) {
+        cin >> code;
+        if (collegeManager.findUser(college, id)->getStatus() == 2) {
             collegeManager.findCourse(college, code)->toString();
-        }else {
+        } else {
             cout << "You are not a student" << endl;
         }
     } else if (opt == "Enter-student") {
@@ -117,7 +119,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
-    }  else if (opt == "Enter-professor") {
+    } else if (opt == "Enter-professor") {
         cout << "Enter the name of the professor" << endl;
         string name;
         cin >> name;
@@ -131,7 +133,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
-    }  else if (opt == "Show-All-Users-In-College") {
+    } else if (opt == "Show-All-Users-In-College") {
         collegeManager.showAllUsers(college);
     } else if (opt == "Show-All-Professors-In-College") {
         collegeManager.showAllProfessors(college);
@@ -170,7 +172,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
 
     } else if (opt == "Save-Grades") {
 
-        for (auto &coursePair : college.getCourses()) {
+        for (auto &coursePair: college.getCourses()) {
             Course &course = *(coursePair.second);
             // Guardar las calificaciones en un archivo binario //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\grades.dat"
             //fileManager.saveGradesB(college,"grades.dat" );
@@ -184,9 +186,9 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
             std::map<std::string, double> courseMap = FileManager::readDataCoursesB("grades.dat");
 
 // Ahora 'courseMap' contiene todos los pares código-calificación leídos desde el archivo
-            for (const auto& pair : courseMap) {
+            for (const auto &pair: courseMap) {
                 // Accede al código y la calificación de cada par
-                const std::string& code = pair.first;
+                const std::string &code = pair.first;
                 double grade = pair.second;
 
 
@@ -208,8 +210,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
             }
              */
         }
-        }
-     else if (opt == "add-grade-to-Student") {
+    } else if (opt == "add-grade-to-Student") {
         cout << "Enter the id of the professor" << endl;
         string id;
         cin >> id;
@@ -238,7 +239,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         } else {
             cout << "You are not a professor" << endl;
         }
-    }else if (opt == "Back") {
+    } else if (opt == "Back") {
     } else if (opt == "Exit") {
     }
 }

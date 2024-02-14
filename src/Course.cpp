@@ -49,12 +49,10 @@ string Course::toString() {
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
     for (int i = 0; i < students.size(); i++) {
-        s <<"Student ID: "<< students[i]->getId() <<" Grade: "<<grades[students[i]->getId()]<<endl;
+        s << "Student ID: " << students[i]->getId() << " Grade: " << grades[students[i]->getId()] << endl;
     }
     return s.str();
 }
-
-
 
 
 void Course::addStudent(Student &student) {
@@ -62,8 +60,8 @@ void Course::addStudent(Student &student) {
 
 }
 
-void Course::addGrade(const string& id, double grade) {
-    grades[id]=grade;
+void Course::addGrade(const string &id, double grade) {
+    grades[id] = grade;
 }
 
 Student *Course::searchStudentInCourse(string &id) {
@@ -85,7 +83,7 @@ Course::Course() {
 
 ostream &operator<<(ostream &os, const Course &course) {
 
-    for (const auto& student : course.getStudents()) {
+    for (const auto &student: course.getStudents()) {
         os << "Student ID: " << student->getId() << " Grade: " << course.grades.at(student->getId()) << endl;
     }
     return os;
