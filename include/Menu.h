@@ -9,10 +9,6 @@
 #include <sstream>
 #include <vector>
 #include "College.h"
-#include "Student.h"
-#include "Professor.h"
-#include "Course.h"
-#include "Person.h"
 #include "CollegeManager.h"
 #include "CourseManager.h"
 #include "FileManager.h"
@@ -30,7 +26,6 @@ private:
 
     Node *head;
     std::string title;
-    bool dynamicallyAllocated;
 
     void insertOption(const std::string &opt, Menu *subMenu);
 
@@ -55,9 +50,7 @@ public:
     handleOption(const std::string &opt, College &college, CollegeManager &collegeManager,
                  CourseManager &courseManager, FileManager &fileManager);
 
-    bool isDynamicallyAllocated() const;
 
-    void setDynamicallyAllocated(bool dynamicallyAllocated);
 };
 
 #endif //MENU_H
