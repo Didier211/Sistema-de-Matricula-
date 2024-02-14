@@ -49,7 +49,7 @@ string Course::toString() {
     s << "Professor: " << getAssignedProfessor()->getName() << endl;
     s << "Students: " << endl;
     for (int i = 0; i < students.size(); i++) {
-        s <<"Student Name: "<< students[i]->getName() <<" Grade: "<<grades[students[i]->getId()]<<endl;
+        s <<"Student ID: "<< students[i]->getId() <<" Grade: "<<grades[students[i]->getId()]<<endl;
     }
     return s.str();
 }
@@ -82,6 +82,17 @@ map<string, double> &Course::getGrades() {
 Course::Course() {
 
 }
+
+ostream &operator<<(ostream &os, const Course &course) {
+
+    for (const auto& student : course.getStudents()) {
+        os << "Student ID: " << student->getId() << " Grade: " << course.grades.at(student->getId()) << endl;
+    }
+    return os;
+}
+
+
+
 
 
 

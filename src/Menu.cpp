@@ -92,7 +92,17 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         }
 
     } else if (opt == "View-grades") {
-
+        cout<<" Enter your id"<<endl;
+        string id;
+        cin>>id;
+        cout<<"Enter the code of the course"<<endl;
+        string code;
+        cin>>code;
+        if(collegeManager.findUser(college, id)->getStatus() == 2) {
+            collegeManager.findCourse(college, code)->toString();
+        }else {
+            cout << "You are not a student" << endl;
+        }
     } else if (opt == "Enter-student") {
         cout << "Enter the name of the student" << endl;
         string name;
@@ -107,8 +117,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
-    } else if (opt == "Eliminate-student") {
-    } else if (opt == "Enter-professor") {
+    }  else if (opt == "Enter-professor") {
         cout << "Enter the name of the professor" << endl;
         string name;
         cin >> name;
@@ -122,8 +131,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         collegeManager.addUser(college, id, *person);
         cout << "You have been registered" << endl;
 
-    } else if (opt == "Eliminate-student") {
-    } else if (opt == "Show-All-Users-In-College") {
+    }  else if (opt == "Show-All-Users-In-College") {
         collegeManager.showAllUsers(college);
     } else if (opt == "Show-All-Professors-In-College") {
         collegeManager.showAllProfessors(college);
@@ -181,7 +189,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
                 const std::string& code = pair.first;
                 double grade = pair.second;
 
-                // Haz algo con el código y la calificación
+
                 cout << "Codigo: " << code << ", Calificacion: " << grade << endl;
             }
 
@@ -230,8 +238,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
         } else {
             cout << "You are not a professor" << endl;
         }
-    } else if (opt == "Eliminate-course") {
-    } else if (opt == "Back") {
+    }else if (opt == "Back") {
     } else if (opt == "Exit") {
     }
 }

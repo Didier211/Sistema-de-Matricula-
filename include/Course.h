@@ -57,7 +57,7 @@ public:
 
     //files
 
-    friend ostream &saveGrades(ostream &os, const Course &course);
+    friend ostream &operator<<(ostream &os, const Course &course);
 
 };
 

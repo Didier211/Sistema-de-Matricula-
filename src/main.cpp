@@ -26,19 +26,16 @@ int main() {
 
     Menu subSubMenuAdminCourses("Manage-courses", {
             {"Enter-course",     nullptr},
-            {"Eliminate-course", nullptr},
             {"Back",             nullptr}
     });
 
     Menu subSubMenuAdminProfessor("Manage-professors", {
             {"Enter-professor",     nullptr},//{"add-grade-toStudent", nullptr},
-            {"Eliminate-professor", nullptr},
             {"Back",                nullptr}
     });
 
     Menu subSubMenuAdminStudent("Manage-students", {
             {"Enter-student",     nullptr},
-            {"Eliminate-student", nullptr},
             {"Back",              nullptr}
     });
     Menu subMenuFiles("Files", {
@@ -47,11 +44,9 @@ int main() {
             {"Back",         nullptr}
     });
     Menu subMenuProfessor("Professor-view", {
-            {"View-CourseProfessor", nullptr},
             {"add-grade-to-Student", nullptr},
             {"Back",                 nullptr}
     });
-
     Menu subMenuStudent("Student-view", {
             {"View-courses",   nullptr},
             {"enroll-courses", nullptr},

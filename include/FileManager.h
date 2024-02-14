@@ -22,9 +22,7 @@ public:
 
     static string readbyLine(const string &filename);
 
-    static void readByContent(const string &filename);
 
-    static string writeByLine(const string &filename);
 
     //methods to save and read files binary
    // static void saveGradesB(College &college, const string &filename);
