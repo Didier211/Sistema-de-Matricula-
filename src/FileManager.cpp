@@ -67,6 +67,41 @@ void FileManager::saveGradesB(College &college, const string &filename) {
     myfile.close();
 }
 
+
+std::map<std::string, double> FileManager::readDataCoursesB(const std::string &filename) {
+    std::ifstream myReadFile(filename, std::ios_base::binary);
+
+    if (!myReadFile) {
+        cerr << "Error opening file: " << filename << endl;
+        // Devuelve un map vacío en caso de error
+        return std::map<std::string, double>();
+    }
+
+    std::map<std::string, double> courseMap;  // Utiliza un map para almacenar los pares código-calificación
+
+    while (true) {
+        size_t codeLength;
+        myReadFile.read(reinterpret_cast<char *>(&codeLength), sizeof(codeLength));
+
+        if (myReadFile.gcount() > 0) {
+            std::string code(codeLength, '\0');
+            myReadFile.read(&code[0], codeLength);
+
+            double grade;
+            myReadFile.read(reinterpret_cast<char *>(&grade), sizeof(grade));
+
+            // Agrega el par código-calificación al map
+            courseMap[code] = grade;
+        } else {
+            break;
+        }
+    }
+
+    myReadFile.close();
+    return courseMap;  // Devuelve el map de pares código-calificación
+}
+
+/*
 Course FileManager::readDataCourseB(const string &filename) {
     ifstream myReadFile(filename, ios_base::binary);
     if (!myReadFile) {
@@ -88,7 +123,7 @@ Course FileManager::readDataCourseB(const string &filename) {
     return course;
 }
 
-
+*/
 void FileManager::saveGradesMap(College &college,  const string &filename) {
     ofstream myFile(filename, ios_base::binary);
     if (!myFile.is_open()) {
@@ -112,6 +147,7 @@ void FileManager::saveGradesMap(College &college,  const string &filename) {
     }
     myFile.close();
 }
+
 /*
 void FileManager::saveGradesMap(College &college, const string &filename) {
     ofstream myFile(filename, ios::binary);

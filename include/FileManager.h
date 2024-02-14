@@ -8,6 +8,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
 #include "College.h"
 
 using namespace std;
@@ -28,7 +29,9 @@ public:
     //methods to save and read files binary
     static void saveGradesB(College &college, const string &filename);
 
-    static Course readDataCourseB(const string &filename);
+    static std::map<std::string, double>readDataCoursesB(const std::string &filename);
+
+    //static Course readDataCourseB(const string &filename);
 
     static void saveGradesMap( College &college, const string &filename);
 

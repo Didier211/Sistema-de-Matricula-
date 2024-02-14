@@ -61,8 +61,7 @@ void Menu::clear() {
     head = nullptr;
 }
 
-void Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager,
-                        CourseManager &courseManager, FileManager &fileManager) {
+void Menu::handleOption(const string &opt, College &college, CollegeManager &collegeManager,CourseManager &courseManager, FileManager &fileManager) {
     if (opt == "View-courses") {
         cout << "Enter your id" << endl;
         string id;
@@ -169,14 +168,27 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
             fileManager.saveGradesB(college,"grades.dat" );
 
             // Leer las calificaciones desde el archivo binario
-            Course courseFromFile = fileManager.readDataCourseB("grades.dat");
+            //Course courseFromFile = fileManager.readDataCourseB("grades.dat");
 
             cout << "[FILE BINARY READ]" << endl;
+            std::map<std::string, double> courseMap = FileManager::readDataCoursesB("grades.dat");
+
+// Ahora 'courseMap' contiene todos los pares código-calificación leídos desde el archivo
+            for (const auto& pair : courseMap) {
+                // Accede al código y la calificación de cada par
+                const std::string& code = pair.first;
+                double grade = pair.second;
+
+                // Haz algo con el código y la calificación
+                cout << "Código: " << code << ", Calificación: " << grade << endl;
+            }
             // Imprimir las calificaciones le�das
+            /*
             map<string, double> gradesFromFile = courseFromFile.getGrades();
             for (const auto &grade : gradesFromFile) {
                 cout << grade.first << " " << grade.second << endl;
             }
+             */
 /*
             // Guardar las calificaciones en un archivo usando un map //"C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat"
             fileManager.saveGradesMap(college, "C:\\progra1\\proyecto-programado-echo\\cmake-build-debug\\gradesMap.dat");
