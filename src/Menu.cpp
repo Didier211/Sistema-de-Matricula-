@@ -180,7 +180,7 @@ void Menu::handleOption(const string &opt, College &college, CollegeManager &col
                 double grade = pair.second;
 
                 // Haz algo con el código y la calificación
-                cout << "Código: " << code << ", Calificación: " << grade << endl;
+                cout << "Codigo: " << code << ", Calificacion: " << grade << endl;
             }
             // Imprimir las calificaciones le�das
             /*
