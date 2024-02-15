@@ -94,7 +94,7 @@ std::map<std::string, double> FileManager::readDataCoursesB(const std::string &f
     }
 
     myReadFile.close();
-    return courseMap;  // Devuelve el map de pares código-calificación
+    return courseMap;
 }
 
 
@@ -140,6 +140,4 @@ map<string, double> FileManager::readDataCourseMap(const string &filename) {
     myFile.close();
     return grades;
 }
-
-//encode
 
